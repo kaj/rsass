@@ -160,21 +160,6 @@ mod extra_whitespace {
         );
     }
 }
-mod math {
-    use super::runner;
-
-    #[test]
-    fn slash_as_division() {
-        assert_eq!(
-            runner().ok("b { \
-             \n  a: 2px / max(1.5);\
-             \n}\n"),
-            "b {\
-         \n  a: 1.3333333333px;\
-         \n}\n"
-        );
-    }
-}
 #[test]
 fn overridden() {
     assert_eq!(

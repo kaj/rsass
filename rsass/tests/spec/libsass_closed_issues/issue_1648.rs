@@ -5,10 +5,11 @@ fn runner() -> crate::TestRunner {
 }
 
 #[test]
-#[ignore] // wrong result
+#[ignore] // missing error
 fn test() {
     assert_eq!(
-        runner().ok("$x: 3px;\
+        runner().err(
+            "$x: 3px;\
              \n/* comment 1 */\
              \n@if/* pre 1 */$x == 3px/* post 1 */{\
              \n    /* if 1 */\
@@ -25,9 +26,13 @@ fn test() {
              \n@else/* post 4 */{\
              \n    /* else 4 */\
              \n}\
-             \n/* comment 5 */"),
-        "/* comment 1 */\
-         \n/* if 1 */\
-         \n/* comment 5 */\n"
+             \n/* comment 5 */"
+        ),
+        "Error: This at-rule is not allowed here.\
+         \n   ,\
+         \n11 | @else/* middle 3 */if/* pre 3  */$x == 3px/* post 3 */{\
+         \n   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\
+         \n   \'\
+         \n  input.scss 11:1  root stylesheet",
     );
 }

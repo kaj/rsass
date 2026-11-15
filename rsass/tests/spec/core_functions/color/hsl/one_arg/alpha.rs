@@ -113,25 +113,4 @@ mod missing {
          \n}\n"
         );
     }
-    #[test]
-    #[ignore] // unexepected error
-    fn slash_list() {
-        assert_eq!(
-            runner().ok("@use \'sass:list\';\
-             \na {b: hsl(list.slash(180 60% 50%, none))}\n"),
-            "a {\
-         \n  b: hsl(180deg 60% 50% / none);\
-         \n}\n"
-        );
-    }
-}
-#[test]
-fn slash_list() {
-    assert_eq!(
-        runner().ok("@use \"sass:list\";\
-             \na {b: hsl(list.slash(180 60% 50%, 0))}\n"),
-        "a {\
-         \n  b: hsla(180, 60%, 50%, 0);\
-         \n}\n"
-    );
 }

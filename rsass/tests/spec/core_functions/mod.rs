@@ -20,6 +20,8 @@ mod meta;
 
 mod modules;
 
+mod obsolete;
+
 mod selector;
 
 mod string;

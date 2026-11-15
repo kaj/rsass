@@ -6,6 +6,8 @@ fn runner() -> crate::TestRunner {
 
 mod comment;
 
+mod error;
+
 mod prefixed;
 
 mod unprefixed;

@@ -167,6 +167,21 @@ mod error {
          \n  input.scss 2:7  root stylesheet",
         );
     }
+    #[test]
+    fn units() {
+        assert_eq!(
+            runner().err(
+                "@use \"sass:list\";\
+             \na {b: list.nth(c d, 1px)}\n"
+            ),
+            "Error: $n: Expected 1px to have no units.\
+         \n  ,\
+         \n2 | a {b: list.nth(c d, 1px)}\
+         \n  |       ^^^^^^^^^^^^^^^^^^\
+         \n  \'\
+         \n  input.scss 2:7  root stylesheet",
+        );
+    }
 }
 #[test]
 fn map() {
@@ -245,17 +260,6 @@ fn non_list() {
     assert_eq!(
         runner().ok("@use \"sass:list\";\
              \na {b: list.nth(c, 1)}\n"),
-        "a {\
-         \n  b: c;\
-         \n}\n"
-    );
-}
-#[test]
-#[ignore] // unexepected error
-fn units() {
-    assert_eq!(
-        runner().ok("@use \"sass:list\";\
-             \na {b: list.nth(c d, 1px)}\n"),
         "a {\
          \n  b: c;\
          \n}\n"

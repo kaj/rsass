@@ -7,15 +7,19 @@ fn runner() -> crate::TestRunner {
 }
 
 #[test]
-#[ignore] // unexepected error
+#[ignore] // wrong error
 fn test() {
     assert_eq!(
-        runner().ok("> .foo {a: b}\
+        runner().err(
+            "> .foo {a: b}\
              \nflip,\
-             \n> foo bar {@extend .foo}\n"),
-        "> .foo, > flip,\
-         \n> foo bar {\
-         \n  a: b;\
-         \n}\n"
+             \n> foo bar {@extend .foo}\n"
+        ),
+        "Error: This selector is invalid CSS.\
+         \n  ,\
+         \n1 | > .foo {a: b}\
+         \n  | ^^^^^^\
+         \n  \'\
+         \n  input.scss 1:1  root stylesheet",
     );
 }

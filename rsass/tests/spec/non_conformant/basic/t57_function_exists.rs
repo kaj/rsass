@@ -5,6 +5,7 @@ fn runner() -> crate::TestRunner {
 }
 
 #[test]
+#[ignore] // wrong result
 fn test() {
     assert_eq!(
         runner().ok("@use \"sass:meta\";\
@@ -67,8 +68,8 @@ fn test() {
              \n  }\n\
              \n}\n"),
         "div {\
-         \n  foo: true;\
-         \n  foo: true;\
+         \n  foo: false;\
+         \n  foo: false;\
          \n  foo: true;\
          \n  foo: true;\
          \n  foo: true;\
@@ -79,11 +80,11 @@ fn test() {
          \n  foo: false;\
          \n  foo: false;\
          \n  foo: false;\
-         \n  foo: true;\
+         \n  foo: false;\
          \n}\
          \ndiv span {\
-         \n  foo: true;\
-         \n  foo: true;\
+         \n  foo: false;\
+         \n  foo: false;\
          \n  foo: true;\
          \n  foo: true;\
          \n  foo: true;\
@@ -94,11 +95,11 @@ fn test() {
          \n  foo: false;\
          \n  foo: false;\
          \n  foo: false;\
-         \n  foo: true;\
+         \n  foo: false;\
          \n}\
          \ndiv span p {\
-         \n  foo: true;\
-         \n  foo: true;\
+         \n  foo: false;\
+         \n  foo: false;\
          \n  foo: true;\
          \n  foo: true;\
          \n  foo: true;\
@@ -109,7 +110,7 @@ fn test() {
          \n  foo: false;\
          \n  foo: false;\
          \n  foo: false;\
-         \n  foo: true;\
+         \n  foo: false;\
          \n}\n"
     );
 }

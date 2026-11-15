@@ -225,7 +225,7 @@ fn term_value(input: Span) -> PResult<Value> {
     any_product(single_value, input)
 }
 
-pub fn any_product<F>(factor: F, input: Span) -> PResult<Value>
+pub fn any_product_or_div<F>(factor: F, input: Span) -> PResult<Value>
 where
     F: Fn(Span) -> PResult<Value>,
 {
@@ -239,6 +239,31 @@ where
                     Operator::Div,
                     terminated(tag("/"), peek(not(tag("/")))),
                 ),
+                value(Operator::Modulo, tag("%")),
+            )),
+            ignore_comments,
+            factor,
+            position,
+        ),
+        move || v.clone(),
+        |v1, (s1, op, s2, v2, end)| {
+            let pos = input.up_to(&end).to_owned();
+            BinOp::new(v1, s1, op, s2, v2, pos).into()
+        },
+    )
+    .parse(rest)
+}
+
+pub fn any_product<F>(factor: F, input: Span) -> PResult<Value>
+where
+    F: Fn(Span) -> PResult<Value>,
+{
+    let (rest, v) = factor(input)?;
+    fold_many0(
+        (
+            ignore_comments,
+            alt((
+                value(Operator::Multiply, tag("*")),
                 value(Operator::Modulo, tag("%")),
             )),
             ignore_comments,
@@ -452,7 +477,6 @@ pub fn unary_op(input: Span) -> PResult<Value> {
             alt((
                 value(Operator::Plus, tag("+")),
                 value(Operator::Minus, tag("-")),
-                value(Operator::Div, terminated(tag("/"), spacelike2)),
                 value(Operator::Not, terminated(tag("not"), spacelike2)),
             )),
             ignore_comments,

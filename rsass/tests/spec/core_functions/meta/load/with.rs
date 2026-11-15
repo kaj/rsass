@@ -19,7 +19,7 @@ fn test() {
              \nc {d: meta.inspect(meta.module-variables($module))}\n"
         ),
         "c {\
-         \n  d: (\"a\": b);\
+         \n  d: (a: b);\
          \n}\n"
     );
 }

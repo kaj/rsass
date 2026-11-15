@@ -334,7 +334,7 @@ mod multi_argument_var {
         assert_eq!(
             runner().ok("a {b: hsl(var(--foo) / 0.4)}\n"),
             "a {\
-         \n  b: hsl(var(--foo)/0.4);\
+         \n  b: hsl(var(--foo) / 0.4);\
          \n}\n"
         );
     }
@@ -346,7 +346,7 @@ mod multi_argument_var {
              \na {b: hsl(var(--foo) 50% / 0.4)}\n"
         ),
         "a {\
-         \n  b: hsl(var(--foo) 50%/0.4);\
+         \n  b: hsl(var(--foo) 50% / 0.4);\
          \n}\n"
     );
     }
@@ -355,7 +355,7 @@ mod multi_argument_var {
         assert_eq!(
             runner().ok("a {b: hsl(0 var(--foo) / 0.4)}\n"),
             "a {\
-         \n  b: hsl(0 var(--foo)/0.4);\
+         \n  b: hsl(0 var(--foo) / 0.4);\
          \n}\n"
         );
     }

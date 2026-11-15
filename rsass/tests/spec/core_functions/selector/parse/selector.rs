@@ -40,40 +40,6 @@ mod complex {
          \n}\n"
             );
         }
-        mod multiple {
-            use super::runner;
-
-            #[test]
-            fn middle() {
-                assert_eq!(
-                    runner().ok("@use \"sass:selector\";\
-             \n$result: selector.parse(\"b + ~ c\");\
-             \na {\
-             \n  result: $result;\
-             \n  structure: $result == (b \"+\" \"~\" c,);\
-             \n}\n"),
-                    "a {\
-         \n  result: b + ~ c;\
-         \n  structure: true;\
-         \n}\n"
-                );
-            }
-            #[test]
-            fn trailing() {
-                assert_eq!(
-                    runner().ok("@use \"sass:selector\";\
-             \n$result: selector.parse(\"b ~~\");\
-             \na {\
-             \n  result: $result;\
-             \n  structure: $result == (b \"~\" \"~\",);\
-             \n}\n"),
-                    "a {\
-         \n  result: b ~ ~;\
-         \n  structure: true;\
-         \n}\n"
-                );
-            }
-        }
         #[test]
         fn only() {
             assert_eq!(

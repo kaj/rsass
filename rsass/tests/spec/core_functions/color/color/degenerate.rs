@@ -28,7 +28,6 @@ mod alpha {
         );
     }
     #[test]
-    #[ignore] // wrong result
     fn negative_zero() {
         assert_eq!(
             runner().ok("a {b: color(srgb 0 0 0 / -0)}\n"),
@@ -103,7 +102,6 @@ mod before_alpha {
         );
     }
     #[test]
-    #[ignore] // wrong result
     fn negative_infinity() {
         assert_eq!(
             runner().ok("a {b: color(srgb 0 0 calc(-infinity) / 0.5)}\n"),
@@ -113,7 +111,6 @@ mod before_alpha {
         );
     }
     #[test]
-    #[ignore] // wrong result
     fn positive_infinity() {
         assert_eq!(
             runner().ok("a {b: color(srgb 0 0 calc(infinity) / 0.5)}\n"),

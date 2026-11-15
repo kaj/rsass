@@ -61,11 +61,35 @@ mod error {
         );
     }
 }
+mod escape {
+    use super::runner;
+
+    #[test]
+    fn normalized() {
+        assert_eq!(
+            runner().ok("@use \"sass:math\";\
+             \na {b: math.unit(1\\65 m)}\n"),
+            "a {\
+         \n  b: \"em\";\
+         \n}\n"
+        );
+    }
+    #[test]
+    fn preserved() {
+        assert_eq!(
+            runner().ok("@use \"sass:math\";\
+             \na {b: math.unit(1\\%)}\n"),
+            "a {\
+         \n  b: \"\\\\%\";\
+         \n}\n"
+        );
+    }
+}
 #[test]
 fn multiple_denominators() {
     assert_eq!(
         runner().ok("@use \"sass:math\";\
-             \na {b: math.unit(1 / 1px / 3em / 4rad)}\n"),
+             \na {b: math.unit(calc(1 / 1px / 3em / 4rad))}\n"),
         "a {\
          \n  b: \"(px*em*rad)^-1\";\
          \n}\n"
@@ -108,7 +132,7 @@ mod numerator_and_denominator {
     fn multiple() {
         assert_eq!(
             runner().ok("@use \"sass:math\";\
-             \na {b: math.unit(1px * 1em / 1rad / 1s)}\n"),
+             \na {b: math.unit(calc(1px * 1em / 1rad / 1s))}\n"),
             "a {\
          \n  b: \"px*em/(rad*s)\";\
          \n}\n"
@@ -118,7 +142,7 @@ mod numerator_and_denominator {
     fn single() {
         assert_eq!(
             runner().ok("@use \"sass:math\";\
-             \na {b: math.unit(1px / 1em)}\n"),
+             \na {b: math.unit(math.div(1px, 1em))}\n"),
             "a {\
          \n  b: \"px/em\";\
          \n}\n"
@@ -129,7 +153,7 @@ mod numerator_and_denominator {
 fn one_denominator() {
     assert_eq!(
         runner().ok("@use \"sass:math\";\
-             \na {b: math.unit(1/1px)}\n"),
+             \na {b: math.unit(math.div(1, 1px))}\n"),
         "a {\
          \n  b: \"px^-1\";\
          \n}\n"

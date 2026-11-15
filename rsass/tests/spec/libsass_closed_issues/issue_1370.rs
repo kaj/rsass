@@ -5,27 +5,25 @@ fn runner() -> crate::TestRunner {
 }
 
 #[test]
+#[ignore] // wrong result
 fn test() {
     assert_eq!(
-        runner().ok("@mixin ico-common($imgUrl){\r\
-             \n    display: inline-block;\r\
-             \n    background: url(i/$imgUrl);\r\
-             \n    background-repeat: no-repeat;\r\
-             \n}\r\
-             \n\r\
-             \n@mixin ico-size($width,$height){\r\
-             \n    width: $width;\r\
-             \n    height: $height;\r\
-             \n}\r\
-             \n\r\
-             \n.test{\r\
-             \n    @include ico-common(\"icon.png\");\r\
-             \n\r\
-             \n    @include ico-size(100px, 100px);\r\
+        runner().ok("@mixin ico-common($imgUrl){\
+             \n    display: inline-block;\
+             \n    background: url(i/$imgUrl);\
+             \n    background-repeat: no-repeat;\
+             \n}\n\
+             \n@mixin ico-size($width,$height){\
+             \n    width: $width;\
+             \n    height: $height;\
+             \n}\n\
+             \n.test{\
+             \n    @include ico-common(\"icon.png\");\n\
+             \n    @include ico-size(100px, 100px);\
              \n}"),
         ".test {\
          \n  display: inline-block;\
-         \n  background: url(i/\"icon.png\");\
+         \n  background: url(i / \"icon.png\");\
          \n  background-repeat: no-repeat;\
          \n  width: 100px;\
          \n  height: 100px;\

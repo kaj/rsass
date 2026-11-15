@@ -158,15 +158,201 @@ fn division() {
     assert_eq!(
         runner.err(
             "@use \"sass:meta\";\
-             \na {b: meta.get-function(rgb) / meta.get-function(lighten)}\n"
+             \na {b: meta.get-function(rgb) / meta.get-function(rgb)}\n"
         ),
         "Error: get-function(\"rgb\") isn\'t a valid CSS value.\
          \n  ,\
-         \n2 | a {b: meta.get-function(rgb) / meta.get-function(lighten)}\
-         \n  |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\
+         \n2 | a {b: meta.get-function(rgb) / meta.get-function(rgb)}\
+         \n  |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\
          \n  \'\
          \n  input.scss 2:7  root stylesheet",
     );
+}
+mod escape {
+    fn runner() -> crate::TestRunner {
+        super::runner().with_cwd("escape")
+    }
+
+    mod quoted {
+        fn runner() -> crate::TestRunner {
+            super::runner().with_cwd("quoted")
+        }
+
+        #[test]
+        #[ignore] // wrong error
+        fn dash_insensitive() {
+            let runner = runner().with_cwd("dash_insensitive");
+            assert_eq!(
+                runner.err(
+                    "@use \"sass:meta\";\
+             \n@function a-b($arg) {@return $arg + 1}\
+             \nc {d: meta.get-function(\"a\\\\5f b\")}\n"
+                ),
+                "DEPRECATION WARNING [meta-escape]: meta.get-function() will interpret the\
+         \nquoted string \"a\\\\5f b\" as the semantic value of an identifier\
+         \nin Dart Sass 3.0.0. For forwards-compatibility, use an unquoted string instead:\n\
+         \nSuggestion: meta.get-function(a\\\\5f\\ b))\n\
+         \nMore info: https://sass-lang.com/d/meta-escape\n\
+         \n  ,\
+         \n3 | c {d: meta.get-function(\"a\\\\5f b\")}\
+         \n  |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\
+         \n  \'\
+         \n    input.scss 3:7  root stylesheet\n\
+         \nError: Function not found: \"a\\\\5f b\"\
+         \n  ,\
+         \n3 | c {d: meta.get-function(\"a\\\\5f b\")}\
+         \n  |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\
+         \n  \'\
+         \n  input.scss 3:7  root stylesheet",
+            );
+        }
+        #[test]
+        #[ignore] // wrong error
+        fn non_normalized() {
+            let runner = runner().with_cwd("non_normalized");
+            assert_eq!(
+                runner.err(
+                    "@use \"sass:meta\";\
+             \n@function \\$($arg) {@return $arg + 1}\
+             \na {b: meta.get-function(\"\\\\24\")}\n"
+                ),
+                "DEPRECATION WARNING [meta-escape]: meta.get-function() will interpret the\
+         \nquoted string \"\\\\24\" as the semantic value of an identifier\
+         \nin Dart Sass 3.0.0. For forwards-compatibility, use an unquoted string instead:\n\
+         \nSuggestion: meta.get-function(\\\\24))\n\
+         \nMore info: https://sass-lang.com/d/meta-escape\n\
+         \n  ,\
+         \n3 | a {b: meta.get-function(\"\\\\24\")}\
+         \n  |       ^^^^^^^^^^^^^^^^^^^^^^^^^\
+         \n  \'\
+         \n    input.scss 3:7  root stylesheet\n\
+         \nError: Function not found: \"\\\\24\"\
+         \n  ,\
+         \n3 | a {b: meta.get-function(\"\\\\24\")}\
+         \n  |       ^^^^^^^^^^^^^^^^^^^^^^^^^\
+         \n  \'\
+         \n  input.scss 3:7  root stylesheet",
+            );
+        }
+        #[test]
+        #[ignore] // wrong error
+        fn semantic() {
+            let runner = runner().with_cwd("semantic");
+            assert_eq!(
+                runner.err(
+                    "@use \"sass:meta\";\
+             \n@function \\$($arg) {@return $arg + 1}\
+             \na {b: meta.get-function(\"$\")}\n"
+                ),
+                "DEPRECATION WARNING [meta-escape]: meta.get-function() will interpret the\
+         \nquoted string \"$\" as the semantic value of an identifier\
+         \nin Dart Sass 3.0.0. For forwards-compatibility, use an unquoted string instead:\n\
+         \nSuggestion: meta.get-function(\\$))\n\
+         \nMore info: https://sass-lang.com/d/meta-escape\n\
+         \n  ,\
+         \n3 | a {b: meta.get-function(\"$\")}\
+         \n  |       ^^^^^^^^^^^^^^^^^^^^^^\
+         \n  \'\
+         \n    input.scss 3:7  root stylesheet\n\
+         \nError: Function not found: \"$\"\
+         \n  ,\
+         \n3 | a {b: meta.get-function(\"$\")}\
+         \n  |       ^^^^^^^^^^^^^^^^^^^^^^\
+         \n  \'\
+         \n  input.scss 3:7  root stylesheet",
+            );
+        }
+    }
+    mod unquoted {
+        fn runner() -> crate::TestRunner {
+            super::runner().with_cwd("unquoted")
+        }
+
+        #[test]
+        #[ignore] // wrong error
+        fn dash_insensitive() {
+            let runner = runner().with_cwd("dash_insensitive");
+            assert_eq!(
+                runner.err(
+                    "@use \"sass:meta\";\
+             \n@use \"sass:string\";\
+             \n@function a-b($arg) {@return $arg + 1}\
+             \nc {d: meta.get-function(string.unquote(\"a\\\\5f b\"))}\n"
+                ),
+                "DEPRECATION WARNING [meta-escape]: meta.get-function() will interpret the\
+         \nunquoted string `a\\5f b` as its value with escapes resolved in Dart Sass 3.0.0. For forwards-compatibility, use an unquoted string in canonical form instead:\n\
+         \nSuggestion: meta.get-function(a_b)\n\
+         \nMore info: https://sass-lang.com/d/meta-escape\n\
+         \n  ,\
+         \n4 | c {d: meta.get-function(string.unquote(\"a\\\\5f b\"))}\
+         \n  |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\
+         \n  \'\
+         \n    input.scss 4:7  root stylesheet\n\
+         \nError: Function not found: a\\5f b\
+         \n  ,\
+         \n4 | c {d: meta.get-function(string.unquote(\"a\\\\5f b\"))}\
+         \n  |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\
+         \n  \'\
+         \n  input.scss 4:7  root stylesheet",
+            );
+        }
+        #[test]
+        #[ignore] // wrong error
+        fn non_normalized() {
+            let runner = runner().with_cwd("non_normalized");
+            assert_eq!(
+                runner.err(
+                    "@use \"sass:meta\";\
+             \n@use \"sass:string\";\
+             \n@function \\$($arg) {@return $arg + 1}\
+             \na {b: meta.get-function(string.unquote(\"\\\\24\"))}\n"
+                ),
+                "DEPRECATION WARNING [meta-escape]: meta.get-function() will interpret the\
+         \nunquoted string `\\24` as its value with escapes resolved in Dart Sass 3.0.0. For forwards-compatibility, use an unquoted string in canonical form instead:\n\
+         \nSuggestion: meta.get-function(\\$)\n\
+         \nMore info: https://sass-lang.com/d/meta-escape\n\
+         \n  ,\
+         \n4 | a {b: meta.get-function(string.unquote(\"\\\\24\"))}\
+         \n  |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\
+         \n  \'\
+         \n    input.scss 4:7  root stylesheet\n\
+         \nError: Function not found: \\24\
+         \n  ,\
+         \n4 | a {b: meta.get-function(string.unquote(\"\\\\24\"))}\
+         \n  |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\
+         \n  \'\
+         \n  input.scss 4:7  root stylesheet",
+            );
+        }
+        #[test]
+        #[ignore] // wrong error
+        fn semantic() {
+            let runner = runner().with_cwd("semantic");
+            assert_eq!(
+                runner.err(
+                    "@use \"sass:meta\";\
+             \n@use \"sass:string\";\
+             \n@function \\$($arg) {@return $arg + 1}\
+             \na {b: meta.get-function(string.unquote(\"$\"))}\n"
+                ),
+                "DEPRECATION WARNING [meta-escape]: meta.get-function() will throw an error or\
+         \nthe unquoted string `$` in Dart Sass 3.0.0 because it\
+         \nisn\'t a valid CSS identifier.\n\
+         \nMore info: https://sass-lang.com/d/meta-escape\n\
+         \n  ,\
+         \n4 | a {b: meta.get-function(string.unquote(\"$\"))}\
+         \n  |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\
+         \n  \'\
+         \n    input.scss 4:7  root stylesheet\n\
+         \nError: Function not found: $\
+         \n  ,\
+         \n4 | a {b: meta.get-function(string.unquote(\"$\"))}\
+         \n  |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\
+         \n  \'\
+         \n  input.scss 4:7  root stylesheet",
+            );
+        }
+    }
 }
 #[test]
 #[ignore] // wrong error

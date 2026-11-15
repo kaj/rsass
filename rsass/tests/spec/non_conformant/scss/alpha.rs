@@ -5,9 +5,11 @@ fn runner() -> crate::TestRunner {
 }
 
 #[test]
+#[ignore] // missing error
 fn test() {
     assert_eq!(
-        runner().ok("@use \"sass:color\";\
+        runner().err(
+            "@use \"sass:color\";\
              \n$x: rgb(0, 255, 255);\n\
              \ndiv {\
              \n  color: rgb(255, $blue: 0, $green: 255);\
@@ -29,17 +31,15 @@ fn test() {
              \n//  goo: mix(rgba(255, 0, 0, 0.5), #00f);\
              \n  \
              \n  boo: color.invert(#123456);\
-             \n}\n"),
-        "div {\
-         \n  color: rgb(255, 255, 0);\
-         \n  background: rgb(123, 45, 6);\
-         \n  grah: rgba(255, 0, 238, 0.5);\
-         \n  floo: rgb(0, 255, 255);\
-         \n  groo: rgb(0, 255, 255);\
-         \n  hoo: 123;\
-         \n  moo: 45;\
-         \n  poo: 6;\
-         \n  boo: #edcba9;\
-         \n}\n"
+             \n}\n"
+        ),
+        "Error: color.red() is no longer supported. Suggestion:\n\
+         \ncolor.channel($color, \"red\", $space: rgb)\n\
+         \nMore info: https://sass-lang.com/d/color-functions\
+         \n   ,\
+         \n17 |   hoo: color.red($x);\
+         \n   |        ^^^^^^^^^^^^^\
+         \n   \'\
+         \n  input.scss 17:8  root stylesheet",
     );
 }

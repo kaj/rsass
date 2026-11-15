@@ -60,8 +60,6 @@ mod interpolated_urls;
 
 mod keyframes;
 
-mod list_evaluation;
-
 mod lists;
 
 mod media_hoisting;
@@ -86,21 +84,15 @@ mod properties_in_media;
 
 mod propsets;
 
-mod rel;
-
 mod selector_functions;
 
 mod selector_interpolation_in_string;
 
 mod selectors;
 
-mod test;
-
 mod unary_ops;
 
 mod unicode_bom;
-
-mod units;
 
 mod url;
 

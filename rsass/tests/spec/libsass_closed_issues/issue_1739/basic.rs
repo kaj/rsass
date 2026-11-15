@@ -5,71 +5,52 @@ fn runner() -> crate::TestRunner {
 }
 
 #[test]
+#[ignore] // missing error
 fn test() {
     assert_eq!(
-        runner().ok("div {\r\
-             \n  baz: 2/3;\r\
-             \n  baz: 2/  3;\r\
-             \n  baz: 2  /3;\r\
-             \n  baz: 2  /  3;\r\
-             \n}\r\
-             \n\r\
-             \nadd {\r\
-             \n  baz: 2+3;\r\
-             \n  baz: 2+  3;\r\
-             \n  baz: 2  +3;\r\
-             \n  baz: 2  +  3;\r\
-             \n}\r\
-             \n\r\
-             \nsub {\r\
-             \n  baz: 2-3;\r\
-             \n  baz: 2-  3;\r\
-             \n  baz: 2  -3;\r\
-             \n  baz: 2  -  3;\r\
-             \n}\r\
-             \n\r\
-             \nmul {\r\
-             \n  baz: 2*3;\r\
-             \n  baz: 2*  3;\r\
-             \n  baz: 2  *3;\r\
-             \n  baz: 2  *  3;\r\
-             \n}\r\
-             \n\r\
-             \nmod {\r\
-             \n  baz: 2%3;\r\
-             \n  baz: 2%  3;\r\
-             \n  baz: 2  %3;\r\
-             \n  baz: 2  %  3;\r\
-             \n}"),
-        "div {\
-         \n  baz: 2/3;\
-         \n  baz: 2/3;\
-         \n  baz: 2/3;\
-         \n  baz: 2/3;\
-         \n}\
-         \nadd {\
-         \n  baz: 5;\
-         \n  baz: 5;\
-         \n  baz: 5;\
-         \n  baz: 5;\
-         \n}\
-         \nsub {\
-         \n  baz: -1;\
-         \n  baz: -1;\
-         \n  baz: 2 -3;\
-         \n  baz: -1;\
-         \n}\
-         \nmul {\
-         \n  baz: 6;\
-         \n  baz: 6;\
-         \n  baz: 6;\
-         \n  baz: 6;\
-         \n}\
-         \nmod {\
-         \n  baz: 2% 3;\
-         \n  baz: 2% 3;\
-         \n  baz: 2;\
-         \n  baz: 2;\
-         \n}\n"
+        runner().err(
+            "div {\
+             \n  baz: 2/3;\
+             \n  baz: 2/  3;\
+             \n  baz: 2  /3;\
+             \n  baz: 2  /  3;\
+             \n}\n\
+             \nadd {\
+             \n  baz: 2+3;\
+             \n  baz: 2+  3;\
+             \n  baz: 2  +3;\
+             \n  baz: 2  +  3;\
+             \n}\n\
+             \nsub {\
+             \n  baz: 2-3;\
+             \n  baz: 2-  3;\
+             \n  baz: 2  -3;\
+             \n  baz: 2  -  3;\
+             \n}\n\
+             \nmul {\
+             \n  baz: 2*3;\
+             \n  baz: 2*  3;\
+             \n  baz: 2  *3;\
+             \n  baz: 2  *  3;\
+             \n}\n\
+             \nmod {\
+             \n  baz: 2%3;\
+             \n  baz: 2%  3;\
+             \n  baz: 2  %3;\
+             \n  baz: 2  %  3;\
+             \n}"
+        ),
+        "Error: This operation could either be parsed as:\n\
+         \n    2 + 3\n\
+         \nor:\n\
+         \n    2 (+3)\n\
+         \nAdd a space after + to make it a binary operation or wrap it in parentheses to\
+         \nmake it a unary operation.\n\
+         \nMore info and automated migrator: https://sass-lang.com/d/strict-unary\
+         \n   ,\
+         \n11 |   baz: 2  +3;\
+         \n   |        ^^^^^\
+         \n   \'\
+         \n  input.scss 11:8  root stylesheet",
     );
 }

@@ -7,15 +7,14 @@ fn runner() -> crate::TestRunner {
 #[test]
 fn test() {
     assert_eq!(
-        runner().ok("$x: 10px / 5px;\r\
-             \n\r\
-             \ntest {\r\
-             \n    font-size: $x;\r\
-             \n    font-size: #{$x};\r\
+        runner().ok("$x: 10px / 5px;\n\
+             \ntest {\
+             \n    font-size: $x;\
+             \n    font-size: #{$x};\
              \n}"),
         "test {\
-         \n  font-size: 2;\
-         \n  font-size: 2;\
+         \n  font-size: 10px / 5px;\
+         \n  font-size: 10px / 5px;\
          \n}\n"
     );
 }

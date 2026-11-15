@@ -51,40 +51,6 @@ mod combinator {
          \n}\n"
         );
     }
-    mod multiple {
-        use super::runner;
-
-        #[test]
-        fn final_trailing() {
-            assert_eq!(
-                runner().ok("@use \"sass:selector\";\
-             \na {b: selector.append(\"c\", \"d + >\")}\n"),
-                "a {\
-         \n  b: cd + >;\
-         \n}\n"
-            );
-        }
-        #[test]
-        fn initial_leading() {
-            assert_eq!(
-                runner().ok("@use \"sass:selector\";\
-             \na {b: selector.append(\"~ ~ c\", \"d\")}\n"),
-                "a {\
-         \n  b: ~ ~ cd;\
-         \n}\n"
-            );
-        }
-        #[test]
-        fn middle() {
-            assert_eq!(
-                runner().ok("@use \"sass:selector\";\
-             \na {b: selector.append(\"c > > d\", \"e\")}\n"),
-                "a {\
-         \n  b: c > > de;\
-         \n}\n"
-            );
-        }
-    }
 }
 mod error {
     use super::runner;
@@ -106,6 +72,70 @@ mod error {
          \n  \'\
          \n  input.scss 2:7  root stylesheet",
             );
+        }
+        mod multiple {
+            use super::runner;
+
+            #[test]
+            #[ignore] // missing error
+            fn final_trailing() {
+                assert_eq!(
+                    runner().err(
+                        "@use \"sass:selector\";\
+             \na {b: selector.append(\"c\", \"d + >\")}\n"
+                    ),
+                    "Error: expected selector.\
+         \n  ,\
+         \n1 | d + >\
+         \n  |     ^ \
+         \n  \'\
+         \n  ,--> input.scss\
+         \n2 | a {b: selector.append(\"c\", \"d + >\")}\
+         \n  |       ============================= invocation\
+         \n  \'\
+         \n  - 1:5  root stylesheet",
+                );
+            }
+            #[test]
+            #[ignore] // missing error
+            fn initial_leading() {
+                assert_eq!(
+                    runner().err(
+                        "@use \"sass:selector\";\
+             \na {b: selector.append(\"~ ~ c\", \"d\")}\n"
+                    ),
+                    "Error: expected selector.\
+         \n  ,\
+         \n1 | ~ ~ c\
+         \n  |   ^ \
+         \n  \'\
+         \n  ,--> input.scss\
+         \n2 | a {b: selector.append(\"~ ~ c\", \"d\")}\
+         \n  |       ============================= invocation\
+         \n  \'\
+         \n  - 1:3  root stylesheet",
+                );
+            }
+            #[test]
+            #[ignore] // missing error
+            fn middle() {
+                assert_eq!(
+                    runner().err(
+                        "@use \"sass:selector\";\
+             \na {b: selector.append(\"c > > d\", \"e\")}\n"
+                    ),
+                    "Error: expected selector.\
+         \n  ,\
+         \n1 | c > > d\
+         \n  |     ^ \
+         \n  \'\
+         \n  ,--> input.scss\
+         \n2 | a {b: selector.append(\"c > > d\", \"e\")}\
+         \n  |       =============================== invocation\
+         \n  \'\
+         \n  - 1:5  root stylesheet",
+                );
+            }
         }
         #[test]
         fn only() {
@@ -144,6 +174,7 @@ mod error {
         }
     }
     #[test]
+    #[ignore] // wrong error
     fn invalid() {
         assert_eq!(
             runner().err(
@@ -153,14 +184,13 @@ mod error {
             "Error: expected more input.\
          \n  ,\
          \n1 | [c\
-         \n  |   ^\
+         \n  |   ^ \
          \n  \'\
-         \n  - 1:3  root stylesheet\
-         \n  ,\
+         \n  ,--> input.scss\
          \n2 | a {b: selector.append(\"[c\", \"d\")}\
-         \n  |       ^^^^^^^^^^^^^^^^^^^^^^^^^^\
+         \n  |       ========================== invocation\
          \n  \'\
-         \n  input.scss 2:7  root stylesheet",
+         \n  - 1:3  root stylesheet",
         );
     }
     #[test]
@@ -179,6 +209,7 @@ mod error {
         );
     }
     #[test]
+    #[ignore] // wrong error
     fn parent() {
         assert_eq!(
             runner().err(
@@ -188,14 +219,13 @@ mod error {
             "Error: Parent selectors aren\'t allowed here.\
          \n  ,\
          \n1 | &\
-         \n  | ^\
+         \n  | ^ \
          \n  \'\
-         \n  - 1:1  root stylesheet\
-         \n  ,\
+         \n  ,--> input.scss\
          \n2 | a {b: selector.append(\".c\", \"&\")}\
-         \n  |       ^^^^^^^^^^^^^^^^^^^^^^^^^^\
+         \n  |       ========================== invocation\
          \n  \'\
-         \n  input.scss 2:7  root stylesheet",
+         \n  - 1:1  root stylesheet",
         );
     }
     #[test]

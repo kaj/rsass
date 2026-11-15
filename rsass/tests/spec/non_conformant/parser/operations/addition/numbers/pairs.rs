@@ -5,9 +5,11 @@ fn runner() -> crate::TestRunner {
 }
 
 #[test]
+#[ignore] // missing error
 fn test() {
     assert_eq!(
-        runner().ok("foo {\
+        runner().err(
+            "foo {\
              \n  test-1: 10+10;\
              \n  test-2: 10 +10;\
              \n  test-3: 10+ 10;\
@@ -48,48 +50,19 @@ fn test() {
              \n  test-38: #{1}0 +#{1}0;\
              \n  test-39: #{1}0+ #{1}0;\
              \n  test-40: #{1}0 + #{1}0;\
-             \n}\n"),
-        "foo {\
-         \n  test-1: 20;\
-         \n  test-2: 20;\
-         \n  test-3: 20;\
-         \n  test-4: 20;\
-         \n  test-5: 1010;\
-         \n  test-6: 1010;\
-         \n  test-7: 1010;\
-         \n  test-8: 1010;\
-         \n  test-9: 11 0;\
-         \n  test-10: 11 0;\
-         \n  test-11: 11 0;\
-         \n  test-12: 11 0;\
-         \n  test-13: 1010;\
-         \n  test-14: 1010;\
-         \n  test-15: 1010;\
-         \n  test-16: 1010;\
-         \n  test-17: 1010;\
-         \n  test-18: 1010;\
-         \n  test-19: 1010;\
-         \n  test-20: 1010;\
-         \n  test-21: 101 0;\
-         \n  test-22: 101 0;\
-         \n  test-23: 101 0;\
-         \n  test-24: 101 0;\
-         \n  test-25: 1010;\
-         \n  test-26: 1010;\
-         \n  test-27: 1010;\
-         \n  test-28: 1010;\
-         \n  test-29: 1 01 0;\
-         \n  test-30: 1 01 0;\
-         \n  test-31: 1 01 0;\
-         \n  test-32: 1 01 0;\
-         \n  test-33: 1 010;\
-         \n  test-34: 1 010;\
-         \n  test-35: 1 010;\
-         \n  test-36: 1 010;\
-         \n  test-37: 1010;\
-         \n  test-38: 1010;\
-         \n  test-39: 1010;\
-         \n  test-40: 1010;\
-         \n}\n"
+             \n}\n"
+        ),
+        "Error: This operation could either be parsed as:\n\
+         \n    10 + 10\n\
+         \nor:\n\
+         \n    10 (+10)\n\
+         \nAdd a space after + to make it a binary operation or wrap it in parentheses to\
+         \nmake it a unary operation.\n\
+         \nMore info and automated migrator: https://sass-lang.com/d/strict-unary\
+         \n  ,\
+         \n3 |   test-2: 10 +10;\
+         \n  |           ^^^^^^\
+         \n  \'\
+         \n  input.scss 3:11  root stylesheet",
     );
 }

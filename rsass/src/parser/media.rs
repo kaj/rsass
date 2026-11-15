@@ -3,7 +3,7 @@ use super::span::Span;
 use super::strings::{sass_string_dq, sass_string_sq};
 use super::util::{ignore_comments, opt_spacelike, semi_or_end};
 use super::value::{
-    self, any_additive_expr, any_product, bracket_list, dictionary,
+    self, any_additive_expr, any_product_or_div, bracket_list, dictionary,
     function_call_or_string_rulearg, variable,
 };
 use super::{PResult, body_block, list_or_single};
@@ -103,7 +103,7 @@ fn media_additive_expr(input: Span) -> PResult<Value> {
 }
 
 fn media_product(input: Span) -> PResult<Value> {
-    any_product(args, input)
+    any_product_or_div(args, input)
 }
 
 #[test]

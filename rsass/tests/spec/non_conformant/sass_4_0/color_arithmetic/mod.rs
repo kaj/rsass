@@ -6,8 +6,6 @@ fn runner() -> crate::TestRunner {
 
 mod addition;
 
-mod division;
-
 mod modulo;
 
 mod multiplication;

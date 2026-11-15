@@ -5,10 +5,11 @@ fn runner() -> crate::TestRunner {
 }
 
 #[test]
-#[ignore] // unexepected error
+#[ignore] // wrong error
 fn test() {
     assert_eq!(
-        runner().ok("@use \"sass:string\";\
+        runner().err(
+            "@use \"sass:string\";\
              \n@mixin odd( $selector, $n) {\
              \n  $selector: \"& + \" + $selector + \" + \" + $selector;\
              \n  $placeholder: string.unique_id();\
@@ -19,7 +20,17 @@ fn test() {
              \n}\n\
              \nul > {\
              \n  @include odd( li, 5 ) { background: #ccc;  }\
-             \n}\n"),
-        ""
+             \n}\n"
+        ),
+        "Error: The selector \"ul > +\" is invalid CSS.\
+         \n    ,\
+         \n6   |   #{$selector}:first-child {\
+         \n    |     ^^^^^^^^^ parent selector\
+         \n... |\
+         \n11  | ul > {\
+         \n    | ==== outer selector\
+         \n    \'\
+         \n  input.scss 6:5   odd()\
+         \n  input.scss 12:3  root stylesheet",
     );
 }

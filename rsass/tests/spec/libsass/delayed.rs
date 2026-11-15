@@ -5,6 +5,7 @@ fn runner() -> crate::TestRunner {
 }
 
 #[test]
+#[ignore] // wrong result
 fn test() {
     assert_eq!(
         runner().ok("@use \"sass:list\";\
@@ -42,30 +43,29 @@ fn test() {
              \n  fludge: (true and 3/4);\
              \n}"),
         "div {\
-         \n  hoo: 3/4;\
-         \n  goo: 0.75;\
-         \n  foo: 20;\
-         \n  foo: 1;\
-         \n  coo: 0.8888888889;\
+         \n  hoo: 3 / 4;\
+         \n  goo: 4 b;\
+         \n  foo: 15 / 4 b;\
+         \n  foo: 0.254 b;\
+         \n  coo: 2 / 3 / 4 b;\
          \n  bar: true;\
          \n  bar: false;\
          \n  bar: false;\
-         \n  blah: a;\
-         \n  blah: 0.75;\
-         \n  blah: b;\
-         \n  bloo: 0.75;\
-         \n  blix: \"hey 0.75 ho\";\
+         \n  blah: a 3;\
+         \n  blah: 4 b;\
+         \n  bloo: 3 / 4;\
+         \n  blix: \"hey 4 b ho\";\
          \n}\
-         \n@media screen and (hux: 3/4) {\
+         \n@media screen and (hux: 3 / 4) {\
          \n  div {\
          \n    color: red;\
          \n  }\
          \n}\
          \ndiv {\
-         \n  blah: \"ho 0.75 ho\";\
+         \n  blah: \"ho 4 b ho\";\
          \n}\
          \nspan {\
-         \n  fludge: 0.75;\
+         \n  fludge: 3 / 4;\
          \n}\n"
     );
 }

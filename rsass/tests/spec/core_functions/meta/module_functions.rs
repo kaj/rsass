@@ -3,13 +3,14 @@
 fn runner() -> crate::TestRunner {
     super::runner()
         .with_cwd("module_functions")
-        .mock_file("_util.scss", "@use \"sass:meta\";\n\n@mixin print-function-map($functions) {\n  a {\n    @each $name, $function in $functions {\n      #{$name}: meta.call($function);\n    }\n  }\n}\n")
+        .mock_file("_util.scss", "@use \"sass:map\";\n@use \"sass:meta\";\n\n@mixin print-function-map($functions) {\n  a {\n    names: meta.inspect(map.keys($functions));\n    @each $name, $function in $functions {\n      #{$name}: meta.call($function);\n    }\n  }\n}\n")
         .mock_file("as/_other.scss", "@function c() {@return c value}\n@function d() {@return d value}\n@function e() {@return e value}\n")
         .mock_file("dash_sensitive/_other.scss", "@function b-c() {@return b-c value}\n@function d_e() {@return d_e value}\n")
         .mock_file("empty/_other.scss", "// This module defines no functions.\n")
         .mock_file("error/before_load/_other.scss", "// This module defines no functions.\n")
         .mock_file("error/dash_sensitive/_other-module.scss", "// This module defines no functions.\n")
         .mock_file("error/global/_other.scss", "// This module defines no functions.\n")
+        .mock_file("escape/_other.scss", "@function \\24() {@return null}\n")
         .mock_file("module_value/_other.scss", "@function b() {@return b value}\n@function c() {@return c value}\n@function d() {@return d value}\n")
         .mock_file("multiple/_other.scss", "@function b() {@return b value}\n@function c() {@return c value}\n@function d() {@return d value}\n")
         .mock_file("named/_other.scss", "@function b() {@return b value}\n@function c() {@return c value}\n@function d() {@return d value}\n")
@@ -36,6 +37,7 @@ fn test_as() {
              \n@include util.print-function-map(meta.module-functions(\"b\"))\n"
         ),
         "a {\
+         \n  names: c, d, e;\
          \n  c: c value;\
          \n  d: d value;\
          \n  e: e value;\
@@ -75,6 +77,7 @@ fn dash_sensitive() {
              \n@include util.print-function-map(meta.module-functions(\"other\"));\n"
         ),
         "a {\
+         \n  names: b-c, d-e;\
          \n  b-c: b-c value;\
          \n  d-e: d_e value;\
          \n}\n"
@@ -224,6 +227,19 @@ mod error {
 }
 #[test]
 #[ignore] // unexepected error
+fn escape() {
+    let runner = runner().with_cwd("escape");
+    assert_eq!(
+        runner.ok("@use \"sass:meta\";\
+             \n@use \"other\";\n\
+             \na {b: meta.inspect(meta.module-functions(\"other\"))}\n"),
+        "a {\
+         \n  b: (\\$: get-function(\"\\\\$\"));\
+         \n}\n"
+    );
+}
+#[test]
+#[ignore] // unexepected error
 fn module_value() {
     let runner = runner().with_cwd("module_value");
     assert_eq!(
@@ -234,6 +250,7 @@ fn module_value() {
              \n@include util.print-function-map(meta.module-functions(meta.get-module(\"other\")));\n"
         ),
         "a {\
+         \n  names: b, c, d;\
          \n  b: b value;\
          \n  c: c value;\
          \n  d: d value;\
@@ -251,6 +268,7 @@ fn multiple() {
              \n@include util.print-function-map(meta.module-functions(\"other\"));\n"
         ),
         "a {\
+         \n  names: b, c, d;\
          \n  b: b value;\
          \n  c: c value;\
          \n  d: d value;\
@@ -268,6 +286,7 @@ fn named() {
              \n@include util.print-function-map(meta.module-functions($module: \"other\"));\n"
         ),
         "a {\
+         \n  names: b, c, d;\
          \n  b: b value;\
          \n  c: c value;\
          \n  d: d value;\
@@ -290,6 +309,7 @@ mod through_forward {
              \n@include util.print-function-map(meta.module-functions(\"used\"));\n"
         ),
         "a {\
+         \n  names: b-c, b-d, b-e;\
          \n  b-c: c value;\
          \n  b-d: d value;\
          \n  b-e: e value;\
@@ -307,6 +327,7 @@ mod through_forward {
              \n@include util.print-function-map(meta.module-functions(\"used\"));\n"
         ),
         "a {\
+         \n  names: b, c, d;\
          \n  b: b value;\
          \n  c: c value;\
          \n  d: d value;\
@@ -324,6 +345,7 @@ mod through_forward {
              \n@include util.print-function-map(meta.module-functions(\"used\"));\n"
         ),
         "a {\
+         \n  names: (d,);\
          \n  d: d value;\
          \n}\n"
     );
@@ -339,6 +361,7 @@ mod through_forward {
              \n@include util.print-function-map(meta.module-functions(\"used\"));\n"
         ),
         "a {\
+         \n  names: b, c;\
          \n  b: b value;\
          \n  c: c value;\
          \n}\n"
@@ -356,6 +379,7 @@ fn through_import() {
              \n@include util.print-function-map(meta.module-functions(\"used\"));\n"
         ),
         "a {\
+         \n  names: b, c, d;\
          \n  b: b value;\
          \n  c: c value;\
          \n  d: d value;\

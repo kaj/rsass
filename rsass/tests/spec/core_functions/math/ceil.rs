@@ -115,7 +115,7 @@ fn negative() {
 fn preserves_units() {
     assert_eq!(
         runner().ok("@use \"sass:math\";\
-             \na {b: math.ceil(7px / 4em) * 1em}\n"),
+             \na {b: math.ceil(math.div(7px, 4em)) * 1em}\n"),
         "a {\
          \n  b: 2px;\
          \n}\n"

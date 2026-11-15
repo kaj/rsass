@@ -8,6 +8,10 @@ mod comments;
 
 mod double_flag;
 
+mod global;
+
+mod normalize;
+
 mod semi_global;
 
 mod whitespace;

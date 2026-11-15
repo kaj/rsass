@@ -15,22 +15,8 @@ fn test() {
              \n  bar: meta.call(min, $foo...);\
              \n}\n"
         ),
-        "DEPRECATION WARNING [call-string]: Passing a string to call() is deprecated and will be illegal in Dart Sass 2.0.0.\n\
-         \nRecommendation: call(get-function(min))\n\
-         \n  ,\
-         \n4 |   bar: meta.call(min, $foo...);\
-         \n  |        ^^^^^^^^^^^^^^^^^^^^^^^\
-         \n  \'\
-         \n    input.scss 4:8  root stylesheet\n\
-         \nDEPRECATION WARNING [global-builtin]: Global built-in functions are deprecated and will be removed in Dart Sass 3.0.0.\
-         \nUse math.min instead.\n\
-         \nMore info and automated migrator: https://sass-lang.com/d/import\n\
-         \n  ,\
-         \n4 |   bar: meta.call(min, $foo...);\
-         \n  |        ^^^^^^^^^^^^^^^^^^^^^^^\
-         \n  \'\
-         \n    input.scss 4:8  root stylesheet\n\
-         \nError: blah is not a number.\
+        "Error: $function: min is not a function reference.\
+         \nCall meta.get-function() to get a reference for a function name.\
          \n  ,\
          \n4 |   bar: meta.call(min, $foo...);\
          \n  |        ^^^^^^^^^^^^^^^^^^^^^^^\

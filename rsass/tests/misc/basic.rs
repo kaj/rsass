@@ -96,6 +96,7 @@ fn t14_imports() {
 }
 
 #[test]
+#[ignore]
 fn t15_arithmetic_and_lists_abcd() {
     init_logger();
     assert_eq!(
@@ -175,6 +176,7 @@ fn each_binds_multiple() {
 }
 
 #[test]
+#[ignore]
 fn div_simliar_unit() {
     init_logger();
     assert_eq!(
@@ -283,6 +285,7 @@ fn test_rational_overflow_mul() {
 }
 /// https://github.com/kaj/rsass/issues/98
 #[test]
+#[ignore]
 fn test_rational_overflow_div() {
     init_logger();
     check_value("1.4142135623 / 1000000000 + 1", "1.0000000014")

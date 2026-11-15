@@ -154,6 +154,192 @@ fn conflict() {
          \n  input.scss 5:7  root stylesheet",
     );
 }
+mod escape {
+    fn runner() -> crate::TestRunner {
+        super::runner().with_cwd("escape")
+    }
+
+    mod quoted {
+        fn runner() -> crate::TestRunner {
+            super::runner().with_cwd("quoted")
+        }
+
+        #[test]
+        #[ignore] // wrong error
+        fn dash_insensitive() {
+            let runner = runner().with_cwd("dash_insensitive");
+            assert_eq!(
+                runner.err(
+                    "@use \"sass:meta\";\
+             \n@mixin a-b {}\
+             \nc {d: meta.get-mixin(\"a\\\\5f b\")}\n"
+                ),
+                "DEPRECATION WARNING [meta-escape]: meta.get-mixin() will interpret the\
+         \nquoted string \"a\\\\5f b\" as the semantic value of an identifier\
+         \nin Dart Sass 3.0.0. For forwards-compatibility, use an unquoted string instead:\n\
+         \nSuggestion: meta.get-mixin(a\\\\5f\\ b))\n\
+         \nMore info: https://sass-lang.com/d/meta-escape\n\
+         \n  ,\
+         \n3 | c {d: meta.get-mixin(\"a\\\\5f b\")}\
+         \n  |       ^^^^^^^^^^^^^^^^^^^^^^^^^\
+         \n  \'\
+         \n    input.scss 3:7  root stylesheet\n\
+         \nError: Mixin not found: \"a\\\\5f b\"\
+         \n  ,\
+         \n3 | c {d: meta.get-mixin(\"a\\\\5f b\")}\
+         \n  |       ^^^^^^^^^^^^^^^^^^^^^^^^^\
+         \n  \'\
+         \n  input.scss 3:7  root stylesheet",
+            );
+        }
+        #[test]
+        #[ignore] // wrong error
+        fn non_normalized() {
+            let runner = runner().with_cwd("non_normalized");
+            assert_eq!(
+                runner.err(
+                    "@use \"sass:meta\";\
+             \n@mixin \\$ {}\
+             \na {b: meta.get-mixin(\"\\\\24\")}\n"
+                ),
+                "DEPRECATION WARNING [meta-escape]: meta.get-mixin() will interpret the\
+         \nquoted string \"\\\\24\" as the semantic value of an identifier\
+         \nin Dart Sass 3.0.0. For forwards-compatibility, use an unquoted string instead:\n\
+         \nSuggestion: meta.get-mixin(\\\\24))\n\
+         \nMore info: https://sass-lang.com/d/meta-escape\n\
+         \n  ,\
+         \n3 | a {b: meta.get-mixin(\"\\\\24\")}\
+         \n  |       ^^^^^^^^^^^^^^^^^^^^^^\
+         \n  \'\
+         \n    input.scss 3:7  root stylesheet\n\
+         \nError: Mixin not found: \"\\\\24\"\
+         \n  ,\
+         \n3 | a {b: meta.get-mixin(\"\\\\24\")}\
+         \n  |       ^^^^^^^^^^^^^^^^^^^^^^\
+         \n  \'\
+         \n  input.scss 3:7  root stylesheet",
+            );
+        }
+        #[test]
+        #[ignore] // wrong error
+        fn semantic() {
+            let runner = runner().with_cwd("semantic");
+            assert_eq!(
+                runner.err(
+                    "@use \"sass:meta\";\
+             \n@mixin \\$ {}\
+             \na {b: meta.get-mixin(\"$\")}\n"
+                ),
+                "DEPRECATION WARNING [meta-escape]: meta.get-mixin() will interpret the\
+         \nquoted string \"$\" as the semantic value of an identifier\
+         \nin Dart Sass 3.0.0. For forwards-compatibility, use an unquoted string instead:\n\
+         \nSuggestion: meta.get-mixin(\\$))\n\
+         \nMore info: https://sass-lang.com/d/meta-escape\n\
+         \n  ,\
+         \n3 | a {b: meta.get-mixin(\"$\")}\
+         \n  |       ^^^^^^^^^^^^^^^^^^^\
+         \n  \'\
+         \n    input.scss 3:7  root stylesheet\n\
+         \nError: Mixin not found: \"$\"\
+         \n  ,\
+         \n3 | a {b: meta.get-mixin(\"$\")}\
+         \n  |       ^^^^^^^^^^^^^^^^^^^\
+         \n  \'\
+         \n  input.scss 3:7  root stylesheet",
+            );
+        }
+    }
+    mod unquoted {
+        fn runner() -> crate::TestRunner {
+            super::runner().with_cwd("unquoted")
+        }
+
+        #[test]
+        #[ignore] // wrong error
+        fn dash_insensitive() {
+            let runner = runner().with_cwd("dash_insensitive");
+            assert_eq!(
+                runner.err(
+                    "@use \"sass:meta\";\
+             \n@use \"sass:string\";\
+             \n@mixin a-b {}\
+             \nc {d: meta.get-mixin(string.unquote(\"a\\\\5f b\"))}\n"
+                ),
+                "DEPRECATION WARNING [meta-escape]: meta.get-mixin() will interpret the\
+         \nunquoted string `a\\5f b` as its value with escapes resolved in Dart Sass 3.0.0. For forwards-compatibility, use an unquoted string in canonical form instead:\n\
+         \nSuggestion: meta.get-mixin(a_b)\n\
+         \nMore info: https://sass-lang.com/d/meta-escape\n\
+         \n  ,\
+         \n4 | c {d: meta.get-mixin(string.unquote(\"a\\\\5f b\"))}\
+         \n  |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\
+         \n  \'\
+         \n    input.scss 4:7  root stylesheet\n\
+         \nError: Mixin not found: a\\5f b\
+         \n  ,\
+         \n4 | c {d: meta.get-mixin(string.unquote(\"a\\\\5f b\"))}\
+         \n  |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\
+         \n  \'\
+         \n  input.scss 4:7  root stylesheet",
+            );
+        }
+        #[test]
+        #[ignore] // wrong error
+        fn non_normalized() {
+            let runner = runner().with_cwd("non_normalized");
+            assert_eq!(
+                runner.err(
+                    "@use \"sass:meta\";\
+             \n@use \"sass:string\";\
+             \n@mixin \\$ {}\
+             \na {b: meta.get-mixin(string.unquote(\"\\\\24\"))}\n"
+                ),
+                "DEPRECATION WARNING [meta-escape]: meta.get-mixin() will interpret the\
+         \nunquoted string `\\24` as its value with escapes resolved in Dart Sass 3.0.0. For forwards-compatibility, use an unquoted string in canonical form instead:\n\
+         \nSuggestion: meta.get-mixin(\\$)\n\
+         \nMore info: https://sass-lang.com/d/meta-escape\n\
+         \n  ,\
+         \n4 | a {b: meta.get-mixin(string.unquote(\"\\\\24\"))}\
+         \n  |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\
+         \n  \'\
+         \n    input.scss 4:7  root stylesheet\n\
+         \nError: Mixin not found: \\24\
+         \n  ,\
+         \n4 | a {b: meta.get-mixin(string.unquote(\"\\\\24\"))}\
+         \n  |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\
+         \n  \'\
+         \n  input.scss 4:7  root stylesheet",
+            );
+        }
+        #[test]
+        #[ignore] // wrong error
+        fn semantic() {
+            let runner = runner().with_cwd("semantic");
+            assert_eq!(
+                runner.err(
+                    "@use \"sass:meta\";\
+             \n@use \"sass:string\";\
+             \n@mixin \\$ {}\
+             \na {b: meta.get-mixin(string.unquote(\"$\"))}\n"
+                ),
+                "DEPRECATION WARNING [meta-escape]: meta.get-mixin() will throw an error or\
+         \nthe unquoted string `$` in Dart Sass 3.0.0 because it\
+         \nisn\'t a valid CSS identifier.\n\
+         \nMore info: https://sass-lang.com/d/meta-escape\n\
+         \n  ,\
+         \n4 | a {b: meta.get-mixin(string.unquote(\"$\"))}\
+         \n  |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\
+         \n  \'\
+         \n    input.scss 4:7  root stylesheet\n\
+         \nError: Mixin not found: $\
+         \n  ,\
+         \n4 | a {b: meta.get-mixin(string.unquote(\"$\"))}\
+         \n  |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\
+         \n  \'\
+         \n  input.scss 4:7  root stylesheet",
+            );
+        }
+    }
+}
 mod module {
     fn runner() -> crate::TestRunner {
         super::runner().with_cwd("module")

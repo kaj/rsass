@@ -7,6 +7,80 @@ fn runner() -> crate::TestRunner {
 mod error {
     use super::runner;
 
+    mod non_numeric {
+        use super::runner;
+
+        mod both {
+            use super::runner;
+
+            #[test]
+            #[ignore] // missing error
+            fn color() {
+                assert_eq!(
+                    runner().err(
+                        "@use \"sass:math\";\
+             \na {b: math.div(red, blue)}\n"
+                    ),
+                    "Error: Undefined operation \"red / blue\".\
+         \n  ,\
+         \n2 | a {b: math.div(red, blue)}\
+         \n  |       ^^^^^^^^^^^^^^^^^^^\
+         \n  \'\
+         \n  input.scss 2:7  root stylesheet",
+                );
+            }
+        }
+        mod denominator {
+            use super::runner;
+
+            #[test]
+            #[ignore] // missing error
+            fn color() {
+                assert_eq!(
+                    runner().err(
+                        "@use \"sass:math\";\
+             \na {b: math.div(6, red)}\n"
+                    ),
+                    "Error: Undefined operation \"6 / red\".\
+         \n  ,\
+         \n2 | a {b: math.div(6, red)}\
+         \n  |       ^^^^^^^^^^^^^^^^\
+         \n  \'\
+         \n  input.scss 2:7  root stylesheet",
+                );
+            }
+        }
+        mod numerator {
+            use super::runner;
+
+            #[test]
+            #[ignore] // missing error
+            fn color() {
+                assert_eq!(
+                    runner().err(
+                        "@use \"sass:math\";\
+             \na {b: math.div(red, 3)}\n"
+                    ),
+                    "Error: Undefined operation \"red / 3\".\
+         \n  ,\
+         \n2 | a {b: math.div(red, 3)}\
+         \n  |       ^^^^^^^^^^^^^^^^\
+         \n  \'\
+         \n  input.scss 2:7  root stylesheet",
+                );
+            }
+            #[test]
+            fn string() {
+                assert_eq!(
+                    runner().ok("@use \"sass:math\";\
+             \na {b: math.div(b, 3)}\n"),
+                    "a {\
+         \n  b: b/3;\
+         \n}\n"
+                );
+            }
+        }
+    }
     #[test]
     fn too_few_args() {
         assert_eq!(
@@ -49,37 +123,43 @@ mod error {
 mod non_numeric {
     use super::runner;
 
-    #[test]
-    fn denominator() {
-        assert_eq!(
-            runner().ok("@use \"sass:meta\";\
-             \n@use \"sass:math\";\
-             \na {\
-             \n  $result: math.div(6, b);\
-             \n  value: $result;\
-             \n  type: meta.type-of($result);\
-             \n}\n"),
-            "a {\
-         \n  value: 6/b;\
-         \n  type: string;\
+    mod denominator {
+        use super::runner;
+
+        #[test]
+        fn calculation() {
+            assert_eq!(
+                runner().ok("@use \"sass:math\";\
+             \na {b: math.div(6, calc(1px + 1%))}\n"),
+                "a {\
+         \n  b: 6/calc(1px + 1%);\
          \n}\n"
-        );
+            );
+        }
+        #[test]
+        fn string() {
+            assert_eq!(
+                runner().ok("@use \"sass:math\";\
+             \na {b: math.div(6, b)}\n"),
+                "a {\
+         \n  b: 6/b;\
+         \n}\n"
+            );
+        }
     }
-    #[test]
-    fn numerator() {
-        assert_eq!(
-            runner().ok("@use \"sass:meta\";\
-             \n@use \"sass:math\";\
-             \na {\
-             \n  $result: math.div(b, 3);\
-             \n  value: $result;\
-             \n  type: meta.type-of($result);\
-             \n}\n"),
-            "a {\
-         \n  value: b/3;\
-         \n  type: string;\
+    mod numerator {
+        use super::runner;
+
+        #[test]
+        fn calculation() {
+            assert_eq!(
+                runner().ok("@use \"sass:math\";\
+             \na {b: math.div(calc(1px + 1%), 3)}\n"),
+                "a {\
+         \n  b: calc(1px + 1%)/3;\
          \n}\n"
-        );
+            );
+        }
     }
 }
 mod unit {

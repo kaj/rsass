@@ -106,38 +106,6 @@ mod none {
             );
         }
     }
-    mod slash_list {
-        use super::runner;
-
-        #[test]
-        #[ignore] // unexepected error
-        fn alpha() {
-            assert_eq!(
-                runner().ok("@use \'sass:list\';\
-             \n@use \'core_functions/color/utils\';\
-             \n@include utils.inspect(oklab(list.slash(1% 2 3, none)));\n"),
-                "a {\
-         \n  value: oklab(1% 2 3 / none);\
-         \n  space: oklab;\
-         \n  channels: 1% 2 3 / none;\
-         \n}\n"
-            );
-        }
-        #[test]
-        #[ignore] // unexepected error
-        fn b() {
-            assert_eq!(
-                runner().ok("@use \'sass:list\';\
-             \n@use \'core_functions/color/utils\';\
-             \n@include utils.inspect(oklab(list.slash(1% 2 none, 0.4)));\n"),
-                "a {\
-         \n  value: oklab(1% 2 none / 0.4);\
-         \n  space: oklab;\
-         \n  channels: 1% 2 none / 0.4;\
-         \n}\n"
-            );
-        }
-    }
 }
 #[test]
 #[ignore] // unexepected error
@@ -188,40 +156,11 @@ mod relative_color {
             runner().ok("@use \'core_functions/color/utils\';\
              \n@include utils.inspect(oklab(from #aaa l a b / 25%));\n"),
             "a {\
-         \n  value: oklab(from #aaa l a b/25%);\
+         \n  value: oklab(from #aaa l a b / 25%);\
          \n  type: string;\
          \n}\n"
         );
     }
-    #[test]
-    #[ignore] // unexepected error
-    fn slash_list() {
-        assert_eq!(
-        runner().ok(
-            "@use \'sass:list\';\
-             \n@use \'core_functions/color/utils\';\
-             \n@include utils.inspect(oklab(list.slash(from #aaa l a b, 25%)));\n"
-        ),
-        "a {\
-         \n  value: oklab(from #aaa l a b / 25%);\
-         \n  type: string;\
-         \n}\n"
-    );
-    }
-}
-#[test]
-#[ignore] // unexepected error
-fn slash_list() {
-    assert_eq!(
-        runner().ok("@use \"sass:list\";\
-             \n@use \'core_functions/color/utils\';\
-             \n@include utils.inspect(oklab(list.slash(1% 2 3, 0.4)));\n"),
-        "a {\
-         \n  value: oklab(1% 2 3 / 0.4);\
-         \n  space: oklab;\
-         \n  channels: 1% 2 3 / 0.4;\
-         \n}\n"
-    );
 }
 #[test]
 #[ignore] // unexepected error

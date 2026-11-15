@@ -8,13 +8,7 @@ mod adjust;
 
 mod adjust_color;
 
-mod adjust_hue;
-
 mod alpha;
-
-mod blackness;
-
-mod blue;
 
 mod change;
 
@@ -24,23 +18,11 @@ mod color;
 
 mod complement;
 
-mod darken;
-
-mod desaturate;
-
-mod fade_in;
-
-mod fade_out;
-
 mod grayscale;
-
-mod green;
 
 mod hsl;
 
 mod hsla;
-
-mod hue;
 
 mod hwb;
 
@@ -60,27 +42,19 @@ mod lab;
 
 mod lch;
 
-mod lighten;
-
-mod lightness;
-
 mod mix;
+
+mod obsolete;
 
 mod oklab;
 
 mod oklch;
-
-mod red;
 
 mod rgb;
 
 mod rgba;
 
 mod same;
-
-mod saturate;
-
-mod saturation;
 
 mod scale;
 
@@ -89,5 +63,3 @@ mod space;
 mod to_gamut;
 
 mod to_space;
-
-mod whiteness;

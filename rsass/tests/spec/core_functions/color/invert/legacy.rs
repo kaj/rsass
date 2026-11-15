@@ -256,33 +256,3 @@ mod space {
         }
     }
 }
-mod units {
-    use super::runner;
-
-    mod weight {
-        use super::runner;
-
-        #[test]
-        #[ignore] // wrong result
-        fn unitless() {
-            assert_eq!(
-                runner().ok("@use \"sass:color\";\
-             \na {b: color.invert(turquoise, 10)}\n"),
-                "a {\
-         \n  b: rgb(30.0784313725%, 80.2745098039%, 75.2549019608%);\
-         \n}\n"
-            );
-        }
-        #[test]
-        #[ignore] // wrong result
-        fn unknown() {
-            assert_eq!(
-                runner().ok("@use \"sass:color\";\
-             \na {b: color.invert(turquoise, 10px)}\n"),
-                "a {\
-         \n  b: rgb(30.0784313725%, 80.2745098039%, 75.2549019608%);\
-         \n}\n"
-            );
-        }
-    }
-}

@@ -198,7 +198,7 @@ mod first {
         fn and_slash() {
             assert_eq!(
                 runner().ok("@use \"sass:list\";\
-             \na {b: list.join((), list.slash(1, 2, 3))}\n"),
+             \na {b: list.join((), 1 / 2 / 3)}\n"),
                 "a {\
          \n  b: 1 / 2 / 3;\
          \n}\n"
@@ -238,7 +238,7 @@ mod map {
             assert_eq!(
                 runner().ok("@use \"sass:list\";\
              \n@use \"core_functions/list/utils\";\
-             \na {b: list.join(utils.$empty-map, list.slash(1, 2, 3))}\n"),
+             \na {b: list.join(utils.$empty-map, 1 / 2 / 3)}\n"),
                 "a {\
          \n  b: 1 / 2 / 3;\
          \n}\n"
@@ -292,7 +292,7 @@ mod map {
             assert_eq!(
                 runner().ok("@use \"sass:list\";\
              \n@use \"core_functions/list/utils\";\
-             \na {b: list.join(list.slash(1, 2, 3), utils.$empty-map)}\n"),
+             \na {b: list.join(1 / 2 / 3, utils.$empty-map)}\n"),
                 "a {\
          \n  b: 1 / 2 / 3;\
          \n}\n"
@@ -381,7 +381,7 @@ mod second {
         fn slash() {
             assert_eq!(
                 runner().ok("@use \"sass:list\";\
-             \na {b: list.join(list.slash(1, 2, 3), ())}\n"),
+             \na {b: list.join(1 / 2 / 3, ())}\n"),
                 "a {\
          \n  b: 1 / 2 / 3;\
          \n}\n"

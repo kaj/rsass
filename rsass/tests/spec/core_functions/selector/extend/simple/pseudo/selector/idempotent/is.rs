@@ -39,3 +39,16 @@ fn simple() {
          \n}\n"
     );
 }
+#[test]
+#[ignore] // wrong result
+fn where_in_extender() {
+    assert_eq!(
+        runner().ok(
+            "@use \"sass:selector\";\
+             \na {b: selector.extend(\":is(.c)\", \".c\", \":where(.d, .e)\")}\n"
+        ),
+        "a {\
+         \n  b: :is(.c, :where(.d, .e));\
+         \n}\n"
+    );
+}

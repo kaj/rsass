@@ -52,7 +52,7 @@ mod calculation {
              \n@include utils.inspect(oklch(1% 0.2 3deg / calc(1px + 1%)));\n"
         ),
         "a {\
-         \n  value: oklch(1% 0.2 3deg/calc(1px + 1%));\
+         \n  value: oklch(1% 0.2 3deg / calc(1px + 1%));\
          \n  type: string;\
          \n}\n"
     );
@@ -71,7 +71,7 @@ mod multi_argument_var {
                 runner().ok("@use \'core_functions/color/utils\';\
              \n@include utils.inspect(oklch(var(--foo) / 0.4));\n"),
                 "a {\
-         \n  value: oklch(var(--foo)/0.4);\
+         \n  value: oklch(var(--foo) / 0.4);\
          \n  type: string;\
          \n}\n"
             );
@@ -163,7 +163,7 @@ mod var {
             runner().ok("@use \'core_functions/color/utils\';\
              \n@include utils.inspect(oklch(1% 0.2 3deg / var(--foo)));\n"),
             "a {\
-         \n  value: oklch(1% 0.2 3deg/var(--foo));\
+         \n  value: oklch(1% 0.2 3deg / var(--foo));\
          \n  type: string;\
          \n}\n"
         );

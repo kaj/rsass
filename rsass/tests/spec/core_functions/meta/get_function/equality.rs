@@ -10,34 +10,30 @@ mod built_in {
     #[test]
     fn different() {
         assert_eq!(
-        runner().ok(
-            "@use \"sass:meta\";\
-             \na {b: meta.get-function(lighten) == meta.get-function(darken)}\n"
-        ),
-        "a {\
+            runner().ok("@use \"sass:meta\";\
+             \na {b: meta.get-function(rgb) == meta.get-function(hsl)}\n"),
+            "a {\
          \n  b: false;\
          \n}\n"
-    );
+        );
     }
     #[test]
     fn same() {
         assert_eq!(
-        runner().ok(
-            "@use \"sass:meta\";\
-             \na {b: meta.get-function(lighten) == meta.get-function(lighten)}\n"
-        ),
-        "a {\
+            runner().ok("@use \"sass:meta\";\
+             \na {b: meta.get-function(rgb) == meta.get-function(rgb)}\n"),
+            "a {\
          \n  b: true;\
          \n}\n"
-    );
+        );
     }
 }
 #[test]
 fn same_value() {
     assert_eq!(
         runner().ok("@use \"sass:meta\";\
-             \n$lighten-fn: meta.get-function(lighten);\
-             \na {b: $lighten-fn == $lighten-fn}\n"),
+             \n$rgb-fn: meta.get-function(rgb);\
+             \na {b: $rgb-fn == $rgb-fn}\n"),
         "a {\
          \n  b: true;\
          \n}\n"

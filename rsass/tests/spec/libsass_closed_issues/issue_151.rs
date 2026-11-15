@@ -5,10 +5,10 @@ fn runner() -> crate::TestRunner {
 }
 
 #[test]
+#[ignore] // unexepected error
 fn test() {
     assert_eq!(
-        runner().err(
-            "@use \"sass:color\";\
+        runner().ok("@use \"sass:color\";\
              \ndiv.colors {\
              \n  background: color.grayscale(red);\
              \n  background: saturate(red);\
@@ -27,13 +27,25 @@ fn test() {
              \n  -webkit-filter: grayscale(0.3);\
              \n  -webkit-filter: saturate(0.3);\
              \n  -webkit-filter: invert(0.3);\
-             \n}\n"
-        ),
-        "Error: $amount: red is not a number.\
-         \n  ,\
-         \n4 |   background: saturate(red);\
-         \n  |               ^^^^^^^^^^^^^\
-         \n  \'\
-         \n  input.scss 4:15  root stylesheet",
+             \n}\n"),
+        "div.colors {\
+         \n  background: rgb(50%, 50%, 50%);\
+         \n  background: saturate(red);\
+         \n  background: aqua;\
+         \n  background: 1;\
+         \n  color: #666666;\
+         \n  color: saturate(#369);\
+         \n  color: rgb(12%, 40%, 68%);\
+         \n  color: #cc9966;\
+         \n  color: 1;\
+         \n}\
+         \ndiv.numbers {\
+         \n  filter: grayscale(30%);\
+         \n  filter: saturate(30%);\
+         \n  filter: invert(30%);\
+         \n  -webkit-filter: grayscale(0.3);\
+         \n  -webkit-filter: saturate(0.3);\
+         \n  -webkit-filter: invert(0.3);\
+         \n}\n"
     );
 }

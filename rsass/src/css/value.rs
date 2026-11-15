@@ -78,6 +78,7 @@ impl Value {
     /// Check that the value is valid in css.
     pub fn valid_css(self) -> Result<Self, InvalidCss> {
         match self {
+            ref v if v.is_null() => Ok(self),
             Self::Numeric(ref num, _) => {
                 if num.unit.valid_in_css() {
                     Ok(self)
@@ -101,6 +102,9 @@ impl Value {
                 if v.is_empty() {
                     Err(InvalidCss::Value(self))
                 } else {
+                    for item in v {
+                        item.clone().valid_css()?;
+                    }
                     Ok(self)
                 }
             }

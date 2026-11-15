@@ -46,28 +46,14 @@ mod blackness {
         use super::runner;
 
         #[test]
-        fn none() {
-            assert_eq!(
-                runner().err(
-                    "@use \"sass:color\";\
-             \na {b: color.hwb(0, 30%, 40, 0.5)}\n"
-                ),
-                "Error: $blackness: Expected 40 to have unit \"%\".\
-         \n  ,\
-         \n2 | a {b: color.hwb(0, 30%, 40, 0.5)}\
-         \n  |       ^^^^^^^^^^^^^^^^^^^^^^^^^^\
-         \n  \'\
-         \n  input.scss 2:7  root stylesheet",
-            );
-        }
-        #[test]
+        #[ignore] // wrong error
         fn wrong() {
             assert_eq!(
                 runner().err(
                     "@use \"sass:color\";\
              \na {b: color.hwb(0, 30%, 40px, 0.5)}\n"
                 ),
-                "Error: $blackness: Expected 40px to have unit \"%\".\
+                "Error: $blackness: Expected 40px to have unit \"%\" or no units.\
          \n  ,\
          \n2 | a {b: color.hwb(0, 30%, 40px, 0.5)}\
          \n  |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\
@@ -120,28 +106,14 @@ mod whiteness {
         use super::runner;
 
         #[test]
-        fn none() {
-            assert_eq!(
-                runner().err(
-                    "@use \"sass:color\";\
-             \na {b: color.hwb(0, 30, 40%, 0.5)}\n"
-                ),
-                "Error: $whiteness: Expected 30 to have unit \"%\".\
-         \n  ,\
-         \n2 | a {b: color.hwb(0, 30, 40%, 0.5)}\
-         \n  |       ^^^^^^^^^^^^^^^^^^^^^^^^^^\
-         \n  \'\
-         \n  input.scss 2:7  root stylesheet",
-            );
-        }
-        #[test]
+        #[ignore] // wrong error
         fn wrong() {
             assert_eq!(
                 runner().err(
                     "@use \"sass:color\";\
              \na {b: color.hwb(0, 30px, 40%, 0.5)}\n"
                 ),
-                "Error: $whiteness: Expected 30px to have unit \"%\".\
+                "Error: $whiteness: Expected 30px to have unit \"%\" or no units.\
          \n  ,\
          \n2 | a {b: color.hwb(0, 30px, 40%, 0.5)}\
          \n  |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\

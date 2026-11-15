@@ -8,13 +8,12 @@ fn runner() -> crate::TestRunner {
 fn test() {
     assert_eq!(
         runner().ok(
-            "test {\r\
-             \n  filter: progid:DXImageTransform.Microsoft.gradient( startColorstr=\'#223344\', endColorstr=\'#112233\',GradientType=0 );\r\
-             \n}\r\
-             \n\r\
-             \n@mixin opacity($opacity) {\r\
-             \n    opacity: $opacity / 100;\r\
-             \n    filter: alpha(opacity=$opacity);\r\
+            "test {\
+             \n  filter: progid:DXImageTransform.Microsoft.gradient( startColorstr=\'#223344\', endColorstr=\'#112233\',GradientType=0 );\
+             \n}\n\
+             \n@mixin opacity($opacity) {\
+             \n    opacity: $opacity / 100;\
+             \n    filter: alpha(opacity=$opacity);\
              \n}"
         ),
         "test {\

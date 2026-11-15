@@ -4,37 +4,9 @@ fn runner() -> crate::TestRunner {
     super::runner().with_cwd("selector_pseudo")
 }
 
-mod leading {
-    use super::runner;
-
-    #[test]
-    fn multiple() {
-        assert_eq!(runner().ok(":is(+ ~ a) {b: c}\n"), "");
-    }
-    mod single {
-        use super::runner;
-
-        #[test]
-        fn child() {
-            assert_eq!(runner().ok(":is(> a) {b: c}\n"), "");
-        }
-        #[test]
-        fn next_sibling() {
-            assert_eq!(runner().ok(":is(+ a) {b: c}\n"), "");
-        }
-        #[test]
-        fn sibling() {
-            assert_eq!(runner().ok(":is(~ a) {b: c}\n"), "");
-        }
-    }
-}
 mod middle {
     use super::runner;
 
-    #[test]
-    fn multiple() {
-        assert_eq!(runner().ok(":is(a > + b) {c: d}\n"), "");
-    }
     mod single {
         use super::runner;
 
@@ -64,30 +36,6 @@ mod middle {
          \n  c: d;\
          \n}\n"
             );
-        }
-    }
-}
-mod trailing {
-    use super::runner;
-
-    #[test]
-    fn multiple() {
-        assert_eq!(runner().ok(":is(a +) {b: c}\n"), "");
-    }
-    mod single {
-        use super::runner;
-
-        #[test]
-        fn child() {
-            assert_eq!(runner().ok(":is(a >) {b: c}\n"), "");
-        }
-        #[test]
-        fn next_sibling() {
-            assert_eq!(runner().ok(":is(a +) {b: c}\n"), "");
-        }
-        #[test]
-        fn sibling() {
-            assert_eq!(runner().ok(":is(a ~) {b: c}\n"), "");
         }
     }
 }

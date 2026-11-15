@@ -278,7 +278,7 @@ mod unification {
                 runner().ok("@use \"sass:selector\";\
              \na {b: selector.extend(\".c:is(d)\", \":is(d)\", \"d.e\")}\n"),
                 "a {\
-         \n  b: .c:is(d);\
+         \n  b: d.c;\
          \n}\n"
             );
         }

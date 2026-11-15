@@ -7,5 +7,3 @@ fn runner() -> crate::TestRunner {
 mod alpha;
 
 mod no_alpha;
-
-mod slash_list;

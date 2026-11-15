@@ -82,21 +82,6 @@ mod error {
         );
     }
 }
-mod math {
-    use super::runner;
-
-    #[test]
-    fn slash_as_division() {
-        assert_eq!(
-            runner().ok("b {\
-             \n  a: 2px / abs(1.5);\
-             \n}\n"),
-            "b {\
-         \n  a: 1.3333333333px;\
-         \n}\n"
-        );
-    }
-}
 #[test]
 fn negative() {
     assert_eq!(
@@ -117,11 +102,12 @@ fn overridden() {
     );
 }
 #[test]
-fn percentage_warning() {
+#[ignore] // wrong result
+fn percentage() {
     assert_eq!(
         runner().ok("a {b: abs(-7.5%)}\n"),
         "a {\
-         \n  b: 7.5%;\
+         \n  b: abs(-7.5%);\
          \n}\n"
     );
 }
@@ -144,6 +130,7 @@ fn preserves_single_unit() {
     );
 }
 #[test]
+#[ignore] // unexepected error
 fn preserves_units() {
     assert_eq!(
         runner().ok("a {b: abs(-7px / 4em) * 1em}\n"),

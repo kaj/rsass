@@ -5,10 +5,18 @@ fn runner() -> crate::TestRunner {
 }
 
 #[test]
+#[ignore] // missing error
 fn test() {
     assert_eq!(
-        runner().ok("> > E {\
-             \n  a: b; }\n"),
-        ""
+        runner().err(
+            "> > E {\
+             \n  a: b; }\n"
+        ),
+        "Error: expected selector.\
+         \n  ,\
+         \n1 | > > E {\
+         \n  |   ^\
+         \n  \'\
+         \n  input.scss 1:3  root stylesheet",
     );
 }

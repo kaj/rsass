@@ -5,6 +5,7 @@ fn runner() -> crate::TestRunner {
 }
 
 #[test]
+#[ignore] // wrong error
 fn test() {
     assert_eq!(
         runner().err(
@@ -14,13 +15,12 @@ fn test() {
         "Error: $extendee: Parent selectors aren\'t allowed here.\
          \n  ,\
          \n1 | &b\
-         \n  | ^^\
+         \n  | ^^ \
          \n  \'\
-         \n  - 1:1  root stylesheet\
-         \n  ,\
+         \n  ,--> input.scss\
          \n2 | @debug(selector.extend(\".a .b\", \"&b\", ndll));\
-         \n  |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\
+         \n  |        ==================================== invocation\
          \n  \'\
-         \n  input.scss 2:8  root stylesheet",
+         \n  - 1:1  root stylesheet",
     );
 }

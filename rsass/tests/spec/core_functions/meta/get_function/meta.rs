@@ -8,9 +8,9 @@ fn runner() -> crate::TestRunner {
 fn inspect() {
     assert_eq!(
         runner().ok("@use \"sass:meta\";\n\
-             \na {b: meta.inspect(meta.get-function(lighten))};\n"),
+             \na {b: meta.inspect(meta.get-function(rgb))};\n"),
         "a {\
-         \n  b: get-function(\"lighten\");\
+         \n  b: get-function(\"rgb\");\
          \n}\n"
     );
 }
@@ -18,7 +18,7 @@ fn inspect() {
 fn type_of() {
     assert_eq!(
         runner().ok("@use \"sass:meta\";\n\
-             \na {b: meta.type-of(meta.get-function(lighten))};\n"),
+             \na {b: meta.type-of(meta.get-function(rgb))};\n"),
         "a {\
          \n  b: function;\
          \n}\n"

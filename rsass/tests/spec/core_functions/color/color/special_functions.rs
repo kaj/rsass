@@ -58,7 +58,7 @@ mod calculation {
              \n@include utils.inspect(color(srgb 0.1 0.2 0.3 / calc(1px + 1%)));\n"
         ),
         "a {\
-         \n  value: color(srgb 0.1 0.2 0.3/calc(1px + 1%));\
+         \n  value: color(srgb 0.1 0.2 0.3 / calc(1px + 1%));\
          \n  type: string;\
          \n}\n"
     );
@@ -77,7 +77,7 @@ mod multi_argument_var {
                 runner().ok("@use \'core_functions/color/utils\';\
              \n@include utils.inspect(color(srgb var(--foo) / 0.4));\n"),
                 "a {\
-         \n  value: color(srgb var(--foo)/0.4);\
+         \n  value: color(srgb var(--foo) / 0.4);\
          \n  type: string;\
          \n}\n"
             );
@@ -171,7 +171,7 @@ mod var {
              \n@include utils.inspect(color(srgb 0.1 0.2 0.3 / var(--foo)));\n"
         ),
         "a {\
-         \n  value: color(srgb 0.1 0.2 0.3/var(--foo));\
+         \n  value: color(srgb 0.1 0.2 0.3 / var(--foo));\
          \n  type: string;\
          \n}\n"
     );

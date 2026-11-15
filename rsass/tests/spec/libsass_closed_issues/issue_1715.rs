@@ -5,22 +5,14 @@ fn runner() -> crate::TestRunner {
 }
 
 #[test]
+#[ignore] // unexepected error
 fn test() {
     assert_eq!(
-        runner().err(
-            "div {\
+        runner().ok("div {\
              \n  color: red(blue, purple);\
-             \n}"
-        ),
-        "Error: Only 1 argument allowed, but 2 were passed.\
-         \n  ,--> input.scss\
-         \n2 |   color: red(blue, purple);\
-         \n  |          ^^^^^^^^^^^^^^^^^ invocation\
-         \n  \'\
-         \n  ,--> sass:color\
-         \n1 | @function red($color) {\
-         \n  |           =========== declaration\
-         \n  \'\
-         \n  input.scss 2:10  root stylesheet",
+             \n}"),
+        "div {\
+         \n  color: red(blue, purple);\
+         \n}\n"
     );
 }

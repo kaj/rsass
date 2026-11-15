@@ -148,7 +148,7 @@ mod modifier {
             use super::runner;
 
             #[test]
-            #[ignore] // unexepected error
+            #[ignore] // wrong result
             fn loud() {
                 assert_eq!(
                     runner().ok("@import \"a.css\" b(c /**/)\n"),

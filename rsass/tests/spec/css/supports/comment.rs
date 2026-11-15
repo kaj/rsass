@@ -419,7 +419,7 @@ mod function {
         use super::runner;
 
         #[test]
-        #[ignore] // unexepected error
+        #[ignore] // wrong result
         fn loud() {
             assert_eq!(
                 runner().ok("@supports a(b /**/) {c {d: e}}\n"),

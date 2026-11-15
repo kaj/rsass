@@ -119,52 +119,6 @@ mod none {
             );
         }
     }
-    mod slash_list {
-        use super::runner;
-
-        #[test]
-        #[ignore] // unexepected error
-        fn alpha() {
-            assert_eq!(
-                runner().ok("@use \'sass:list\';\
-             \n@use \'core_functions/color/utils\';\
-             \n@include utils.inspect(lab(list.slash(1% 2 3, none)));\n"),
-                "a {\
-         \n  value: lab(1% 2 3 / none);\
-         \n  space: lab;\
-         \n  channels: 1% 2 3 / none;\
-         \n}\n"
-            );
-        }
-        #[test]
-        #[ignore] // unexepected error
-        fn b() {
-            assert_eq!(
-                runner().ok("@use \'sass:list\';\
-             \n@use \'core_functions/color/utils\';\
-             \n@include utils.inspect(lab(list.slash(1% 2 none, 0.4)));\n"),
-                "a {\
-         \n  value: lab(1% 2 none / 0.4);\
-         \n  space: lab;\
-         \n  channels: 1% 2 none / 0.4;\
-         \n}\n"
-            );
-        }
-        #[test]
-        #[ignore] // unexepected error
-        fn b_and_alpha() {
-            assert_eq!(
-                runner().ok("@use \'sass:list\';\
-             \n@use \'core_functions/color/utils\';\
-             \n@include utils.inspect(lab(list.slash(1% 2 none, none)));\n"),
-                "a {\
-         \n  value: lab(1% 2 none / none);\
-         \n  space: lab;\
-         \n  channels: 1% 2 none / none;\
-         \n}\n"
-            );
-        }
-    }
 }
 #[test]
 #[ignore] // unexepected error
@@ -198,20 +152,6 @@ fn percent() {
     assert_eq!(
         runner().ok("@use \'core_functions/color/utils\';\
              \n@include utils.inspect(lab(1% 2 3 / 40%));\n"),
-        "a {\
-         \n  value: lab(1% 2 3 / 0.4);\
-         \n  space: lab;\
-         \n  channels: 1% 2 3 / 0.4;\
-         \n}\n"
-    );
-}
-#[test]
-#[ignore] // unexepected error
-fn slash_list() {
-    assert_eq!(
-        runner().ok("@use \"sass:list\";\
-             \n@use \'core_functions/color/utils\';\
-             \n@include utils.inspect(lab(list.slash(1% 2 3, 0.4)));\n"),
         "a {\
          \n  value: lab(1% 2 3 / 0.4);\
          \n  space: lab;\

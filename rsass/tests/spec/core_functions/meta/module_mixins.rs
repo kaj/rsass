@@ -3,13 +3,14 @@
 fn runner() -> crate::TestRunner {
     super::runner()
         .with_cwd("module_mixins")
-        .mock_file("_utils.scss", "@use \"sass:meta\";\n\n@mixin print-mixin-map($mixins) {\n  a {\n    @each $name, $mixin in $mixins {\n      #{$name}: {@include meta.apply($mixin)};\n    }\n  }\n}\n")
+        .mock_file("_utils.scss", "@use \"sass:map\";\n@use \"sass:meta\";\n\n@mixin print-mixin-map($mixins) {\n  a {\n    names: meta.inspect(map.keys($mixins));\n    @each $name, $mixin in $mixins {\n      #{$name}: {@include meta.apply($mixin)};\n    }\n  }\n}\n")
         .mock_file("as/_other.scss", "@mixin c() {c: value}\n@mixin d() {d: value}\n@mixin e() {e: value}\n")
         .mock_file("dash_sensitive/_other.scss", "@mixin b-c() {b-c: value}\n@mixin d_e() {d_e: value}\n")
         .mock_file("empty/_other.scss", "// This module defines no mixins.\n")
         .mock_file("error/before_load/_other.scss", "// This module defines no mixins.\n")
         .mock_file("error/dash_sensitive/_other-module.scss", "// This module defines no mixins.\n")
         .mock_file("error/global/_other.scss", "// This module defines no mixins.\n")
+        .mock_file("escape/_other.scss", "@mixin \\24 {}\n")
         .mock_file("module_value/_other.scss", "@mixin b() {b: value}\n@mixin c() {c: value}\n@mixin d() {d: value}\n")
         .mock_file("multiple/_other.scss", "@mixin b() {b: value}\n@mixin c() {c: value}\n@mixin d() {d: value}\n")
         .mock_file("named/_other.scss", "@mixin b() {b: value}\n@mixin c() {c: value}\n@mixin d() {d: value}\n")
@@ -36,6 +37,7 @@ fn test_as() {
              \n@use \"other\" as b;\n\
              \n@include utils.print-mixin-map(meta.module-mixins(\"b\"))\n"),
         "a {\
+         \n  names: c, d, e;\
          \n  c-c: value;\
          \n  d-d: value;\
          \n  e-e: value;\
@@ -75,6 +77,7 @@ fn dash_sensitive() {
              \n@include utils.print-mixin-map(meta.module-mixins(\"other\"));\n"
         ),
         "a {\
+         \n  names: b-c, d-e;\
          \n  b-c-b-c: value;\
          \n  d-e-d_e: value;\
          \n}\n"
@@ -231,6 +234,19 @@ mod error {
 }
 #[test]
 #[ignore] // unexepected error
+fn escape() {
+    let runner = runner().with_cwd("escape");
+    assert_eq!(
+        runner.ok("@use \"sass:meta\";\
+             \n@use \"other\";\n\
+             \na {b: meta.inspect(meta.module-mixins(\"other\"))}\n"),
+        "a {\
+         \n  b: (\\$: get-mixin(\"\\\\$\"));\
+         \n}\n"
+    );
+}
+#[test]
+#[ignore] // unexepected error
 fn module_value() {
     let runner = runner().with_cwd("module_value");
     assert_eq!(
@@ -241,6 +257,7 @@ fn module_value() {
              \n@include utils.print-mixin-map(meta.module-mixins(meta.get-module(\"other\")));\n"
         ),
         "a {\
+         \n  names: b, c, d;\
          \n  b-b: value;\
          \n  c-c: value;\
          \n  d-d: value;\
@@ -259,6 +276,7 @@ fn multiple() {
              \n@include utils.print-mixin-map(meta.module-mixins(\"other\"));\n"
         ),
         "a {\
+         \n  names: b, c, d;\
          \n  b-b: value;\
          \n  c-c: value;\
          \n  d-d: value;\
@@ -277,6 +295,7 @@ fn named() {
              \n@include utils.print-mixin-map(meta.module-mixins($module: \"other\"));\n"
         ),
         "a {\
+         \n  names: b, c, d;\
          \n  b-b: value;\
          \n  c-c: value;\
          \n  d-d: value;\
@@ -331,6 +350,7 @@ mod through_forward {
              \n@include utils.print-mixin-map(meta.module-mixins(\"used\"));\n"
         ),
         "a {\
+         \n  names: b-c, b-d, b-e;\
          \n  b-c-c: value;\
          \n  b-d-d: value;\
          \n  b-e-e: value;\
@@ -349,6 +369,7 @@ mod through_forward {
              \n@include utils.print-mixin-map(meta.module-mixins(\"used\"));\n"
         ),
         "a {\
+         \n  names: b, c, d;\
          \n  b-b: value;\
          \n  c-c: value;\
          \n  d-d: value;\
@@ -367,6 +388,7 @@ mod through_forward {
              \n@include utils.print-mixin-map(meta.module-mixins(\"used\"));\n"
         ),
         "a {\
+         \n  names: (d,);\
          \n  d-d: value;\
          \n}\n"
     );
@@ -383,6 +405,7 @@ mod through_forward {
              \n@include utils.print-mixin-map(meta.module-mixins(\"used\"));\n"
         ),
         "a {\
+         \n  names: b, c;\
          \n  b-b: value;\
          \n  c-c: value;\
          \n}\n"
@@ -401,6 +424,7 @@ fn through_import() {
              \n@include utils.print-mixin-map(meta.module-mixins(\"used\"));\n"
         ),
         "a {\
+         \n  names: b, c, d;\
          \n  b-b: value;\
          \n  c-c: value;\
          \n  d-d: value;\

@@ -18,17 +18,6 @@ mod hue {
         );
     }
     #[test]
-    #[ignore] // unexepected error
-    fn non_angle() {
-        assert_eq!(
-            runner().ok("@use \"sass:color\";\
-             \na {b: color.hwb(1in, 30%, 40%)}\n"),
-            "a {\
-         \n  b: hsl(1, 33.3333333333%, 45%);\
-         \n}\n"
-        );
-    }
-    #[test]
     fn rad() {
         assert_eq!(
             runner().ok("@use \"sass:color\";\

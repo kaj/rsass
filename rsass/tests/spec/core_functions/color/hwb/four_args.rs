@@ -243,6 +243,17 @@ mod blackness {
     }
     #[test]
     #[ignore] // unexepected error
+    fn unitless() {
+        assert_eq!(
+            runner().ok("@use \"sass:color\";\
+             \na {b: color.hwb(0, 30%, 40)}\n"),
+            "a {\
+         \n  b: hsl(0, 33.3333333333%, 45%);\
+         \n}\n"
+        );
+    }
+    #[test]
+    #[ignore] // unexepected error
     fn var() {
         assert_eq!(
             runner().ok("@use \"sass:color\";\
@@ -394,6 +405,17 @@ mod whiteness {
              \na {b: color.hwb(0, -0%, 40%, 0.5)}\n"),
             "a {\
          \n  b: hsla(0, 100%, 30%, 0.5);\
+         \n}\n"
+        );
+    }
+    #[test]
+    #[ignore] // unexepected error
+    fn unitless() {
+        assert_eq!(
+            runner().ok("@use \"sass:color\";\
+             \na {b: color.hwb(0, 30, 40%)}\n"),
+            "a {\
+         \n  b: hsl(0, 33.3333333333%, 45%);\
          \n}\n"
         );
     }

@@ -18,8 +18,6 @@ mod content_exists;
 
 mod css;
 
-mod feature_exists;
-
 mod function_exists;
 
 mod get_function;

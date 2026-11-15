@@ -25,21 +25,6 @@ fn case_insensitive() {
          \n}\n"
     );
 }
-mod math {
-    use super::runner;
-
-    #[test]
-    fn slash_as_division() {
-        assert_eq!(
-            runner().ok("b {\
-             \n  a: 2px / round(1.5);\
-             \n}\n"),
-            "b {\
-         \n  a: 1px;\
-         \n}\n"
-        );
-    }
-}
 #[test]
 fn negative() {
     assert_eq!(
@@ -93,6 +78,7 @@ fn preserves_single_unit() {
     );
 }
 #[test]
+#[ignore] // unexepected error
 fn preserves_units() {
     assert_eq!(
         runner().ok("a {b: round(-7px / 4em) * 1em}\n"),

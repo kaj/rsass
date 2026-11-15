@@ -39,9 +39,13 @@ fn test_loop() {
              \n@include meta.load-css(\"other\");\n"
         ),
         "Error: Module loop: input.scss is already being loaded.\
-         \n  ,\
+         \n  ,--> _other.scss\
          \n2 | @include meta.load-css(\"input\");\
-         \n  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\
+         \n  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ \
+         \n  \'\
+         \n  ,--> input.scss\
+         \n2 | @include meta.load-css(\"other\");\
+         \n  | =============================== invocation\
          \n  \'\
          \n  _other.scss 2:1  load-css()\
          \n  input.scss 2:1   root stylesheet",
@@ -80,9 +84,13 @@ mod nested {
              \n}\n"
             ),
             "Error: Declarations may only be used within style rules.\
-         \n  ,\
+         \n  ,--> _midstream.scss\
          \n2 | @mixin b { c: d }\
-         \n  |            ^^^^^\
+         \n  |            ^^^^^ \
+         \n  \'\
+         \n  ,--> input.scss\
+         \n3 |   @include meta.load-css(\'midstream\');\
+         \n  |   =================================== invocation\
          \n  \'\
          \n  _midstream.scss 2:12  b()\
          \n  _midstream.scss 3:1   load-css()\
@@ -101,9 +109,13 @@ mod nested {
              \n}\n"
             ),
             "Error: Declarations may only be used within style rules.\
-         \n  ,\
+         \n  ,--> _upstream.scss\
          \n1 | @mixin b { c: d }\
-         \n  |            ^^^^^\
+         \n  |            ^^^^^ \
+         \n  \'\
+         \n  ,--> input.scss\
+         \n3 |   @include meta.load-css(\'upstream\');\
+         \n  |   ================================== invocation\
          \n  \'\
          \n  _upstream.scss 1:12  b()\
          \n  _upstream.scss 2:1   load-css()\
@@ -121,9 +133,13 @@ fn top_level_include_declaration() {
              \n@include meta.load-css(\"upstream\");\n"
         ),
         "Error: Declarations may only be used within style rules.\
-         \n  ,\
+         \n  ,--> _upstream.scss\
          \n1 | @mixin a { b: c }\
-         \n  |            ^^^^^\
+         \n  |            ^^^^^ \
+         \n  \'\
+         \n  ,--> input.scss\
+         \n2 | @include meta.load-css(\"upstream\");\
+         \n  | ================================== invocation\
          \n  \'\
          \n  _upstream.scss 1:12  a()\
          \n  _upstream.scss 2:1   load-css()\

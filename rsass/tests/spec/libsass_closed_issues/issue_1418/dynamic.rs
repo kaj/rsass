@@ -14,14 +14,8 @@ fn test() {
              \n    color: meta.call(missing, $a: b);\
              \n}\n"
         ),
-        "DEPRECATION WARNING [call-string]: Passing a string to call() is deprecated and will be illegal in Dart Sass 2.0.0.\n\
-         \nRecommendation: call(get-function(missing))\n\
-         \n  ,\
-         \n3 |     color: meta.call(missing, $a: b);\
-         \n  |            ^^^^^^^^^^^^^^^^^^^^^^^^^\
-         \n  \'\
-         \n    input.scss 3:12  root stylesheet\n\
-         \nError: Plain CSS functions don\'t support keyword arguments.\
+        "Error: $function: missing is not a function reference.\
+         \nCall meta.get-function() to get a reference for a function name.\
          \n  ,\
          \n3 |     color: meta.call(missing, $a: b);\
          \n  |            ^^^^^^^^^^^^^^^^^^^^^^^^^\

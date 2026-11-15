@@ -5,9 +5,11 @@ fn runner() -> crate::TestRunner {
 }
 
 #[test]
+#[ignore] // missing error
 fn test() {
     assert_eq!(
-        runner().ok("@use \"sass:meta\";\
+        runner().err(
+            "@use \"sass:meta\";\
              \n@function foo($arg2) {\
              \n  @return meta.type-of($arg2);\
              \n}\n\
@@ -39,26 +41,14 @@ fn test() {
              \n  foo: meta.call(\'foo_\', one...);\
              \n  bar: meta.call(\'bar_\', one, two);\
              \n  bar: meta.call(\'bar_\', one, two...);\
-             \n}"),
-        "foo {\
-         \n  foo: string;\
-         \n  foo: string;\
-         \n  bar: string::string;\
-         \n  bar: string::string;\
-         \n  foo: string;\
-         \n  foo: string;\
-         \n  bar: string::string;\
-         \n  bar: string::string;\
-         \n}\
-         \nbar {\
-         \n  foo: arglist;\
-         \n  foo: arglist;\
-         \n  bar: string::arglist;\
-         \n  bar: string::arglist;\
-         \n  foo: arglist;\
-         \n  foo: arglist;\
-         \n  bar: string::arglist;\
-         \n  bar: string::arglist;\
-         \n}\n"
+             \n}"
+        ),
+        "Error: $function: \"foo\" is not a function reference.\
+         \nCall meta.get-function() to get a reference for a function name.\
+         \n   ,\
+         \n23 |   foo: meta.call(\'foo\', one);\
+         \n   |        ^^^^^^^^^^^^^^^^^^^^^\
+         \n   \'\
+         \n  input.scss 23:8  root stylesheet",
     );
 }

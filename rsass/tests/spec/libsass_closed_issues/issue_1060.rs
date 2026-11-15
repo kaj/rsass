@@ -5,9 +5,11 @@ fn runner() -> crate::TestRunner {
 }
 
 #[test]
+#[ignore] // missing error
 fn test() {
     assert_eq!(
-        runner().ok("foo {\
+        runner().err(
+            "foo {\
              \n  @if true {\
              \n    foo: true;\
              \n  } @elseif true {\
@@ -22,10 +24,13 @@ fn test() {
              \n  } @else {\
              \n    bar: false;\
              \n  }\
-             \n}\n"),
-        "foo {\
-         \n  foo: true;\
-         \n  bar: true;\
-         \n}\n"
+             \n}\n"
+        ),
+        "Error: This at-rule is not allowed here.\
+         \n  ,\
+         \n6 |   } @else {\
+         \n  |     ^^^^^^\
+         \n  \'\
+         \n  input.scss 6:5  root stylesheet",
     );
 }

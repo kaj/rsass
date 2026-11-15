@@ -5,9 +5,11 @@ fn runner() -> crate::TestRunner {
 }
 
 #[test]
+#[ignore] // missing error
 fn test() {
     assert_eq!(
-        runner().ok("foo {\
+        runner().err(
+            "foo {\
              \n  test-1: literal+literal;\
              \n  test-2: literal +literal;\
              \n  test-3: literal+ literal;\
@@ -68,68 +70,19 @@ fn test() {
              \n  test-58: #{litlp}_rschema +#{litlp}_rschema;\
              \n  test-59: #{litlp}_rschema+ #{litlp}_rschema;\
              \n  test-60: #{litlp}_rschema + #{litlp}_rschema;\
-             \n}\n"),
-        "foo {\
-         \n  test-1: literalliteral;\
-         \n  test-2: literalliteral;\
-         \n  test-3: literalliteral;\
-         \n  test-4: literalliteral;\
-         \n  test-5: literalquoted;\
-         \n  test-6: literalquoted;\
-         \n  test-7: literalquoted;\
-         \n  test-8: literalquoted;\
-         \n  test-9: literalinterpolant;\
-         \n  test-10: literalinterpolant;\
-         \n  test-11: literalinterpolant;\
-         \n  test-12: literalinterpolant;\
-         \n  test-13: literallschema_ritlp;\
-         \n  test-14: literallschema_ritlp;\
-         \n  test-15: literallschema_ritlp;\
-         \n  test-16: literallschema_ritlp;\
-         \n  test-17: literallitlp_rschema;\
-         \n  test-18: literallitlp_rschema;\
-         \n  test-19: literallitlp_rschema;\
-         \n  test-20: literallitlp_rschema;\
-         \n  test-21: \"quotedquoted\";\
-         \n  test-22: \"quotedquoted\";\
-         \n  test-23: \"quotedquoted\";\
-         \n  test-24: \"quotedquoted\";\
-         \n  test-25: \"quotedinterpolant\";\
-         \n  test-26: \"quotedinterpolant\";\
-         \n  test-27: \"quotedinterpolant\";\
-         \n  test-28: \"quotedinterpolant\";\
-         \n  test-29: \"quotedlschema_ritlp\";\
-         \n  test-30: \"quotedlschema_ritlp\";\
-         \n  test-31: \"quotedlschema_ritlp\";\
-         \n  test-32: \"quotedlschema_ritlp\";\
-         \n  test-33: \"quotedlitlp_rschema\";\
-         \n  test-34: \"quotedlitlp_rschema\";\
-         \n  test-35: \"quotedlitlp_rschema\";\
-         \n  test-36: \"quotedlitlp_rschema\";\
-         \n  test-37: interpolantinterpolant;\
-         \n  test-38: interpolantinterpolant;\
-         \n  test-39: interpolantinterpolant;\
-         \n  test-40: interpolantinterpolant;\
-         \n  test-41: interpolantlschema_ritlp;\
-         \n  test-42: interpolantlschema_ritlp;\
-         \n  test-43: interpolantlschema_ritlp;\
-         \n  test-44: interpolantlschema_ritlp;\
-         \n  test-45: interpolantlitlp_rschema;\
-         \n  test-46: interpolantlitlp_rschema;\
-         \n  test-47: interpolantlitlp_rschema;\
-         \n  test-48: interpolantlitlp_rschema;\
-         \n  test-49: lschema_ritlplschema_ritlp;\
-         \n  test-50: lschema_ritlplschema_ritlp;\
-         \n  test-51: lschema_ritlplschema_ritlp;\
-         \n  test-52: lschema_ritlplschema_ritlp;\
-         \n  test-53: lschema_ritlplitlp_rschema;\
-         \n  test-54: lschema_ritlplitlp_rschema;\
-         \n  test-55: lschema_ritlplitlp_rschema;\
-         \n  test-56: lschema_ritlplitlp_rschema;\
-         \n  test-57: litlp_rschemalitlp_rschema;\
-         \n  test-58: litlp_rschemalitlp_rschema;\
-         \n  test-59: litlp_rschemalitlp_rschema;\
-         \n  test-60: litlp_rschemalitlp_rschema;\
-         \n}\n"
+             \n}\n"
+        ),
+        "Error: This operation could either be parsed as:\n\
+         \n    literal + literal\n\
+         \nor:\n\
+         \n    literal (+literal)\n\
+         \nAdd a space after + to make it a binary operation or wrap it in parentheses to\
+         \nmake it a unary operation.\n\
+         \nMore info and automated migrator: https://sass-lang.com/d/strict-unary\
+         \n  ,\
+         \n3 |   test-2: literal +literal;\
+         \n  |           ^^^^^^^^^^^^^^^^\
+         \n  \'\
+         \n  input.scss 3:11  root stylesheet",
     );
 }

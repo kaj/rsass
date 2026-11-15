@@ -4,10 +4,39 @@ fn runner() -> crate::TestRunner {
     super::runner().with_cwd("error")
 }
 
+mod combinator {
+    use super::runner;
+
+    #[test]
+    #[ignore] // missing error
+    fn leading_and_trailing() {
+        assert_eq!(
+            runner().err(
+                "@use \"sass:selector\";\
+             \na {b: selector.nest(\"c +\", \"+ d\")}\n"
+            ),
+            "Error: The selector \"c + + d\" is invalid CSS.\
+         \n  ,\
+         \n1 | + d\
+         \n  | ^^^ inner selector\
+         \n  \'\
+         \n  ,\
+         \n1 | c +\
+         \n  | === outer selector\
+         \n  \'\
+         \n  ,--> input.scss\
+         \n2 | a {b: selector.nest(\"c +\", \"+ d\")}\
+         \n  |       =========================== invocation\
+         \n  \'\
+         \n  - 1:1  root stylesheet",
+        );
+    }
+}
 mod invalid {
     use super::runner;
 
     #[test]
+    #[ignore] // wrong error
     fn initial() {
         assert_eq!(
             runner().err(
@@ -17,17 +46,17 @@ mod invalid {
             "Error: expected more input.\
          \n  ,\
          \n1 | [c\
-         \n  |   ^\
+         \n  |   ^ \
          \n  \'\
-         \n  - 1:3  root stylesheet\
-         \n  ,\
+         \n  ,--> input.scss\
          \n2 | a {b: selector.nest(\"[c\")}\
-         \n  |       ^^^^^^^^^^^^^^^^^^^\
+         \n  |       =================== invocation\
          \n  \'\
-         \n  input.scss 2:7  root stylesheet",
+         \n  - 1:3  root stylesheet",
         );
     }
     #[test]
+    #[ignore] // wrong error
     fn later() {
         assert_eq!(
             runner().err(
@@ -37,14 +66,13 @@ mod invalid {
             "Error: expected more input.\
          \n  ,\
          \n1 | [d\
-         \n  |   ^\
+         \n  |   ^ \
          \n  \'\
-         \n  - 1:3  root stylesheet\
-         \n  ,\
+         \n  ,--> input.scss\
          \n2 | a {b: selector.nest(\"c\", \"[d\")}\
-         \n  |       ^^^^^^^^^^^^^^^^^^^^^^^^\
+         \n  |       ======================== invocation\
          \n  \'\
-         \n  input.scss 2:7  root stylesheet",
+         \n  - 1:3  root stylesheet",
         );
     }
 }
@@ -62,7 +90,11 @@ mod parent {
             "Error: A top-level selector may not contain a parent selector with a suffix.\
          \n  ,\
          \n1 | &c\
-         \n  | ^^\
+         \n  | ^^ \
+         \n  \'\
+         \n  ,--> input.scss\
+         \n2 | a {b: selector.nest(\"&c\")}\
+         \n  |       =================== invocation\
          \n  \'\
          \n  - 1:1  root stylesheet",
         );
@@ -78,14 +110,13 @@ mod parent {
             "Error: \"&\" may only used at the beginning of a compound selector.\
          \n  ,\
          \n1 | [d]&\
-         \n  |    ^\
+         \n  |    ^ \
          \n  \'\
-         \n  - 1:4  root stylesheet\
-         \n  ,\
+         \n  ,--> input.scss\
          \n2 | a {b: selector.nest(\"c\", \"[d]&\")}\
-         \n  |       ^^^^^^^^^^^^^^^^^^^^^^^^^^\
+         \n  |       ========================== invocation\
          \n  \'\
-         \n  input.scss 2:7  root stylesheet",
+         \n  - 1:4  root stylesheet",
         );
     }
     #[test]
@@ -99,14 +130,13 @@ mod parent {
             "Error: \"&\" may only used at the beginning of a compound selector.\
          \n  ,\
          \n1 | d&\
-         \n  |  ^\
+         \n  |  ^ \
          \n  \'\
-         \n  - 1:2  root stylesheet\
-         \n  ,\
+         \n  ,--> input.scss\
          \n2 | a {b: selector.nest(\"c\", \"d&\")}\
-         \n  |       ^^^^^^^^^^^^^^^^^^^^^^^^\
+         \n  |       ======================== invocation\
          \n  \'\
-         \n  input.scss 2:7  root stylesheet",
+         \n  - 1:2  root stylesheet",
         );
     }
 }

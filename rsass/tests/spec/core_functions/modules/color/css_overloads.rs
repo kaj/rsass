@@ -4,30 +4,6 @@ fn runner() -> crate::TestRunner {
     super::runner().with_cwd("css_overloads")
 }
 
-mod alpha {
-    use super::runner;
-
-    #[test]
-    fn multi_arg() {
-        assert_eq!(
-            runner().ok("@use \"sass:color\";\
-             \na {b: color.alpha(c=d, e=f, g=h)}\n"),
-            "a {\
-         \n  b: alpha(c=d, e=f, g=h);\
-         \n}\n"
-        );
-    }
-    #[test]
-    fn one_arg() {
-        assert_eq!(
-            runner().ok("@use \"sass:color\";\
-             \na {b: color.alpha(c=d)}\n"),
-            "a {\
-         \n  b: alpha(c=d);\
-         \n}\n"
-        );
-    }
-}
 #[test]
 fn grayscale() {
     assert_eq!(
@@ -45,16 +21,6 @@ fn invert() {
              \na {b: color.invert(1)}\n"),
         "a {\
          \n  b: invert(1);\
-         \n}\n"
-    );
-}
-#[test]
-fn opacity() {
-    assert_eq!(
-        runner().ok("@use \"sass:color\";\
-             \na {b: color.opacity(1)}\n"),
-        "a {\
-         \n  b: opacity(1);\
          \n}\n"
     );
 }

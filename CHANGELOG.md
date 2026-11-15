@@ -13,9 +13,15 @@ project adheres to
 * Refined custom-property handling for new tests.
 * Support css `@function` (PR #216).
 * Refactored to get items and values smaller in memory.
-* Updated sass-spec test suite to 2026-09-29.
+* Updated sass-spec test suite to 2026-12-19.
+  - The `/` character is now mainly a list separator, not a division sign.
+  - Removed sass function `meta.feature_exists`.
+  - Support the css build-in `random` function as well as the sass function.
+  - Updated parsing and escaping of chars > `\u100000` and the `\0` char.
+  - Some sass-generated strings are now unquoted.
 * Use rust edition 2024 and let chains, so msrv is now 1.88.0.
 * Removed dependency `lazy-static`.
+
 
 
 ## Release 0.29.2
@@ -23,7 +29,7 @@ project adheres to
 Released 2025-04-18.
 Progress: 5988 of 13041 tests passed.
 
-* Improve the relation of file names to module names regarding `-` and
+* Improved the relation of file names to module names regarding `-` and
   `_` characters.  Thanks `@purelinux@social.tchncs.de` for reporting.
 * Allow vendor prefixes when checking for css-allowed at rules
   (e.g. `@-moz-document` should be allowed).

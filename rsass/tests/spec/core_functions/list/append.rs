@@ -280,7 +280,7 @@ mod slash {
     fn default() {
         assert_eq!(
             runner().ok("@use \"sass:list\";\
-             \na {b: list.append(list.slash(c, d), e)}\n"),
+             \na {b: list.append(c / d, e)}\n"),
             "a {\
          \n  b: c / d / e;\
          \n}\n"

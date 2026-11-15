@@ -7,9 +7,11 @@ fn runner() -> crate::TestRunner {
 }
 
 #[test]
+#[ignore] // missing error
 fn test() {
     assert_eq!(
-        runner().ok("$foo: foo !global !default;\n\
+        runner().err(
+            "$foo: foo !global !default;\n\
              \ndefault {\
              \n  foo: $foo;\
              \n}\n\
@@ -17,18 +19,20 @@ fn test() {
              \nafter {\
              \n  @import \"import\";\
              \n  foo: $foo;\
-             \n}\n"),
-        "default {\
-         \n  foo: foo;\
-         \n}\
-         \nafter import-before {\
-         \n  foo: bar;\
-         \n}\
-         \nafter import-after {\
-         \n  foo: bar;\
-         \n}\
-         \nafter {\
-         \n  foo: bar;\
-         \n}\n"
+             \n}\n"
+        ),
+        "DEPRECATION WARNING [import]: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.\n\
+         \nMore info and automated migrator: https://sass-lang.com/d/import\n\
+         \n   ,\
+         \n10 |   @import \"import\";\
+         \n   |           ^^^^^^^^\
+         \n   \'\
+         \n    input.scss 10:11  root stylesheet\n\
+         \nError: !global assignments may not declare new variables.\
+         \n  ,\
+         \n1 | $foo: foo !global !default;\
+         \n  | ^^^^^^^^^^^^^^^^^^^^^^^^^^\
+         \n  \'\
+         \n  input.scss 1:1  root stylesheet",
     );
 }

@@ -8,13 +8,22 @@ mod error {
     use super::runner;
 
     #[test]
+    #[ignore] // wrong error
     fn too_few_args() {
         assert_eq!(
             runner().err(
                 "@use \"sass:list\";\
              \na {b: list.slash(c)}\n"
             ),
-            "Error: At least two elements are required.\
+            "DEPRECATION WARNING [list-slash]: list.slash() is no longer necessary. Sass now supports slash-separated list literals.\
+         \nThis function is deprecated and will be removed in Dart 3.0.0.\
+         \nMore info and automated migrator: https://sass-lang.com/d/slash-div\n\
+         \n  ,\
+         \n2 | a {b: list.slash(c)}\
+         \n  |       ^^^^^^^^^^^^^\
+         \n  \'\
+         \n    input.scss 2:7  root stylesheet\n\
+         \nError: At least two elements are required.\
          \n  ,\
          \n2 | a {b: list.slash(c)}\
          \n  |       ^^^^^^^^^^^^^\

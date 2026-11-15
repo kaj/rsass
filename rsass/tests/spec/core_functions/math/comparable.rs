@@ -132,7 +132,7 @@ mod unit {
     fn to_inverse() {
         assert_eq!(
             runner().ok("@use \"sass:math\";\
-             \na {b: math.compatible(1px, 1/1px)}\n"),
+             \na {b: math.compatible(1px, math.div(1, 1px))}\n"),
             "a {\
          \n  b: false;\
          \n}\n"

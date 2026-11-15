@@ -133,7 +133,7 @@ fn named() {
 fn preserves_units() {
     assert_eq!(
         runner().ok("@use \"sass:math\";\
-             \na {b: math.round(7px / 4em) * 1em}\n"),
+             \na {b: math.round(math.div(7px, 4em)) * 1em}\n"),
         "a {\
          \n  b: 2px;\
          \n}\n"

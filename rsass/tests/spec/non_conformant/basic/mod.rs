@@ -34,8 +34,6 @@ mod t13_back_references;
 
 mod t14_imports;
 
-mod t15_arithmetic_and_lists;
-
 mod t17_basic_mixins;
 
 mod t18_mixin_scope;

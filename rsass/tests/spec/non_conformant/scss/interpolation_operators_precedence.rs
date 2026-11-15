@@ -58,141 +58,17 @@ fn test() {
              \n  e06: (#{a} !=5.0% != 2);\
              \n}\n"
         ),
-        "DEPRECATION WARNING [strict-unary]: This operation is parsed as:\n\
+        "Error: This operation could either be parsed as:\n\
          \n    #{a} + 5%\n\
-         \nbut you may have intended it to mean:\n\
+         \nor:\n\
          \n    #{a} (+5%)\n\
-         \nAdd a space after + to clarify that it\'s meant to be a binary operation, or wrap\
-         \nit in parentheses to make it a unary operation. This will be an error in future\
-         \nversions of Sass.\n\
-         \nMore info and automated migrator: https://sass-lang.com/d/strict-unary\n\
+         \nAdd a space after + to make it a binary operation or wrap it in parentheses to\
+         \nmake it a unary operation.\n\
+         \nMore info and automated migrator: https://sass-lang.com/d/strict-unary\
          \n  ,\
          \n4 |   a03: (#{a}  +5.0% + 2);\
          \n  |         ^^^^^^^^^^^\
          \n  \'\
-         \n    input.scss 4:9  root stylesheet\n\
-         \nDEPRECATION WARNING [strict-unary]: This operation is parsed as:\n\
-         \n    5 + 2% + #{a}\n\
-         \nbut you may have intended it to mean:\n\
-         \n    5 + 2% (+#{a})\n\
-         \nAdd a space after + to clarify that it\'s meant to be a binary operation, or wrap\
-         \nit in parentheses to make it a unary operation. This will be an error in future\
-         \nversions of Sass.\n\
-         \nMore info and automated migrator: https://sass-lang.com/d/strict-unary\n\
-         \n  ,\
-         \n8 |   b03: (5 + 2.0%  +#{a});\
-         \n  |         ^^^^^^^^^^^^^^^\
-         \n  \'\
-         \n    input.scss 8:9  root stylesheet\n\
-         \nDEPRECATION WARNING [strict-unary]: This operation is parsed as:\n\
-         \n    #{a} + 5%\n\
-         \nbut you may have intended it to mean:\n\
-         \n    #{a} (+5%)\n\
-         \nAdd a space after + to clarify that it\'s meant to be a binary operation, or wrap\
-         \nit in parentheses to make it a unary operation. This will be an error in future\
-         \nversions of Sass.\n\
-         \nMore info and automated migrator: https://sass-lang.com/d/strict-unary\n\
-         \n   ,\
-         \n10 |   c01: (#{a} +5.0% + 2);\
-         \n   |         ^^^^^^^^^^\
-         \n   \'\
-         \n    input.scss 10:9  root stylesheet\n\
-         \nDEPRECATION WARNING [strict-unary]: This operation is parsed as:\n\
-         \n    #{a} + 5%\n\
-         \nbut you may have intended it to mean:\n\
-         \n    #{a} (+5%)\n\
-         \nAdd a space after + to clarify that it\'s meant to be a binary operation, or wrap\
-         \nit in parentheses to make it a unary operation. This will be an error in future\
-         \nversions of Sass.\n\
-         \nMore info and automated migrator: https://sass-lang.com/d/strict-unary\n\
-         \n   ,\
-         \n14 |   c05: (#{a} +5.0% - 2);\
-         \n   |         ^^^^^^^^^^\
-         \n   \'\
-         \n    input.scss 14:9  root stylesheet\n\
-         \nDEPRECATION WARNING [strict-unary]: This operation is parsed as:\n\
-         \n    #{a} + 5% / 2\n\
-         \nbut you may have intended it to mean:\n\
-         \n    #{a} (+5% / 2)\n\
-         \nAdd a space after + to clarify that it\'s meant to be a binary operation, or wrap\
-         \nit in parentheses to make it a unary operation. This will be an error in future\
-         \nversions of Sass.\n\
-         \nMore info and automated migrator: https://sass-lang.com/d/strict-unary\n\
-         \n   ,\
-         \n18 |   c09: (#{a} +5.0% / 2);\
-         \n   |         ^^^^^^^^^^^^^^\
-         \n   \'\
-         \n    input.scss 18:9  root stylesheet\n\
-         \nDEPRECATION WARNING [strict-unary]: This operation is parsed as:\n\
-         \n    #{a} + 5% * 2\n\
-         \nbut you may have intended it to mean:\n\
-         \n    #{a} (+5% * 2)\n\
-         \nAdd a space after + to clarify that it\'s meant to be a binary operation, or wrap\
-         \nit in parentheses to make it a unary operation. This will be an error in future\
-         \nversions of Sass.\n\
-         \nMore info and automated migrator: https://sass-lang.com/d/strict-unary\n\
-         \n   ,\
-         \n22 |   c13: (#{a} +5.0% * 2);\
-         \n   |         ^^^^^^^^^^^^^^\
-         \n   \'\
-         \n    input.scss 22:9  root stylesheet\n\
-         \nDEPRECATION WARNING [strict-unary]: This operation is parsed as:\n\
-         \n    5 + 2% + #{a}\n\
-         \nbut you may have intended it to mean:\n\
-         \n    5 + 2% (+#{a})\n\
-         \nAdd a space after + to clarify that it\'s meant to be a binary operation, or wrap\
-         \nit in parentheses to make it a unary operation. This will be an error in future\
-         \nversions of Sass.\n\
-         \nMore info and automated migrator: https://sass-lang.com/d/strict-unary\n\
-         \n   ,\
-         \n26 |   d01: (5 + 2.0% +#{a});\
-         \n   |         ^^^^^^^^^^^^^^\
-         \n   \'\
-         \n    input.scss 26:9  root stylesheet\n\
-         \nDEPRECATION WARNING [strict-unary]: This operation is parsed as:\n\
-         \n    5 - 2% + #{a}\n\
-         \nbut you may have intended it to mean:\n\
-         \n    5 - 2% (+#{a})\n\
-         \nAdd a space after + to clarify that it\'s meant to be a binary operation, or wrap\
-         \nit in parentheses to make it a unary operation. This will be an error in future\
-         \nversions of Sass.\n\
-         \nMore info and automated migrator: https://sass-lang.com/d/strict-unary\n\
-         \n   ,\
-         \n30 |   d05: (5 - 2.0% +#{a});\
-         \n   |         ^^^^^^^^^^^^^^\
-         \n   \'\
-         \n    input.scss 30:9  root stylesheet\n\
-         \nDEPRECATION WARNING [strict-unary]: This operation is parsed as:\n\
-         \n    5% / 2 + #{a}\n\
-         \nbut you may have intended it to mean:\n\
-         \n    5% / 2 (+#{a})\n\
-         \nAdd a space after + to clarify that it\'s meant to be a binary operation, or wrap\
-         \nit in parentheses to make it a unary operation. This will be an error in future\
-         \nversions of Sass.\n\
-         \nMore info and automated migrator: https://sass-lang.com/d/strict-unary\n\
-         \n   ,\
-         \n34 |   d09: (5% / 2.0 +#{a});\
-         \n   |         ^^^^^^^^^^^^^^\
-         \n   \'\
-         \n    input.scss 34:9  root stylesheet\n\
-         \nDEPRECATION WARNING [strict-unary]: This operation is parsed as:\n\
-         \n    5 * 2% + #{a}\n\
-         \nbut you may have intended it to mean:\n\
-         \n    5 * 2% (+#{a})\n\
-         \nAdd a space after + to clarify that it\'s meant to be a binary operation, or wrap\
-         \nit in parentheses to make it a unary operation. This will be an error in future\
-         \nversions of Sass.\n\
-         \nMore info and automated migrator: https://sass-lang.com/d/strict-unary\n\
-         \n   ,\
-         \n38 |   d13: (5 * 2.0% +#{a});\
-         \n   |         ^^^^^^^^^^^^^^\
-         \n   \'\
-         \n    input.scss 38:9  root stylesheet\n\
-         \nError: Undefined operation \"a * 5%\".\
-         \n   ,\
-         \n13 |   c04: (#{a} *5.0% + 2);\
-         \n   |         ^^^^^^^^^^\
-         \n   \'\
-         \n  input.scss 13:9  root stylesheet",
+         \n  input.scss 4:9  root stylesheet",
     );
 }

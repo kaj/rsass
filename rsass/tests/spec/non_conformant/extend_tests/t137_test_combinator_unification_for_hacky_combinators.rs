@@ -6,11 +6,18 @@ fn runner() -> crate::TestRunner {
 }
 
 #[test]
-#[ignore] // unexepected error
+#[ignore] // wrong error
 fn test() {
     assert_eq!(
-        runner().ok(".a + > x {a: b}\
-             \n.b > + y {@extend x}\n"),
-        ""
+        runner().err(
+            ".a + > x {a: b}\
+             \n.b > + y {@extend x}\n"
+        ),
+        "Error: expected selector.\
+         \n  ,\
+         \n1 | .a + > x {a: b}\
+         \n  |      ^\
+         \n  \'\
+         \n  input.scss 1:6  root stylesheet",
     );
 }

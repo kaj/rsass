@@ -27,10 +27,10 @@ fn test() {
          \n  width: 20%;\
          \n  height: 0%;\
          \n  height: 0%;\
-         \n  blah: 5;\
+         \n  blah: 20% / 4%;\
          \n  flah: 900%;\
          \n  grah: 900%;\
-         \n  nyah: 5%;\
+         \n  nyah: 35% / 7;\
          \n}\n"
     );
 }

@@ -159,7 +159,7 @@ pub fn media_slash_list_no_space(input: Span) -> PResult<Value> {
         if list.len() == 1 {
             list.into_iter().next().unwrap()
         } else {
-            Value::List(list, Some(ListSeparator::SlashNoSpace), false)
+            Value::List(list, Some(ListSeparator::Slash), false)
         },
     ))
 }

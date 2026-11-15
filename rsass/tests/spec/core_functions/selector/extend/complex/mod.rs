@@ -4,8 +4,6 @@ fn runner() -> crate::TestRunner {
     super::runner().with_cwd("complex")
 }
 
-mod combinator_only;
-
 mod with_unification;
 
 mod without_unification;

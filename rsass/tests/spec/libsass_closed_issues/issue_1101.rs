@@ -10,9 +10,9 @@ fn test() {
     assert_eq!(
         runner().ok(
             "@use \"sass:color\";\
-             \n$foo: white;\r\
-             \nfoo {\r\
-             \n  bar: color.adjust($foo, $hue: -6deg, $lightness: -16%, $saturation: -7%);\r\
+             \n$foo: white;\
+             \nfoo {\
+             \n  bar: color.adjust($foo, $hue: -6deg, $lightness: -16%, $saturation: -7%);\
              \n}"
         ),
         "foo {\

@@ -93,12 +93,12 @@ fn test() {
          \n    b: c;\
          \n  }\
          \n}\
-         \n@media (device-aspect-ratio > 3/2) {\
+         \n@media (device-aspect-ratio > 3 / 2) {\
          \n  a {\
          \n    b: c;\
          \n  }\
          \n}\
-         \n@media (3/2 < device-aspect-ratio < 16/9) {\
+         \n@media (3 / 2 < device-aspect-ratio < 16 / 9) {\
          \n  a {\
          \n    b: c;\
          \n  }\
