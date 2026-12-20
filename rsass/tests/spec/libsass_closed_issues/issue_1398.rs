@@ -12,7 +12,7 @@ fn test() {
              \n    bar: baz;\
              \n  }\
              \n}\n"),
-        "@media screen and (hux: 3/4) {\
+        "@media screen and (hux: 3 / 4) {\
          \n  foo {\
          \n    bar: baz;\
          \n  }\

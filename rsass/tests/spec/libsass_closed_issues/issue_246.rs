@@ -8,24 +8,21 @@ fn runner() -> crate::TestRunner {
 #[ignore] // wrong result
 fn test() {
     assert_eq!(
-        runner().ok("$content-width: 960px;\r\
-             \n\r\
-             \n/* demo.css: */\r\
-             \n.selector {\r\
-             \n  padding: 0 calc(100%/2 - #{$content-width/2})\r\
-             \n}\r\
-             \n\r\
-             \n\r\
-             \n/* bin/sassc demo.scss */\r\
-             \n.selector {\r\
+        runner().ok("$content-width: 960px;\n\
+             \n/* demo.css: */\
+             \n.selector {\
+             \n  padding: 0 calc(100%/2 - #{$content-width/2})\
+             \n}\n\n\
+             \n/* bin/sassc demo.scss */\
+             \n.selector {\
              \n  padding: 0 calc(100%/2 - #{$content-width/2}); }"),
         "/* demo.css: */\
          \n.selector {\
-         \n  padding: 0 calc(50% - 480px);\
+         \n  padding: 0 calc(50% - 960px / 2);\
          \n}\
          \n/* bin/sassc demo.scss */\
          \n.selector {\
-         \n  padding: 0 calc(50% - 480px);\
+         \n  padding: 0 calc(50% - 960px / 2);\
          \n}\n"
     );
 }

@@ -71,6 +71,19 @@ mod error {
          \n  input.scss 1:11  root stylesheet",
                     );
                 }
+                #[test]
+                #[ignore] // missing error
+                fn uppercase() {
+                    assert_eq!(
+                        runner().err("@function ELEMENT() {@return 1}\n"),
+                        "Error: Invalid function name.\
+         \n  ,\
+         \n1 | @function ELEMENT() {@return 1}\
+         \n  |           ^^^^^^^\
+         \n  \'\
+         \n  input.scss 1:11  root stylesheet",
+                    );
+                }
             }
             mod prefix {
                 use super::runner;
@@ -83,6 +96,19 @@ mod error {
                         "Error: Invalid function name.\
          \n  ,\
          \n1 | @function -a-element() {@return 1}\
+         \n  |           ^^^^^^^^^^\
+         \n  \'\
+         \n  input.scss 1:11  root stylesheet",
+                    );
+                }
+                #[test]
+                #[ignore] // missing error
+                fn uppercase() {
+                    assert_eq!(
+                        runner().err("@function -A-ELEMENT() {@return 1}\n"),
+                        "Error: Invalid function name.\
+         \n  ,\
+         \n1 | @function -A-ELEMENT() {@return 1}\
          \n  |           ^^^^^^^^^^\
          \n  \'\
          \n  input.scss 1:11  root stylesheet",
@@ -109,6 +135,19 @@ mod error {
          \n  input.scss 1:11  root stylesheet",
                     );
                 }
+            }
+            #[test]
+            #[ignore] // missing error
+            fn uppercase() {
+                assert_eq!(
+                    runner().err("@function EXPRESSION() {@return 1}\n"),
+                    "Error: Invalid function name.\
+         \n  ,\
+         \n1 | @function EXPRESSION() {@return 1}\
+         \n  |           ^^^^^^^^^^\
+         \n  \'\
+         \n  input.scss 1:11  root stylesheet",
+                );
             }
         }
         mod not {
@@ -205,6 +244,19 @@ mod error {
                     );
                 }
             }
+            #[test]
+            #[ignore] // missing error
+            fn uppercase() {
+                assert_eq!(
+                    runner().err("@function URL() {@return 1}\n"),
+                    "Error: Invalid function name.\
+         \n  ,\
+         \n1 | @function URL() {@return 1}\
+         \n  |           ^^^\
+         \n  \'\
+         \n  input.scss 1:11  root stylesheet",
+                );
+            }
         }
     }
 }
@@ -256,69 +308,17 @@ mod special {
          \n}\n"
         );
     }
-    mod element {
-        use super::runner;
-
-        mod no_prefix {
-            use super::runner;
-
-            #[test]
-            #[ignore] // wrong result
-            fn uppercase() {
-                assert_eq!(
-                    runner().ok("@function ELEMENT() {@return 1}\
-             \na {\
-             \n  b: ELEMENT();\
-             \n}\n"),
-                    "a {\
-         \n  b: element();\
-         \n}\n"
-                );
-            }
-        }
-        mod prefix {
-            use super::runner;
-
-            #[test]
-            #[ignore] // wrong result
-            fn uppercase() {
-                assert_eq!(
-                    runner().ok("@function -A-ELEMENT() {@return 1}\
-             \na {\
-             \n  b: -A-ELEMENT();\
-             \n}\n"),
-                    "a {\
-         \n  b: -a-element();\
-         \n}\n"
-                );
-            }
-        }
-    }
     mod expression {
         use super::runner;
 
         #[test]
+        #[ignore] // wrong result
         fn prefix() {
             assert_eq!(
-                runner().ok("@function -a-expression() {@return 1}\
-             \nb {\
-             \n  c: -a-expression();\
-             \n}\n"),
-                "b {\
-         \n  c: -a-expression();\
-         \n}\n"
-            );
-        }
-        #[test]
-        #[ignore] // wrong result
-        fn uppercase() {
-            assert_eq!(
-                runner().ok("@function EXPRESSION() {@return 1}\
-             \na {\
-             \n  b: EXPRESSION();\
-             \n}\n"),
-                "a {\
-         \n  b: expression();\
+                runner().ok("@function -a-expression($b) {@return $b}\
+             \nc {d: -a-expression(1)}\n"),
+                "c {\
+         \n  d: 1;\
          \n}\n"
             );
         }
@@ -389,28 +389,14 @@ mod special {
         use super::runner;
 
         #[test]
-        #[ignore] // wrong result
         fn prefix() {
             assert_eq!(
-                runner().ok("@function -a-url() {@return 1}\
-             \nb {\
-             \n  c: -a-url();\
+                runner().ok("@function -a-url($b) {@return $b}\
+             \nc {\
+             \n  d: -a-url(1);\
              \n}\n"),
-                "b {\
-         \n  c: url();\
-         \n}\n"
-            );
-        }
-        #[test]
-        #[ignore] // wrong result
-        fn uppercase() {
-            assert_eq!(
-                runner().ok("@function URL() {@return 1}\
-             \na {\
-             \n  b: URL();\
-             \n}\n"),
-                "a {\
-         \n  b: url();\
+                "c {\
+         \n  d: 1;\
          \n}\n"
             );
         }

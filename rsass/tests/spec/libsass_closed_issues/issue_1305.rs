@@ -5,14 +5,21 @@ fn runner() -> crate::TestRunner {
 }
 
 #[test]
+#[ignore] // missing error
 fn test() {
     assert_eq!(
-        runner().ok("@use \"sass:meta\";\
+        runner().err(
+            "@use \"sass:meta\";\
              \n.foo {\
              \n    content: meta.call(\'unquote\', \'foo\', ()...);\
-             \n}\n"),
-        ".foo {\
-         \n  content: foo;\
-         \n}\n"
+             \n}\n"
+        ),
+        "Error: $function: \"unquote\" is not a function reference.\
+         \nCall meta.get-function() to get a reference for a function name.\
+         \n  ,\
+         \n3 |     content: meta.call(\'unquote\', \'foo\', ()...);\
+         \n  |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\
+         \n  \'\
+         \n  input.scss 3:14  root stylesheet",
     );
 }

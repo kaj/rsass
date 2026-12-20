@@ -162,8 +162,6 @@ mod namespace_properties;
 
 mod namespace_properties_with_value;
 
-mod negation;
-
 mod nested_extend;
 
 mod nested_namespace_properties;
@@ -193,8 +191,6 @@ mod percentages;
 mod placeholder_with_media;
 
 mod placeholder;
-
-mod precision;
 
 mod prop_name_interpolation_after_hyphen;
 

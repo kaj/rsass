@@ -97,6 +97,17 @@ mod blackness {
          \n}\n"
         );
     }
+    #[test]
+    #[ignore] // unexepected error
+    fn unitless() {
+        assert_eq!(
+            runner().ok("@use \"sass:color\";\
+             \na {b: color.change(#993333, $blackness: 20)}\n"),
+            "a {\
+         \n  b: #cc3333;\
+         \n}\n"
+        );
+    }
 }
 #[test]
 fn named() {
@@ -175,6 +186,17 @@ mod whiteness {
              \na {b: color.change(hwb(180deg 30% 50%), $whiteness: none)}\n"),
             "a {\
          \n  b: hwb(180deg none 50%);\
+         \n}\n"
+        );
+    }
+    #[test]
+    #[ignore] // unexepected error
+    fn unitless() {
+        assert_eq!(
+            runner().ok("@use \"sass:color\";\
+             \na {b: color.change(#cc6666, $whiteness: 20)}\n"),
+            "a {\
+         \n  b: #cc3333;\
          \n}\n"
         );
     }

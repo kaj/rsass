@@ -8,8 +8,6 @@ mod adjust;
 
 mod alpha;
 
-mod blue;
-
 mod change;
 
 mod complement;
@@ -18,20 +16,10 @@ mod css_overloads;
 
 mod error;
 
-mod green;
-
-mod hue;
-
 mod ie_hex_str;
 
 mod invert;
 
-mod lightness;
-
 mod mix;
-
-mod red;
-
-mod saturation;
 
 mod scale;

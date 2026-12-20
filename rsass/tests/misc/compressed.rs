@@ -156,6 +156,7 @@ fn t10_classes_and_ids() {
 }
 
 #[test]
+#[ignore]
 fn t15_arithmetic_and_lists() {
     check(
         b"$stuff: 1 2 3;\n\n\

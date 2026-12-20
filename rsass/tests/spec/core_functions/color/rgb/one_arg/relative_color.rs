@@ -12,7 +12,7 @@ mod calc {
         assert_eq!(
             runner().ok("a {b: rgb(from #aaa calc(r + 2) g b / 25%)}\n"),
             "a {\
-         \n  b: rgb(from #aaa calc(r + 2) g b/25%);\
+         \n  b: rgb(from #aaa calc(r + 2) g b / 25%);\
          \n}\n"
         );
     }
@@ -34,7 +34,7 @@ mod different_case {
         assert_eq!(
             runner().ok("a {b: rgb(From #aaa r g b / 25%)}\n"),
             "a {\
-         \n  b: rgb(From #aaa r g b/25%);\
+         \n  b: rgb(From #aaa r g b / 25%);\
          \n}\n"
         );
     }
@@ -112,16 +112,6 @@ mod error {
         }
     }
 }
-#[test]
-fn slash_list_alpha() {
-    assert_eq!(
-        runner().ok("@use \"sass:list\";\
-             \na {b: rgb(list.slash(from #aaa r g b, 25%))}\n"),
-        "a {\
-         \n  b: rgb(from #aaa r g b / 25%);\
-         \n}\n"
-    );
-}
 mod test_static {
     use super::runner;
 
@@ -130,7 +120,7 @@ mod test_static {
         assert_eq!(
             runner().ok("a {b: rgb(from #aaa r g b / 25%)}\n"),
             "a {\
-         \n  b: rgb(from #aaa r g b/25%);\
+         \n  b: rgb(from #aaa r g b / 25%);\
          \n}\n"
         );
     }
@@ -152,7 +142,7 @@ mod var {
         assert_eq!(
             runner().ok("a {b: rgb(from var(--c) r g b / 25%)}\n"),
             "a {\
-         \n  b: rgb(from var(--c) r g b/25%);\
+         \n  b: rgb(from var(--c) r g b / 25%);\
          \n}\n"
         );
     }

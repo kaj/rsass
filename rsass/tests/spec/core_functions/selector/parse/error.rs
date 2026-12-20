@@ -39,6 +39,7 @@ fn outer_space() {
     );
 }
 #[test]
+#[ignore] // wrong error
 fn parent() {
     assert_eq!(
         runner().err(
@@ -48,20 +49,20 @@ fn parent() {
         "Error: $selector: Parent selectors aren\'t allowed here.\
          \n  ,\
          \n1 | &\
-         \n  | ^\
+         \n  | ^ \
          \n  \'\
-         \n  - 1:1  root stylesheet\
-         \n  ,\
+         \n  ,--> input.scss\
          \n2 | a {b: selector.parse(\"&\")}\
-         \n  |       ^^^^^^^^^^^^^^^^^^^\
+         \n  |       =================== invocation\
          \n  \'\
-         \n  input.scss 2:7  root stylesheet",
+         \n  - 1:1  root stylesheet",
     );
 }
 mod parse {
     use super::runner;
 
     #[test]
+    #[ignore] // wrong error
     fn extra() {
         assert_eq!(
             runner().err(
@@ -71,17 +72,17 @@ mod parse {
             "Error: $selector: expected selector.\
          \n  ,\
          \n1 | c {\
-         \n  |   ^\
+         \n  |   ^ \
          \n  \'\
-         \n  - 1:3  root stylesheet\
-         \n  ,\
+         \n  ,--> input.scss\
          \n2 | a {b: selector.parse(\"c {\")}\
-         \n  |       ^^^^^^^^^^^^^^^^^^^^^\
+         \n  |       ===================== invocation\
          \n  \'\
-         \n  input.scss 2:7  root stylesheet",
+         \n  - 1:3  root stylesheet",
         );
     }
     #[test]
+    #[ignore] // wrong error
     fn invalid() {
         assert_eq!(
             runner().err(
@@ -91,14 +92,13 @@ mod parse {
             "Error: $selector: expected more input.\
          \n  ,\
          \n1 | [c\
-         \n  |   ^\
+         \n  |   ^ \
          \n  \'\
-         \n  - 1:3  root stylesheet\
-         \n  ,\
+         \n  ,--> input.scss\
          \n2 | a {b: selector.parse(\"[c\")}\
-         \n  |       ^^^^^^^^^^^^^^^^^^^^\
+         \n  |       ==================== invocation\
          \n  \'\
-         \n  input.scss 2:7  root stylesheet",
+         \n  - 1:3  root stylesheet",
         );
     }
 }
@@ -111,16 +111,15 @@ mod slash_list {
         assert_eq!(
             runner().err(
                 "@use \"sass:selector\";\
-             \n@use \"sass:list\";\
-             \na {b: selector.parse((list.slash(c, d), list.slash(e, f)))}\n"
+             \na {b: selector.parse((c / d, e / f))}\n"
             ),
             "Error: $selector: (c / d, e / f) is not a valid selector: it must be a string,\
          \na list of strings, or a list of lists of strings.\
          \n  ,\
-         \n3 | a {b: selector.parse((list.slash(c, d), list.slash(e, f)))}\
-         \n  |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\
+         \n2 | a {b: selector.parse((c / d, e / f))}\
+         \n  |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\
          \n  \'\
-         \n  input.scss 3:7  root stylesheet",
+         \n  input.scss 2:7  root stylesheet",
         );
     }
     #[test]
@@ -129,16 +128,15 @@ mod slash_list {
         assert_eq!(
             runner().err(
                 "@use \"sass:selector\";\
-             \n@use \"sass:list\";\
-             \na {b: selector.parse(list.slash(c d, e f))}\n"
+             \na {b: selector.parse(c d / e f)}\n"
             ),
             "Error: $selector: (c d / e f) is not a valid selector: it must be a string,\
          \na list of strings, or a list of lists of strings.\
          \n  ,\
-         \n3 | a {b: selector.parse(list.slash(c d, e f))}\
-         \n  |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\
+         \n2 | a {b: selector.parse(c d / e f)}\
+         \n  |       ^^^^^^^^^^^^^^^^^^^^^^^^^\
          \n  \'\
-         \n  input.scss 3:7  root stylesheet",
+         \n  input.scss 2:7  root stylesheet",
         );
     }
 }

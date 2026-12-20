@@ -16,8 +16,8 @@ fn test() {
         "foo {\
          \n  foo: 3-\"bar\";\
          \n  foo: 3-\"bar\";\
-         \n  foo: 3/\"bar\";\
-         \n  foo: 3/\"bar\";\
+         \n  foo: 3 / \"bar\";\
+         \n  foo: 3 / \"bar\";\
          \n}\n"
     );
 }

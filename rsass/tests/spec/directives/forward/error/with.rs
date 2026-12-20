@@ -271,13 +271,17 @@ mod private {
     }
 
     #[test]
+    #[ignore] // missing error
     fn different() {
         let runner = runner().with_cwd("different");
         assert_eq!(
-            runner.ok("@forward \"other\" with ($-a: b);\n"),
-            "d {\
-         \n  e: b;\
-         \n}\n"
+            runner.err("@forward \"other\" with ($-a: b);\n"),
+            "Error: Private variables can\'t be configured.\
+         \n  ,\
+         \n1 | @forward \"other\" with ($-a: b);\
+         \n  |                        ^^^\
+         \n  \'\
+         \n  input.scss 1:24  root stylesheet",
         );
     }
     mod matching {
@@ -286,23 +290,31 @@ mod private {
         }
 
         #[test]
+        #[ignore] // missing error
         fn dash() {
             let runner = runner().with_cwd("dash");
             assert_eq!(
-                runner.ok("@forward \"other\" with ($-a: b);\n"),
-                "d {\
-         \n  e: b;\
-         \n}\n"
+                runner.err("@forward \"other\" with ($-a: b);\n"),
+                "Error: Private variables can\'t be configured.\
+         \n  ,\
+         \n1 | @forward \"other\" with ($-a: b);\
+         \n  |                        ^^^\
+         \n  \'\
+         \n  input.scss 1:24  root stylesheet",
             );
         }
         #[test]
+        #[ignore] // missing error
         fn underscore() {
             let runner = runner().with_cwd("underscore");
             assert_eq!(
-                runner.ok("@forward \"other\" with ($_a: b);\n"),
-                "d {\
-         \n  e: b;\
-         \n}\n"
+                runner.err("@forward \"other\" with ($_a: b);\n"),
+                "Error: Private variables can\'t be configured.\
+         \n  ,\
+         \n1 | @forward \"other\" with ($_a: b);\
+         \n  |                        ^^^\
+         \n  \'\
+         \n  input.scss 1:24  root stylesheet",
             );
         }
     }

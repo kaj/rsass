@@ -6,8 +6,6 @@ fn runner() -> crate::TestRunner {
 
 mod adjacent_sibling;
 
-mod bogus;
-
 mod child;
 
 mod descendant;

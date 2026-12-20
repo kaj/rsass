@@ -5,17 +5,21 @@ fn runner() -> crate::TestRunner {
 }
 
 #[test]
+#[ignore] // wrong error
 fn test() {
     assert_eq!(
-        runner().ok("div {\
+        runner().err(
+            "div {\
              \n  width: 3cm * 2in * 2in / 1cm / 1cm;\
              \n  width: 3cm * 2in / 1cm;\
              \n  width: 4cm * (12in / 3in);\
-             \n}"),
-        "div {\
-         \n  width: 30.48in;\
-         \n  width: 6in;\
-         \n  width: 16cm;\
-         \n}\n"
+             \n}"
+        ),
+        "Error: Undefined operation \"4cm * (12in / 3in)\".\
+         \n  ,\
+         \n4 |   width: 4cm * (12in / 3in);\
+         \n  |          ^^^^^^^^^^^^^^^^^^\
+         \n  \'\
+         \n  input.scss 4:10  root stylesheet",
     );
 }

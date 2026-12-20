@@ -45,7 +45,7 @@ fn conflict() {
              \n$_: meta.load(\"midstream\", $with: (a: b));\n"
         ),
         "Error: This variable is available from multiple global modules.\
-         \n    ,\
+         \n    ,--> _midstream.scss\
          \n1   | @use \"left\" as *;\
          \n    | ================ includes variable\
          \n2   | @use \"right\" as *;\
@@ -53,6 +53,10 @@ fn conflict() {
          \n... |\
          \n4   | $a: c !default;\
          \n    | ^^^^^^^^^^^^^^ variable use\
+         \n    \'\
+         \n    ,--> input.scss\
+         \n2   | $_: meta.load(\"midstream\", $with: (a: b));\
+         \n    |     ===================================== invocation\
          \n    \'\
          \n  _midstream.scss 4:1  load()\
          \n  input.scss 2:5       root stylesheet",
@@ -287,16 +291,21 @@ mod private {
     }
 
     #[test]
-    #[ignore] // unexepected error
+    #[ignore] // wrong error
     fn different() {
         let runner = runner().with_cwd("different");
         assert_eq!(
-            runner.ok("@use \"sass:meta\";\
+            runner.err(
+                "@use \"sass:meta\";\
              \n$module: meta.load(\"other\", $with: (\"-a\": b));\
-             \n@include meta.css($module);\n"),
-            "d {\
-         \n  e: b;\
-         \n}\n"
+             \n@include meta.css($module);\n"
+            ),
+            "Error: Private variable $-a can\'t be configured.\
+         \n  ,\
+         \n2 | $module: meta.load(\"other\", $with: (\"-a\": b));\
+         \n  |          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\
+         \n  \'\
+         \n  input.scss 2:10  root stylesheet",
         );
     }
     mod matching {
@@ -305,29 +314,39 @@ mod private {
         }
 
         #[test]
-        #[ignore] // unexepected error
+        #[ignore] // wrong error
         fn dash() {
             let runner = runner().with_cwd("dash");
             assert_eq!(
-                runner.ok("@use \"sass:meta\";\
+                runner.err(
+                    "@use \"sass:meta\";\
              \n$module: meta.load(\"other\", $with: (\"-a\": b));\
-             \n@include meta.css($module);\n"),
-                "d {\
-         \n  e: b;\
-         \n}\n"
+             \n@include meta.css($module);\n"
+                ),
+                "Error: Private variable $-a can\'t be configured.\
+         \n  ,\
+         \n2 | $module: meta.load(\"other\", $with: (\"-a\": b));\
+         \n  |          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\
+         \n  \'\
+         \n  input.scss 2:10  root stylesheet",
             );
         }
         #[test]
-        #[ignore] // unexepected error
+        #[ignore] // wrong error
         fn underscore() {
             let runner = runner().with_cwd("underscore");
             assert_eq!(
-                runner.ok("@use \"sass:meta\";\
+                runner.err(
+                    "@use \"sass:meta\";\
              \n$module: meta.load(\"other\", $with: (\"_a\": b));\
-             \n@include meta.css($module);\n"),
-                "d {\
-         \n  e: b;\
-         \n}\n"
+             \n@include meta.css($module);\n"
+                ),
+                "Error: Private variable $-a can\'t be configured.\
+         \n  ,\
+         \n2 | $module: meta.load(\"other\", $with: (\"_a\": b));\
+         \n  |          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\
+         \n  \'\
+         \n  input.scss 2:10  root stylesheet",
             );
         }
     }
@@ -341,7 +360,7 @@ fn repeated_variable() {
             "@use \"sass:meta\";\
              \n$_: meta.load(\"other\", $with: (a-b: c, a_b: c));\n"
         ),
-        "Error: The variable $a-b was configured twice.\
+        "Error: The variable $a_b was configured twice.\
          \n  ,\
          \n2 | $_: meta.load(\"other\", $with: (a-b: c, a_b: c));\
          \n  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\

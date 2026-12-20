@@ -5,10 +5,11 @@ fn runner() -> crate::TestRunner {
 }
 
 #[test]
-#[ignore] // wrong result
+#[ignore] // missing error
 fn test() {
     assert_eq!(
-        runner().ok("$i: 9;\
+        runner().err(
+            "$i: 9;\
              \n$z: 3 !default;\
              \ndiv {\
              \n  asd: $i;\
@@ -38,30 +39,13 @@ fn test() {
              \n  asd: $i;\
              \n  qwe: $n;\
              \n  zap: $z;\
-             \n}"),
-        "div {\
-         \n  asd: 9;\
-         \n  qwe: 99;\
-         \n  zapf: 3;\
-         \n  ding: 84;\
-         \n}\
-         \ndiv {\
-         \n  foo: 42;\
-         \n  foo: 99;\
-         \n  foo: 999;\
-         \n  foo: 999;\
-         \n}\
-         \ndiv div {\
-         \n  bar: 9999;\
-         \n  bar: 999;\
-         \n}\
-         \ndiv {\
-         \n  baz: 9999;\
-         \n}\
-         \ndiv {\
-         \n  asd: 99;\
-         \n  qwe: 42;\
-         \n  zap: 3;\
-         \n}\n"
+             \n}"
+        ),
+        "Error: !global assignments may not declare new variables.\
+         \n  ,\
+         \n6 |   $n: 42 !global;\
+         \n  |   ^^^^^^^^^^^^^^\
+         \n  \'\
+         \n  input.scss 6:3  root stylesheet",
     );
 }

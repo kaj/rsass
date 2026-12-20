@@ -118,7 +118,7 @@ mod multi {
     fn slash() {
         assert_eq!(
             runner().ok("@use \'sass:list\';\
-             \na {b: list.separator(list.slash(1, 2, 3))}\n"),
+             \na {b: list.separator(1 / 2 / 3)}\n"),
             "a {\
          \n  b: slash;\
          \n}\n"

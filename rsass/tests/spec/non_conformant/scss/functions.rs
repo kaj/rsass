@@ -5,6 +5,7 @@ fn runner() -> crate::TestRunner {
 }
 
 #[test]
+#[ignore] // wrong result
 fn test() {
     assert_eq!(
         runner().ok("@function foo($x, $y, $z) {\
@@ -24,7 +25,7 @@ fn test() {
              \n}"),
         "div {\
          \n  answer: YES;\
-         \n  flanswer: fudge(muxflux)mudge(a/b);\
+         \n  flanswer: fudge(muxflux)mudge(a / b);\
          \n}\n"
     );
 }

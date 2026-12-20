@@ -15,13 +15,17 @@ fn runner() -> crate::TestRunner {
 }
 
 #[test]
+#[ignore] // missing error
 fn different() {
     let runner = runner().with_cwd("different");
     assert_eq!(
-        runner.ok("@use \"other\" with ($-a: b);\n"),
-        "d {\
-         \n  e: b;\
-         \n}\n"
+        runner.err("@use \"other\" with ($-a: b);\n"),
+        "Error: Private variables can\'t be configured.\
+         \n  ,\
+         \n1 | @use \"other\" with ($-a: b);\
+         \n  |                    ^^^\
+         \n  \'\
+         \n  input.scss 1:20  root stylesheet",
     );
 }
 mod matching {
@@ -30,23 +34,31 @@ mod matching {
     }
 
     #[test]
+    #[ignore] // missing error
     fn dash() {
         let runner = runner().with_cwd("dash");
         assert_eq!(
-            runner.ok("@use \"other\" with ($-a: b);\n"),
-            "d {\
-         \n  e: b;\
-         \n}\n"
+            runner.err("@use \"other\" with ($-a: b);\n"),
+            "Error: Private variables can\'t be configured.\
+         \n  ,\
+         \n1 | @use \"other\" with ($-a: b);\
+         \n  |                    ^^^\
+         \n  \'\
+         \n  input.scss 1:20  root stylesheet",
         );
     }
     #[test]
+    #[ignore] // missing error
     fn underscore() {
         let runner = runner().with_cwd("underscore");
         assert_eq!(
-            runner.ok("@use \"other\" with ($_a: b);\n"),
-            "d {\
-         \n  e: b;\
-         \n}\n"
+            runner.err("@use \"other\" with ($_a: b);\n"),
+            "Error: Private variables can\'t be configured.\
+         \n  ,\
+         \n1 | @use \"other\" with ($_a: b);\
+         \n  |                    ^^^\
+         \n  \'\
+         \n  input.scss 1:20  root stylesheet",
         );
     }
 }

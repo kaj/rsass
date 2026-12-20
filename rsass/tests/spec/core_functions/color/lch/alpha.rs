@@ -106,38 +106,6 @@ mod none {
             );
         }
     }
-    mod slash_list {
-        use super::runner;
-
-        #[test]
-        #[ignore] // unexepected error
-        fn alpha() {
-            assert_eq!(
-                runner().ok("@use \'sass:list\';\
-             \n@use \'core_functions/color/utils\';\
-             \n@include utils.inspect(lch(list.slash(1% 2 3deg, none)));\n"),
-                "a {\
-         \n  value: lch(1% 2 3deg / none);\
-         \n  space: lch;\
-         \n  channels: 1% 2 3deg / none;\
-         \n}\n"
-            );
-        }
-        #[test]
-        #[ignore] // unexepected error
-        fn hue() {
-            assert_eq!(
-                runner().ok("@use \'sass:list\';\
-             \n@use \'core_functions/color/utils\';\
-             \n@include utils.inspect(lch(list.slash(1% 2 none, 0.4)));\n"),
-                "a {\
-         \n  value: lch(1% 2 none / 0.4);\
-         \n  space: lch;\
-         \n  channels: 1% 2 none / 0.4;\
-         \n}\n"
-            );
-        }
-    }
 }
 #[test]
 #[ignore] // unexepected error
@@ -171,20 +139,6 @@ fn percent() {
     assert_eq!(
         runner().ok("@use \'core_functions/color/utils\';\
              \n@include utils.inspect(lch(1% 2 3deg / 40%));\n"),
-        "a {\
-         \n  value: lch(1% 2 3deg / 0.4);\
-         \n  space: lch;\
-         \n  channels: 1% 2 3deg / 0.4;\
-         \n}\n"
-    );
-}
-#[test]
-#[ignore] // unexepected error
-fn slash_list() {
-    assert_eq!(
-        runner().ok("@use \"sass:list\";\
-             \n@use \'core_functions/color/utils\';\
-             \n@include utils.inspect(lch(list.slash(1% 2 3deg, 0.4)));\n"),
         "a {\
          \n  value: lch(1% 2 3deg / 0.4);\
          \n  space: lch;\

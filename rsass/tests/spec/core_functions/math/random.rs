@@ -77,17 +77,6 @@ mod error {
     }
 }
 #[test]
-fn ignores_units() {
-    let runner = runner().with_cwd("ignores_units");
-    assert_eq!(
-        runner.ok("@use \"sass:math\";\
-             \na {b: math.random(1px)}\n"),
-        "a {\
-         \n  b: 1;\
-         \n}\n"
-    );
-}
-#[test]
 fn named() {
     let runner = runner().with_cwd("named");
     assert_eq!(
@@ -158,6 +147,18 @@ fn two() {
              \n@function check($value) {@return $value == 1 or $value == 2}\
              \n@include util.check-values(2, meta.get-function(check));\n"),
         ""
+    );
+}
+#[test]
+#[ignore] // wrong result
+fn units() {
+    let runner = runner().with_cwd("units");
+    assert_eq!(
+        runner.ok("@use \"sass:math\";\
+             \na {b: math.random(1px)}\n"),
+        "a {\
+         \n  b: 1px;\
+         \n}\n"
     );
 }
 #[test]

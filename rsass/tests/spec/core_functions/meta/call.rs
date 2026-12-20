@@ -118,6 +118,45 @@ mod error {
          \n  input.scss 2:7  root stylesheet",
         );
     }
+    mod string {
+        use super::runner;
+
+        #[test]
+        #[ignore] // missing error
+        fn built_in() {
+            assert_eq!(
+                runner().err(
+                    "@use \"sass:meta\";\
+             \na {b: meta.call(\"rgb\", 1, 2, 3)}\n"
+                ),
+                "Error: $function: \"rgb\" is not a function reference.\
+         \nCall meta.get-function() to get a reference for a function name.\
+         \n  ,\
+         \n2 | a {b: meta.call(\"rgb\", 1, 2, 3)}\
+         \n  |       ^^^^^^^^^^^^^^^^^^^^^^^^^\
+         \n  \'\
+         \n  input.scss 2:7  root stylesheet",
+            );
+        }
+        #[test]
+        #[ignore] // missing error
+        fn local() {
+            assert_eq!(
+                runner().err(
+                    "@use \"sass:meta\";\
+             \n@function a($arg) {@return $arg + 1}\
+             \na {b: meta.call(\"a\", 1)}\n"
+                ),
+                "Error: $function: \"a\" is not a function reference.\
+         \nCall meta.get-function() to get a reference for a function name.\
+         \n  ,\
+         \n3 | a {b: meta.call(\"a\", 1)}\
+         \n  |       ^^^^^^^^^^^^^^^^^\
+         \n  \'\
+         \n  input.scss 3:7  root stylesheet",
+            );
+        }
+    }
     #[test]
     fn too_few_args() {
         assert_eq!(
@@ -164,29 +203,4 @@ fn named() {
          \n  b: rgb(1, 2, 3);\
          \n}\n"
     );
-}
-mod string {
-    use super::runner;
-
-    #[test]
-    fn built_in() {
-        assert_eq!(
-            runner().ok("@use \"sass:meta\";\
-             \na {b: meta.call(\"rgb\", 1, 2, 3)}\n"),
-            "a {\
-         \n  b: rgb(1, 2, 3);\
-         \n}\n"
-        );
-    }
-    #[test]
-    fn local() {
-        assert_eq!(
-            runner().ok("@use \"sass:meta\";\
-             \n@function a($arg) {@return $arg + 1}\
-             \na {b: meta.call(\"a\", 1)}\n"),
-            "a {\
-         \n  b: 2;\
-         \n}\n"
-        );
-    }
 }

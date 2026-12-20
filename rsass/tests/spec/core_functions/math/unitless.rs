@@ -8,7 +8,7 @@ fn runner() -> crate::TestRunner {
 fn denominator() {
     assert_eq!(
         runner().ok("@use \"sass:math\";\
-             \na {b: math.is-unitless(1/1px)}\n"),
+             \na {b: math.is-unitless(math.div(1, 1px))}\n"),
         "a {\
          \n  b: false;\
          \n}\n"
@@ -110,7 +110,7 @@ fn numerator() {
 fn numerator_and_denominator() {
     assert_eq!(
         runner().ok("@use \"sass:math\";\
-             \na {b: math.is-unitless(1px/1em)}\n"),
+             \na {b: math.is-unitless(math.div(1px, 1em))}\n"),
         "a {\
          \n  b: false;\
          \n}\n"

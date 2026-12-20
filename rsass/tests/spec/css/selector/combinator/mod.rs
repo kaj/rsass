@@ -6,15 +6,13 @@ fn runner() -> crate::TestRunner {
 
 mod adjacent;
 
-mod has;
+mod error;
 
-mod is;
+mod has;
 
 mod leading;
 
 mod middle;
-
-mod only_one_bogus;
 
 mod selector_pseudo;
 

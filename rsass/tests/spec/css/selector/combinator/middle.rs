@@ -4,18 +4,6 @@ fn runner() -> crate::TestRunner {
     super::runner().with_cwd("middle")
 }
 
-mod multiple {
-    use super::runner;
-
-    #[test]
-    fn no_whitespace() {
-        assert_eq!(runner().ok("a~>b {c: d}\n"), "");
-    }
-    #[test]
-    fn whitespace() {
-        assert_eq!(runner().ok("a > + b {c: d}\n"), "");
-    }
-}
 mod single {
     use super::runner;
 

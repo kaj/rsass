@@ -72,12 +72,12 @@ mod list {
             assert_eq!(
                 runner().err(
                     "@use \'sass:list\';\
-             \na {b: color(list.slash(srgb 0.1, 0.2, 0.3))}\n"
+             \na {b: color(srgb 0.1 / 0.2 / 0.3)}\n"
                 ),
                 "Error: $description: Only 2 slash-separated elements allowed, but 3 were passed.\
          \n  ,\
-         \n2 | a {b: color(list.slash(srgb 0.1, 0.2, 0.3))}\
-         \n  |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\
+         \n2 | a {b: color(srgb 0.1 / 0.2 / 0.3)}\
+         \n  |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^\
          \n  \'\
          \n  input.scss 2:7  root stylesheet",
             );
@@ -238,26 +238,6 @@ fn too_many_args() {
 mod test_type {
     use super::runner;
 
-    mod alpha {
-        use super::runner;
-
-        #[test]
-        #[ignore] // missing error
-        fn slash_list() {
-            assert_eq!(
-                runner().err(
-                    "@use \'sass:list\';\
-             \na {b: color(list.slash(srgb 0.1 0.2 0.3, c))}\n"
-                ),
-                "Error: $description: c is not a number.\
-         \n  ,\
-         \n2 | a {b: color(list.slash(srgb 0.1 0.2 0.3, c))}\
-         \n  |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\
-         \n  \'\
-         \n  input.scss 2:7  root stylesheet",
-            );
-        }
-    }
     #[test]
     #[ignore] // missing error
     fn blue() {
@@ -315,22 +295,6 @@ mod unit {
          \n  |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\
          \n  \'\
          \n  input.scss 1:7  root stylesheet",
-            );
-        }
-        #[test]
-        #[ignore] // missing error
-        fn slash_list() {
-            assert_eq!(
-                runner().err(
-                    "@use \'sass:list\';\
-             \na {b: color(list.slash(srgb 0.1 0.2 0.3, 0.4px))}\n"
-                ),
-                "Error: $alpha: Expected 0.4px to have unit \"%\" or no units.\
-         \n  ,\
-         \n2 | a {b: color(list.slash(srgb 0.1 0.2 0.3, 0.4px))}\
-         \n  |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\
-         \n  \'\
-         \n  input.scss 2:7  root stylesheet",
             );
         }
     }

@@ -236,25 +236,4 @@ mod missing {
          \n}\n"
         );
     }
-    #[test]
-    #[ignore] // unexepected error
-    fn slash_list() {
-        assert_eq!(
-            runner().ok("@use \'sass:list\';\
-             \na {b: rgb(list.slash(0 255 127, none))}\n"),
-            "a {\
-         \n  b: rgb(0 255 127 / none);\
-         \n}\n"
-        );
-    }
-}
-#[test]
-fn slash_list() {
-    assert_eq!(
-        runner().ok("@use \"sass:list\";\
-             \na {b: rgb(list.slash(0 255 127, 0))}\n"),
-        "a {\
-         \n  b: rgba(0, 255, 127, 0);\
-         \n}\n"
-    );
 }

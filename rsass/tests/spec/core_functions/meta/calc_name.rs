@@ -10,7 +10,7 @@ fn calc() {
         runner().ok("@use \"sass:meta\";\
              \na {b: meta.calc-name(calc(var(--c)))}\n"),
         "a {\
-         \n  b: \"calc\";\
+         \n  b: calc;\
          \n}\n"
     );
 }
@@ -20,7 +20,7 @@ fn clamp() {
         runner().ok("@use \"sass:meta\";\
              \na {b: meta.calc-name(clamp(1%, 2px, 3px))}\n"),
         "a {\
-         \n  b: \"clamp\";\
+         \n  b: clamp;\
          \n}\n"
     );
 }
@@ -87,7 +87,7 @@ fn max() {
         runner().ok("@use \"sass:meta\";\
              \na {b: meta.calc-name(max(var(--c)))}\n"),
         "a {\
-         \n  b: \"max\";\
+         \n  b: max;\
          \n}\n"
     );
 }
@@ -97,7 +97,7 @@ fn min() {
         runner().ok("@use \"sass:meta\";\
              \na {b: meta.calc-name(min(var(--c)))}\n"),
         "a {\
-         \n  b: \"min\";\
+         \n  b: min;\
          \n}\n"
     );
 }
@@ -107,7 +107,7 @@ fn named() {
         runner().ok("@use \"sass:meta\";\
              \na {b: meta.calc-name($calc: calc(var(--c)))}\n"),
         "a {\
-         \n  b: \"calc\";\
+         \n  b: calc;\
          \n}\n"
     );
 }

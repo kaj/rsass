@@ -9,5 +9,3 @@ mod minus;
 mod modulo;
 
 mod plus;
-
-mod slash;

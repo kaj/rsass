@@ -5,9 +5,11 @@ fn runner() -> crate::TestRunner {
 }
 
 #[test]
+#[ignore] // missing error
 fn test() {
     assert_eq!(
-        runner().ok("@use \"sass:list\";\
+        runner().err(
+            "@use \"sass:list\";\
              \n@use \"sass:meta\";\
              \n@function foo($list) {\
              \n    @return meta.call(bar, $list);\
@@ -17,9 +19,15 @@ fn test() {
              \n}\n\
              \ntest {\
              \n  test: foo(1 2 3);\
-             \n}\n"),
-        "test {\
-         \n  test: 3;\
-         \n}\n"
+             \n}\n"
+        ),
+        "Error: $function: bar is not a function reference.\
+         \nCall meta.get-function() to get a reference for a function name.\
+         \n  ,\
+         \n4 |     @return meta.call(bar, $list);\
+         \n  |             ^^^^^^^^^^^^^^^^^^^^^\
+         \n  \'\
+         \n  input.scss 4:13  foo()\
+         \n  input.scss 12:9  root stylesheet",
     );
 }

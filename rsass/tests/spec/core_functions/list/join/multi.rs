@@ -212,7 +212,7 @@ mod map {
         fn slash() {
             assert_eq!(
                 runner().ok("@use \"sass:list\";\
-             \na {b: list.join((c: d, e: f), list.slash(g, h))}\n"),
+             \na {b: list.join((c: d, e: f), g / h)}\n"),
                 "a {\
          \n  b: c d, e f, g, h;\
          \n}\n"
@@ -247,7 +247,7 @@ mod map {
         fn slash() {
             assert_eq!(
                 runner().ok("@use \"sass:list\";\
-             \na {b: list.join(list.slash(c, d), (e: f, g: h))}\n"),
+             \na {b: list.join(c / d, (e: f, g: h))}\n"),
                 "a {\
          \n  b: c / d / e f / g h;\
          \n}\n"
@@ -288,7 +288,7 @@ mod slash {
     fn both() {
         assert_eq!(
             runner().ok("@use \"sass:list\";\
-             \na {b: list.join(list.slash(c, d), list.slash(e, f))}\n"),
+             \na {b: list.join(c / d, e / f)}\n"),
             "a {\
          \n  b: c / d / e / f;\
          \n}\n"
@@ -298,7 +298,7 @@ mod slash {
     fn first() {
         assert_eq!(
             runner().ok("@use \"sass:list\";\
-             \na {b: list.join(list.slash(c, d), e f)}\n"),
+             \na {b: list.join(c / d, e f)}\n"),
             "a {\
          \n  b: c / d / e / f;\
          \n}\n"
@@ -308,7 +308,7 @@ mod slash {
     fn second() {
         assert_eq!(
             runner().ok("@use \"sass:list\";\
-             \na {b: list.join(c d, list.slash(e, f))}\n"),
+             \na {b: list.join(c d, e / f)}\n"),
             "a {\
          \n  b: c d e f;\
          \n}\n"
@@ -320,14 +320,12 @@ mod slash {
         #[test]
         fn forces_not_slash() {
             assert_eq!(
-        runner().ok(
-            "@use \"sass:list\";\
-             \na {b: list.join(list.slash(c, d), list.slash(e, f), $separator: space)}\n"
-        ),
-        "a {\
+                runner().ok("@use \"sass:list\";\
+             \na {b: list.join(c / d, e / f, $separator: space)}\n"),
+                "a {\
          \n  b: c d e f;\
          \n}\n"
-    );
+            );
         }
         #[test]
         fn forces_slash() {

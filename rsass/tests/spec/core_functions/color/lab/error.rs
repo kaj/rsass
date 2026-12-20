@@ -34,7 +34,7 @@ mod list {
         );
     }
     #[test]
-    #[ignore] // wrong error
+    #[ignore] // missing error
     fn empty() {
         assert_eq!(
             runner().err("a {b: lab(())}\n"),
@@ -47,7 +47,7 @@ mod list {
         );
     }
     #[test]
-    #[ignore] // wrong error
+    #[ignore] // missing error
     fn empty_space() {
         assert_eq!(
             runner().err(
@@ -87,16 +87,13 @@ mod list {
         #[ignore] // missing error
         fn three() {
             assert_eq!(
-                runner().err(
-                    "@use \'sass:list\';\
-             \na {b: lab(list.slash(1%, 2, 3))}\n"
-                ),
+                runner().err("a {b: lab(1% / 2 / 3)}\n"),
                 "Error: $channels: Only 2 slash-separated elements allowed, but 3 were passed.\
          \n  ,\
-         \n2 | a {b: lab(list.slash(1%, 2, 3))}\
-         \n  |       ^^^^^^^^^^^^^^^^^^^^^^^^^\
+         \n1 | a {b: lab(1% / 2 / 3)}\
+         \n  |       ^^^^^^^^^^^^^^^\
          \n  \'\
-         \n  input.scss 2:7  root stylesheet",
+         \n  input.scss 1:7  root stylesheet",
             );
         }
     }
@@ -196,22 +193,6 @@ mod test_type {
          \n  input.scss 2:7  root stylesheet",
             );
         }
-        #[test]
-        #[ignore] // missing error
-        fn slash_list() {
-            assert_eq!(
-                runner().err(
-                    "@use \'sass:list\';\
-             \na {b: lab(list.slash(1% 2 3, c))}\n"
-                ),
-                "Error: $channels: c is not a number.\
-         \n  ,\
-         \n2 | a {b: lab(list.slash(1% 2 3, c))}\
-         \n  |       ^^^^^^^^^^^^^^^^^^^^^^^^^^\
-         \n  \'\
-         \n  input.scss 2:7  root stylesheet",
-            );
-        }
     }
     mod b {
         use super::runner;
@@ -287,22 +268,6 @@ mod unit {
          \n  |       ^^^^^^^^^^^^^^^^^\
          \n  \'\
          \n  input.scss 1:7  root stylesheet",
-            );
-        }
-        #[test]
-        #[ignore] // missing error
-        fn slash_list() {
-            assert_eq!(
-                runner().err(
-                    "@use \'sass:list\';\
-             \na {b: lab(list.slash(1% 2 3, 0.4px))}\n"
-                ),
-                "Error: $alpha: Expected 0.4px to have unit \"%\" or no units.\
-         \n  ,\
-         \n2 | a {b: lab(list.slash(1% 2 3, 0.4px))}\
-         \n  |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\
-         \n  \'\
-         \n  input.scss 2:7  root stylesheet",
             );
         }
     }

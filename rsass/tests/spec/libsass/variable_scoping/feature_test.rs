@@ -7,14 +7,19 @@ fn runner() -> crate::TestRunner {
 #[test]
 fn test() {
     assert_eq!(
-        runner().ok("@use \"sass:meta\";\
+        runner().err(
+            "@use \"sass:meta\";\
              \n@if meta.feature-exists(global-variable-shadowing) {\
              \n  div {\
              \n    feature: true;\
              \n  }\
-             \n}"),
-        "div {\
-         \n  feature: true;\
-         \n}\n"
+             \n}"
+        ),
+        "Error: Undefined function.\
+         \n  ,\
+         \n2 | @if meta.feature-exists(global-variable-shadowing) {\
+         \n  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\
+         \n  \'\
+         \n  input.scss 2:5  root stylesheet",
     );
 }

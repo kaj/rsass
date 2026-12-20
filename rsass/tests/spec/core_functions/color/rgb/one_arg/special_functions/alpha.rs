@@ -330,7 +330,7 @@ mod multi_argument_var {
         assert_eq!(
             runner().ok("a {b: rgb(var(--foo) / 0.4)}\n"),
             "a {\
-         \n  b: rgb(var(--foo)/0.4);\
+         \n  b: rgb(var(--foo) / 0.4);\
          \n}\n"
         );
     }
@@ -342,7 +342,7 @@ mod multi_argument_var {
              \na {b: rgb(var(--foo) 2 / 0.4)}\n"
         ),
         "a {\
-         \n  b: rgb(var(--foo) 2/0.4);\
+         \n  b: rgb(var(--foo) 2 / 0.4);\
          \n}\n"
     );
     }
@@ -351,7 +351,7 @@ mod multi_argument_var {
         assert_eq!(
             runner().ok("a {b: rgb(1 var(--foo) / 0.4)}\n"),
             "a {\
-         \n  b: rgb(1 var(--foo)/0.4);\
+         \n  b: rgb(1 var(--foo) / 0.4);\
          \n}\n"
         );
     }

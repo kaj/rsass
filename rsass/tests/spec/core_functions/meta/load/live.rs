@@ -23,8 +23,8 @@ fn test() {
              \n}\n"
         ),
         "a {\
-         \n  before: (\"value\": c);\
-         \n  after: (\"value\": b);\
+         \n  before: (value: c);\
+         \n  after: (value: b);\
          \n}\n"
     );
 }

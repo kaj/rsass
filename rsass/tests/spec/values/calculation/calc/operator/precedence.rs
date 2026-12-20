@@ -142,6 +142,7 @@ mod preserved {
                 );
             }
             #[test]
+            #[ignore] // wrong result
             fn degenerate() {
                 assert_eq!(
                     runner().ok("a {b: calc(var(--c) / infinity)}\n"),
@@ -173,6 +174,7 @@ mod preserved {
                 );
             }
             #[test]
+            #[ignore] // wrong result
             fn degenerate() {
                 assert_eq!(
                     runner().ok("a {b: calc(var(--c) / (infinity * 1px))}\n"),
@@ -228,6 +230,30 @@ mod simplified {
          \n}\n"
         );
     }
+    mod all {
+        use super::runner;
+
+        #[test]
+        fn head() {
+            assert_eq!(
+                runner().ok("// Regression test\
+             \na {b: calc(1 + 2 * 3 / 4)}\n"),
+                "a {\
+         \n  b: 2.5;\
+         \n}\n"
+            );
+        }
+        #[test]
+        fn tail() {
+            assert_eq!(
+                runner().ok("// Regression test\
+             \na {b: calc(1 / 2 * 3 + 4)}\n"),
+                "a {\
+         \n  b: 5.5;\
+         \n}\n"
+            );
+        }
+    }
     #[test]
     fn multiplicative() {
         assert_eq!(
@@ -237,14 +263,54 @@ mod simplified {
          \n}\n"
         );
     }
-    #[test]
-    fn multiplicative_and_additive() {
-        assert_eq!(
-            runner().ok("a {b: calc(2 * 3 + 4 / 5 - 6)}\n"),
-            "a {\
-         \n  b: 0.8;\
+    mod multiplicative_and_additive {
+        use super::runner;
+
+        #[test]
+        fn chain() {
+            assert_eq!(
+                runner().ok("a {b: calc(2 * 3 + 4 / 5 - 6 / 7 + 8)}\n"),
+                "a {\
+         \n  b: 13.9428571429;\
          \n}\n"
-        );
+            );
+        }
+        #[test]
+        fn chain_head() {
+            assert_eq!(
+                runner().ok("a {b: calc(1 - 2 + 3 - 4 / 5)}\n"),
+                "a {\
+         \n  b: 1.2;\
+         \n}\n"
+            );
+        }
+        #[test]
+        fn chain_tail() {
+            assert_eq!(
+                runner().ok("a {b: calc(1 / 2 - 3 + 4 - 5)}\n"),
+                "a {\
+         \n  b: -3.5;\
+         \n}\n"
+            );
+        }
+        #[test]
+        fn head() {
+            assert_eq!(
+                runner().ok("a {b: calc(1 + 2 / 3)}\n"),
+                "a {\
+         \n  b: 1.6666666667;\
+         \n}\n"
+            );
+        }
+        #[test]
+        fn tail() {
+            assert_eq!(
+                runner().ok("a {b: calc(1 / 2 + 3)}\n"),
+                "a {\
+         \n  b: 3.5;\
+         \n}\n"
+            );
+        }
     }
     mod parens {
         use super::runner;

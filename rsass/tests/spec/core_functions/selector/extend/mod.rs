@@ -12,6 +12,8 @@ mod format;
 
 mod list;
 
+mod modern_pseudo;
+
 mod named;
 
 mod no_op;

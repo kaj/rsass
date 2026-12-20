@@ -1,7 +1,6 @@
 use super::{CallError, FunctionMap, ResolvedArgs, is_not};
 use crate::css::{CallArgs, CssString, Value, is_calc_name};
 use crate::sass::{Call, Function, MixinDecl, Name};
-use crate::value::Quotes;
 use crate::{Scope, ScopeRef};
 
 pub fn create_module() -> Scope {
@@ -31,7 +30,7 @@ pub fn create_module() -> Scope {
             Value::Call(name, _) => Ok(name),
             v => Err(is_not(&v, "a calculation")),
         })?;
-        Ok(CssString::new(name, Quotes::Double).into())
+        Ok(name.into())
     });
     def_va!(f, call(function, args), |s| {
         let (function, name) = s.get_map(name!(function), |v| match v {
@@ -68,10 +67,6 @@ pub fn create_module() -> Scope {
                 "content-exists() may only be called within a mixin.",
             ))
         }
-    });
-    def!(f, feature_exists(feature), |s| {
-        let feature: String = s.get(name!(feature))?;
-        Ok(IMPLEMENTED_FEATURES.iter().any(|s| s == &feature).into())
     });
     def!(f, function_exists(name, module = b"null"), |s| {
         let name: String = s.get(name!(name))?;
@@ -145,7 +140,6 @@ pub fn expose(m: &Scope, global: &mut FunctionMap) {
     for (gname, lname) in &[
         (name!(call), name!(call)),
         (name!(content_exists), name!(content_exists)),
-        (name!(feature_exists), name!(feature_exists)),
         (name!(function_exists), name!(function_exists)),
         (name!(get_function), name!(get_function)),
         (name!(global_variable_exists), name!(global_variable_exists)),
@@ -158,22 +152,6 @@ pub fn expose(m: &Scope, global: &mut FunctionMap) {
         global.insert(gname.clone(), m.get_lfunction(lname));
     }
 }
-
-static IMPLEMENTED_FEATURES: &[&str] = &[
-    // A local variable will shadow a global variable unless
-    // `!global` is used.
-    "global-variable-shadowing",
-    // "extend-selector-pseudoclass" - nothing with `@extend` is implemented
-    // Full support for unit arithmetic using units defined in the
-    // [Values and Units Level 3][] spec.
-    "units-level-3",
-    // The Sass `@error` directive is supported.
-    "at-error",
-    // The "Custom Properties Level 1" spec is supported. This means
-    // that custom properties are parsed statically, with only
-    // interpolation treated as SassScript.
-    "custom-property",
-];
 
 fn get_module_arg(
     s: &ResolvedArgs,

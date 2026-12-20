@@ -4,11 +4,11 @@ fn runner() -> crate::TestRunner {
     super::runner().with_cwd("three_args")
 }
 
-mod hue {
+mod test_type {
     use super::runner;
 
     #[test]
-    fn test_type() {
+    fn hue() {
         assert_eq!(
             runner().err(
                 "a {\
@@ -23,12 +23,8 @@ mod hue {
          \n  input.scss 2:6  root stylesheet",
         );
     }
-}
-mod lightness {
-    use super::runner;
-
     #[test]
-    fn test_type() {
+    fn lightness() {
         assert_eq!(
             runner().err(
                 "a {\
@@ -43,12 +39,8 @@ mod lightness {
          \n  input.scss 2:6  root stylesheet",
         );
     }
-}
-mod saturation {
-    use super::runner;
-
     #[test]
-    fn test_type() {
+    fn saturation() {
         assert_eq!(
             runner().err(
                 "a {\
@@ -62,5 +54,86 @@ mod saturation {
          \n  \'\
          \n  input.scss 2:6  root stylesheet",
         );
+    }
+}
+mod units {
+    use super::runner;
+
+    mod hue {
+        use super::runner;
+
+        #[test]
+        #[ignore] // missing error
+        fn unknown() {
+            assert_eq!(
+                runner().err("a {b: hsl(60in, 100%, 50%)}\n"),
+                "Error: Expected 60in to have an angle unit (deg, grad, rad, turn).\
+         \n  ,\
+         \n1 | a {b: hsl(60in, 100%, 50%)}\
+         \n  |       ^^^^^^^^^^^^^^^^^^^^\
+         \n  \'\
+         \n  input.scss 1:7  root stylesheet",
+            );
+        }
+    }
+    mod lightness {
+        use super::runner;
+
+        #[test]
+        #[ignore] // missing error
+        fn unitless() {
+            assert_eq!(
+                runner().err("a {b: hsl(0, 100%, 50)}\n"),
+                "Error: $lightness: Expected 50 to have unit %.\
+         \n  ,\
+         \n1 | a {b: hsl(0, 100%, 50)}\
+         \n  |       ^^^^^^^^^^^^^^^^\
+         \n  \'\
+         \n  input.scss 1:7  root stylesheet",
+            );
+        }
+        #[test]
+        #[ignore] // missing error
+        fn unknown() {
+            assert_eq!(
+                runner().err("a {b: hsl(0, 100%, 50in)}\n"),
+                "Error: $lightness: Expected 50in to have unit %.\
+         \n  ,\
+         \n1 | a {b: hsl(0, 100%, 50in)}\
+         \n  |       ^^^^^^^^^^^^^^^^^^\
+         \n  \'\
+         \n  input.scss 1:7  root stylesheet",
+            );
+        }
+    }
+    mod saturation {
+        use super::runner;
+
+        #[test]
+        #[ignore] // missing error
+        fn unitless() {
+            assert_eq!(
+                runner().err("a {b: hsl(0, 50, 50%)}\n"),
+                "Error: $saturation: Expected 50 to have unit %.\
+         \n  ,\
+         \n1 | a {b: hsl(0, 50, 50%)}\
+         \n  |       ^^^^^^^^^^^^^^^\
+         \n  \'\
+         \n  input.scss 1:7  root stylesheet",
+            );
+        }
+        #[test]
+        #[ignore] // missing error
+        fn unknown() {
+            assert_eq!(
+                runner().err("a {b: hsl(0, 50in, 50%)}\n"),
+                "Error: $saturation: Expected 50in to have unit %.\
+         \n  ,\
+         \n1 | a {b: hsl(0, 50in, 50%)}\
+         \n  |       ^^^^^^^^^^^^^^^^^\
+         \n  \'\
+         \n  input.scss 1:7  root stylesheet",
+            );
+        }
     }
 }

@@ -93,16 +93,6 @@ mod alpha {
          \n}\n"
             );
         }
-        #[test]
-        fn unknown() {
-            assert_eq!(
-                runner().ok("@use \"sass:color\";\
-             \na {b: color.change(red, $alpha: 0.5px)}\n"),
-                "a {\
-         \n  b: rgba(255, 0, 0, 0.5);\
-         \n}\n"
-            );
-        }
     }
 }
 #[test]

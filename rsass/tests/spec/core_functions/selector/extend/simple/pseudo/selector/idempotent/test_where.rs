@@ -10,7 +10,7 @@ fn is_in_extender() {
     assert_eq!(
         runner().ok(
             "@use \"sass:selector\";\
-             \na {b: selector.extend(\":where(.c)\", \".c\", \":where(.d, .e)\")}\n"
+             \na {b: selector.extend(\":where(.c)\", \".c\", \":is(.d, .e)\")}\n"
         ),
         "a {\
          \n  b: :where(.c, .d, .e);\
@@ -36,6 +36,19 @@ fn simple() {
              \na {b: selector.extend(\":where(.c)\", \".c\", \".d\")}\n"),
         "a {\
          \n  b: :where(.c, .d);\
+         \n}\n"
+    );
+}
+#[test]
+#[ignore] // wrong result
+fn where_in_extender() {
+    assert_eq!(
+        runner().ok(
+            "@use \"sass:selector\";\
+             \na {b: selector.extend(\":where(.c)\", \".c\", \":where(.d, .e)\")}\n"
+        ),
+        "a {\
+         \n  b: :where(.c, .d, .e);\
          \n}\n"
     );
 }

@@ -166,25 +166,18 @@ mod no_whitespace {
         fn after() {
             assert_eq!(
                 runner().err("a {b: calc(1 +1)}\n"),
-                "DEPRECATION WARNING [strict-unary]: This operation is parsed as:\n\
+                "Error: This operation could either be parsed as:\n\
          \n    1 + 1\n\
-         \nbut you may have intended it to mean:\n\
+         \nor:\n\
          \n    1 (+1)\n\
-         \nAdd a space after + to clarify that it\'s meant to be a binary operation, or wrap\
-         \nit in parentheses to make it a unary operation. This will be an error in future\
-         \nversions of Sass.\n\
-         \nMore info and automated migrator: https://sass-lang.com/d/strict-unary\n\
+         \nAdd a space after + to make it a binary operation or wrap it in parentheses to\
+         \nmake it a unary operation.\n\
+         \nMore info and automated migrator: https://sass-lang.com/d/strict-unary\
          \n  ,\
          \n1 | a {b: calc(1 +1)}\
          \n  |            ^^^^\
          \n  \'\
-         \n    input.scss 1:12  root stylesheet\n\
-         \nError: \"+\" and \"-\" must be surrounded by whitespace in calculations.\
-         \n  ,\
-         \n1 | a {b: calc(1 +1)}\
-         \n  |              ^\
-         \n  \'\
-         \n  input.scss 1:14  root stylesheet",
+         \n  input.scss 1:12  root stylesheet",
             );
         }
         #[test]
@@ -213,6 +206,49 @@ mod no_whitespace {
          \n  input.scss 1:13  root stylesheet",
             );
         }
+    }
+}
+mod slash {
+    use super::runner;
+
+    #[test]
+    #[ignore] // missing error
+    fn double() {
+        assert_eq!(
+            runner().err("a {b: calc(1px / / 2px)}\n"),
+            "Error: This expression can\'t be used in a calculation.\
+         \n  ,\
+         \n1 | a {b: calc(1px / / 2px)}\
+         \n  |                  ^\
+         \n  \'\
+         \n  input.scss 1:18  root stylesheet",
+        );
+    }
+    #[test]
+    #[ignore] // missing error
+    fn test_final() {
+        assert_eq!(
+            runner().err("a {b: calc(1px /)}\n"),
+            "Error: Expected expression.\
+         \n  ,\
+         \n1 | a {b: calc(1px /)}\
+         \n  |                 ^\
+         \n  \'\
+         \n  input.scss 1:17  root stylesheet",
+        );
+    }
+    #[test]
+    #[ignore] // wrong error
+    fn initial() {
+        assert_eq!(
+            runner().err("a {b: calc(/ 1px)}\n"),
+            "Error: This expression can\'t be used in a calculation.\
+         \n  ,\
+         \n1 | a {b: calc(/ 1px)}\
+         \n  |            ^^^^^\
+         \n  \'\
+         \n  input.scss 1:12  root stylesheet",
+        );
     }
 }
 #[test]

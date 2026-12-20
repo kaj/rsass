@@ -5,12 +5,18 @@ fn runner() -> crate::TestRunner {
 }
 
 #[test]
+#[ignore] // missing error
 fn test() {
     assert_eq!(
-        runner().ok("$foo: \\/ !global;\
-             \n.foo#{$foo}bar { a: b; }\n"),
-        ".foo\\/bar {\
-         \n  a: b;\
-         \n}\n"
+        runner().err(
+            "$foo: \\/ !global;\
+             \n.foo#{$foo}bar { a: b; }\n"
+        ),
+        "Error: !global assignments may not declare new variables.\
+         \n  ,\
+         \n1 | $foo: \\/ !global;\
+         \n  | ^^^^^^^^^^^^^^^^\
+         \n  \'\
+         \n  input.scss 1:1  root stylesheet",
     );
 }

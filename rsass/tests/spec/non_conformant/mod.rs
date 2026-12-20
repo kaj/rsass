@@ -20,8 +20,6 @@ mod mixin;
 
 mod nesting;
 
-mod operations;
-
 mod parser;
 
 // Ignoring "sass", not expected to work yet.
@@ -33,5 +31,3 @@ mod scope;
 mod scss;
 
 mod scss_tests;
-
-mod variables;

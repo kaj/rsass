@@ -50,7 +50,7 @@ mod calculation {
             runner().ok("@use \'core_functions/color/utils\';\
              \n@include utils.inspect(lch(1% 2 3deg / calc(1px + 1%)));\n"),
             "a {\
-         \n  value: lch(1% 2 3deg/calc(1px + 1%));\
+         \n  value: lch(1% 2 3deg / calc(1px + 1%));\
          \n  type: string;\
          \n}\n"
         );
@@ -69,7 +69,7 @@ mod multi_argument_var {
                 runner().ok("@use \'core_functions/color/utils\';\
              \n@include utils.inspect(lch(var(--foo) / 0.4));\n"),
                 "a {\
-         \n  value: lch(var(--foo)/0.4);\
+         \n  value: lch(var(--foo) / 0.4);\
          \n  type: string;\
          \n}\n"
             );
@@ -161,7 +161,7 @@ mod var {
             runner().ok("@use \'core_functions/color/utils\';\
              \n@include utils.inspect(lch(1% 2 3deg / var(--foo)));\n"),
             "a {\
-         \n  value: lch(1% 2 3deg/var(--foo));\
+         \n  value: lch(1% 2 3deg / var(--foo));\
          \n  type: string;\
          \n}\n"
         );

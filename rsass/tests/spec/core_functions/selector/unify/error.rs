@@ -8,6 +8,7 @@ mod selector1 {
     use super::runner;
 
     #[test]
+    #[ignore] // wrong error
     fn invalid() {
         assert_eq!(
             runner().err(
@@ -17,17 +18,17 @@ mod selector1 {
             "Error: $selector1: expected more input.\
          \n  ,\
          \n1 | [c\
-         \n  |   ^\
+         \n  |   ^ \
          \n  \'\
-         \n  - 1:3  root stylesheet\
-         \n  ,\
+         \n  ,--> input.scss\
          \n2 | a {b: selector.unify(\"[c\", \"d\")}\
-         \n  |       ^^^^^^^^^^^^^^^^^^^^^^^^^\
+         \n  |       ========================= invocation\
          \n  \'\
-         \n  input.scss 2:7  root stylesheet",
+         \n  - 1:3  root stylesheet",
         );
     }
     #[test]
+    #[ignore] // wrong error
     fn parent() {
         assert_eq!(
             runner().err(
@@ -37,14 +38,13 @@ mod selector1 {
             "Error: $selector1: Parent selectors aren\'t allowed here.\
          \n  ,\
          \n1 | &\
-         \n  | ^\
+         \n  | ^ \
          \n  \'\
-         \n  - 1:1  root stylesheet\
-         \n  ,\
+         \n  ,--> input.scss\
          \n2 | a {b: selector.unify(\"&\", \"c\")}\
-         \n  |       ^^^^^^^^^^^^^^^^^^^^^^^^\
+         \n  |       ======================== invocation\
          \n  \'\
-         \n  input.scss 2:7  root stylesheet",
+         \n  - 1:1  root stylesheet",
         );
     }
     #[test]
@@ -68,6 +68,7 @@ mod selector2 {
     use super::runner;
 
     #[test]
+    #[ignore] // wrong error
     fn invalid() {
         assert_eq!(
             runner().err(
@@ -77,17 +78,17 @@ mod selector2 {
             "Error: $selector2: expected more input.\
          \n  ,\
          \n1 | [d\
-         \n  |   ^\
+         \n  |   ^ \
          \n  \'\
-         \n  - 1:3  root stylesheet\
-         \n  ,\
+         \n  ,--> input.scss\
          \n2 | a {b: selector.unify(\"c\", \"[d\")}\
-         \n  |       ^^^^^^^^^^^^^^^^^^^^^^^^^\
+         \n  |       ========================= invocation\
          \n  \'\
-         \n  input.scss 2:7  root stylesheet",
+         \n  - 1:3  root stylesheet",
         );
     }
     #[test]
+    #[ignore] // wrong error
     fn parent() {
         assert_eq!(
             runner().err(
@@ -97,14 +98,13 @@ mod selector2 {
             "Error: $selector2: Parent selectors aren\'t allowed here.\
          \n  ,\
          \n1 | &\
-         \n  | ^\
+         \n  | ^ \
          \n  \'\
-         \n  - 1:1  root stylesheet\
-         \n  ,\
+         \n  ,--> input.scss\
          \n2 | a {b: selector.unify(\"c\", \"&\")}\
-         \n  |       ^^^^^^^^^^^^^^^^^^^^^^^^\
+         \n  |       ======================== invocation\
          \n  \'\
-         \n  input.scss 2:7  root stylesheet",
+         \n  - 1:1  root stylesheet",
         );
     }
     #[test]

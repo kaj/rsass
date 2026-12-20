@@ -11,7 +11,7 @@ fn test() {
              \n  background: url(...) 2rem 3rem / auto 2rem;\
              \n}\n"),
         "foo {\
-         \n  background: url(...) 2rem 3rem/auto 2rem;\
+         \n  background: url(...) 2rem 3rem / auto 2rem;\
          \n}\n"
     );
 }

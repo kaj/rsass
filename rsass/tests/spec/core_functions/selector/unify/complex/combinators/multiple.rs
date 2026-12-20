@@ -4,57 +4,8 @@ fn runner() -> crate::TestRunner {
     super::runner().with_cwd("multiple")
 }
 
-mod in_a_row {
-    use super::runner;
-
-    #[test]
-    fn different() {
-        assert_eq!(
-        runner().ok(
-            "@use \"sass:meta\";\
-             \n@use \"sass:selector\";\
-             \na {b: meta.inspect(selector.unify(\".c + ~ > .d\", \".e + > ~ ~ .f\"))}\n"
-        ),
-        "a {\
-         \n  b: null;\
-         \n}\n"
-    );
-    }
-    #[test]
-    fn same() {
-        assert_eq!(
-            runner().ok("@use \"sass:selector\";\
-             \na {b: selector.unify(\".c + ~ > .d\", \".e + ~ > .f\")}\n"),
-            ""
-        );
-    }
-    mod supersequence {
-        use super::runner;
-
-        #[test]
-        fn contiguous() {
-            assert_eq!(
-        runner().ok(
-            "@use \"sass:selector\";\
-             \na {b: selector.unify(\".c + ~ > .d\", \".e > + ~ > > .f\")}\n"
-        ),
-        ""
-    );
-        }
-        #[test]
-        fn non_contiguous() {
-            assert_eq!(
-        runner().ok(
-            "@use \"sass:selector\";\
-             \na {b: selector.unify(\".c + ~ > .d\", \".e + > ~ ~ > .f\")}\n"
-        ),
-        ""
-    );
-        }
-    }
-}
 #[test]
-fn isolated() {
+fn test() {
     assert_eq!(
         runner().ok("@use \"sass:selector\";\
              \na {b: selector.unify(\".c > .d + .e\", \".f .g ~ .h\")}\n"),

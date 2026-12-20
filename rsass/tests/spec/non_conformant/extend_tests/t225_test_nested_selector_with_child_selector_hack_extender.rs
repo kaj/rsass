@@ -7,13 +7,19 @@ fn runner() -> crate::TestRunner {
 }
 
 #[test]
-#[ignore] // unexepected error
+#[ignore] // wrong error
 fn test() {
     assert_eq!(
-        runner().ok(".foo .bar {a: b}\
-             \n> foo bar {@extend .bar}\n"),
-        ".foo .bar, > .foo foo bar, > foo .foo bar {\
-         \n  a: b;\
-         \n}\n"
+        runner().err(
+            ".foo .bar {a: b}\
+             \n> foo bar {@extend .bar}\n"
+        ),
+        "Error: This selector is invalid CSS and can\'t be an extender.\
+         \n  ,\
+         \n2 | > foo bar {@extend .bar}\
+         \n  | ^^^^^^^^^ invalid selector\
+         \n  |            ============ @extend rule\
+         \n  \'\
+         \n  input.scss 2:1  root stylesheet",
     );
 }

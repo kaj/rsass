@@ -5,7 +5,8 @@ use super::{
 };
 use crate::css::{BinOp, CallArgs, CssString, InvalidCss, Value};
 use crate::output::Format;
-use crate::sass::Name;
+use crate::sass::functions::color::eval_inner;
+use crate::sass::{ArgsError, Name};
 use crate::value::{
     CssDimensionSet, Dimension, Numeric, Operator, Quotes, Unit,
 };
@@ -148,10 +149,20 @@ pub fn create_module() -> Scope {
         let val = s.get_map(name!(number), check::unitless)?;
         Ok(Numeric::percentage(val).into())
     });
-    def!(f, random(limit = b"null"), |s| {
-        match s.get_opt_map(name!(limit), check::positive_int)? {
-            None => Ok(Value::scalar(fastrand::f64())),
-            Some(bound) => Ok(Value::scalar(fastrand::i64(0..bound) + 1)),
+    def_va!(f, random(args), |s| {
+        let args = s.get_map(name!(args), CallArgs::from_value)?;
+        let x = FormalArgs::new(vec![one_arg!(limit = b"null")]);
+        match eval_inner(&name!(random), &x, s, args.clone()) {
+            Ok(s) => {
+                match s.get_opt_map(name!(limit), check::positive_int)? {
+                    None => Ok(Value::scalar(fastrand::f64())),
+                    Some(bound) => {
+                        Ok(Value::scalar(fastrand::i64(0..bound) + 1))
+                    }
+                }
+            }
+            Err(e @ CallError::Args(ArgsError::Unexpected(_), _)) => Err(e),
+            Err(_) => Ok(Value::Call("random".into(), args)),
         }
     });
 

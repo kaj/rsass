@@ -14,6 +14,8 @@ mod math;
 
 mod meta;
 
+mod obsolete;
+
 mod selector;
 
 mod string;

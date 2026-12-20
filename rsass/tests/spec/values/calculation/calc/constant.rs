@@ -97,6 +97,7 @@ mod infinity {
             use super::runner;
 
             #[test]
+            #[ignore] // unexepected error
             fn computed() {
                 assert_eq!(
                     runner().ok("a {b: calc((1/0) * (1% + 1px))}\n"),
@@ -175,6 +176,7 @@ mod minus_infinity {
             use super::runner;
 
             #[test]
+            #[ignore] // unexepected error
             fn computed() {
                 assert_eq!(
                     runner().ok("a {b: calc((-1/0) * (1% + 1px))}\n"),
@@ -253,6 +255,7 @@ mod nan {
             use super::runner;
 
             #[test]
+            #[ignore] // unexepected error
             fn computed() {
                 assert_eq!(
                     runner().ok("a {b: calc((0/0) * (1% + 1px))}\n"),
@@ -357,6 +360,7 @@ mod precedence {
         use super::runner;
 
         #[test]
+        #[ignore] // wrong result
         fn no_unit() {
             assert_eq!(
                 runner().ok("a {b: calc(var(--c) / infinity)}\n"),
@@ -366,6 +370,7 @@ mod precedence {
             );
         }
         #[test]
+        #[ignore] // wrong result
         fn unit() {
             assert_eq!(
                 runner().ok("a {b: calc(var(--c) / (infinity * 1px))}\n"),

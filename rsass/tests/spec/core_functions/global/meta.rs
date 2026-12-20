@@ -27,15 +27,6 @@ fn content_exists() {
     );
 }
 #[test]
-fn feature_exists() {
-    assert_eq!(
-        runner().ok("a {b: feature-exists(at-error)}\n"),
-        "a {\
-         \n  b: true;\
-         \n}\n"
-    );
-}
-#[test]
 fn function_exists() {
     assert_eq!(
         runner().ok("a {b: function-exists(c)}\n"),

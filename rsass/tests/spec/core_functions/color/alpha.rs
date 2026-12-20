@@ -48,47 +48,33 @@ mod color {
         );
     }
 }
-mod css_overloads {
-    use super::runner;
-
-    mod alpha {
-        use super::runner;
-
-        #[test]
-        fn multi_arg() {
-            assert_eq!(
-                runner().ok("@use \"sass:color\";\
-             \na {b: color.alpha(c=d, e=f, g=h)}\n"),
-                "a {\
-         \n  b: alpha(c=d, e=f, g=h);\
-         \n}\n"
-            );
-        }
-        #[test]
-        fn one_arg() {
-            assert_eq!(
-                runner().ok("@use \"sass:color\";\
-             \na {b: color.alpha(c=d)}\n"),
-                "a {\
-         \n  b: alpha(c=d);\
-         \n}\n"
-            );
-        }
-    }
-    #[test]
-    fn opacity() {
-        assert_eq!(
-            runner().ok("@use \"sass:color\";\
-             \na {b: color.opacity(1)}\n"),
-            "a {\
-         \n  b: opacity(1);\
-         \n}\n"
-        );
-    }
-}
 mod error {
     use super::runner;
 
+    #[test]
+    #[ignore] // missing error
+    fn filter() {
+        assert_eq!(
+            runner().err(
+                "@use \"sass:color\";\
+             \na {b: color.alpha(c=d)}\n"
+            ),
+            "DEPRECATION WARNING [color-opacity]: color.alpha() is deprecated. Suggestion:\n\
+         \ncolor.channel($color, \"alpha\")\n\
+         \nMore info: https://sass-lang.com/d/color-opacity\n\
+         \n  ,\
+         \n2 | a {b: color.alpha(c=d)}\
+         \n  |       ^^^^^^^^^^^^^^^^\
+         \n  \'\
+         \n    input.scss 2:7  root stylesheet\n\
+         \nError: $color: c=d is not a color.\
+         \n  ,\
+         \n2 | a {b: color.alpha(c=d)}\
+         \n  |       ^^^^^^^^^^^^^^^^\
+         \n  \'\
+         \n  input.scss 2:7  root stylesheet",
+        );
+    }
     #[test]
     #[ignore] // wrong error
     fn non_legacy() {
@@ -105,20 +91,33 @@ mod error {
          \n  input.scss 2:7  root stylesheet",
         );
     }
-    #[test]
-    fn quoted_string() {
-        assert_eq!(
-            runner().err(
-                "@use \"sass:color\";\
-             \na {b: color.alpha(\"c=d\")}\n"
-            ),
-            "Error: $color: \"c=d\" is not a color.\
+    mod opacity {
+        use super::runner;
+
+        #[test]
+        #[ignore] // missing error
+        fn number() {
+            assert_eq!(
+                runner().err(
+                    "@use \"sass:color\";\
+             \na {b: color.opacity(1)}\n"
+                ),
+                "DEPRECATION WARNING [color-opacity]: color.opacity() is deprecated. Suggestion:\n\
+         \ncolor.channel($color, \"alpha\")\n\
+         \nMore info: https://sass-lang.com/d/color-opacity\n\
          \n  ,\
-         \n2 | a {b: color.alpha(\"c=d\")}\
-         \n  |       ^^^^^^^^^^^^^^^^^^\
+         \n2 | a {b: color.opacity(1)}\
+         \n  |       ^^^^^^^^^^^^^^^^\
+         \n  \'\
+         \n    input.scss 2:7  root stylesheet\n\
+         \nError: $color: 1 is not a color.\
+         \n  ,\
+         \n2 | a {b: color.opacity(1)}\
+         \n  |       ^^^^^^^^^^^^^^^^\
          \n  \'\
          \n  input.scss 2:7  root stylesheet",
-        );
+            );
+        }
     }
     #[test]
     #[ignore] // wrong error
@@ -128,10 +127,14 @@ mod error {
                 "@use \"sass:color\";\
              \na {b: color.alpha()}\n"
             ),
-            "Error: () isn\'t a valid CSS value.\
-         \n  ,\
+            "Error: Missing argument $color.\
+         \n  ,--> input.scss\
          \n2 | a {b: color.alpha()}\
-         \n  |       ^^^^^^^^^^^^^\
+         \n  |       ^^^^^^^^^^^^^ invocation\
+         \n  \'\
+         \n  ,\
+         \n1 | @function alpha($color) {\
+         \n  |           ============= declaration\
          \n  \'\
          \n  input.scss 2:7  root stylesheet",
         );
@@ -150,54 +153,28 @@ mod error {
         );
     }
     #[test]
+    #[ignore] // wrong error
     fn test_type() {
         assert_eq!(
             runner().err(
                 "@use \"sass:color\";\
              \na {b: color.alpha(1)}\n"
             ),
-            "Error: $color: 1 is not a color.\
+            "DEPRECATION WARNING [color-opacity]: color.alpha() is deprecated. Suggestion:\n\
+         \ncolor.channel($color, \"alpha\")\n\
+         \nMore info: https://sass-lang.com/d/color-opacity\n\
+         \n  ,\
+         \n2 | a {b: color.alpha(1)}\
+         \n  |       ^^^^^^^^^^^^^^\
+         \n  \'\
+         \n    input.scss 2:7  root stylesheet\n\
+         \nError: $color: 1 is not a color.\
          \n  ,\
          \n2 | a {b: color.alpha(1)}\
          \n  |       ^^^^^^^^^^^^^^\
          \n  \'\
          \n  input.scss 2:7  root stylesheet",
         );
-    }
-    mod unquoted_string {
-        use super::runner;
-
-        #[test]
-        fn no_equals() {
-            assert_eq!(
-                runner().err(
-                    "@use \"sass:color\";\
-             \na {b: color.alpha(cd)}\n"
-                ),
-                "Error: $color: cd is not a color.\
-         \n  ,\
-         \n2 | a {b: color.alpha(cd)}\
-         \n  |       ^^^^^^^^^^^^^^^\
-         \n  \'\
-         \n  input.scss 2:7  root stylesheet",
-            );
-        }
-        #[test]
-        fn non_identifier_before_equals() {
-            assert_eq!(
-                runner().err(
-                    "@use \"sass:color\";\
-             \n@use \"sass:string\";\
-             \na {b: color.alpha(string.unquote(\"1=c\"))}\n"
-                ),
-                "Error: $color: 1=c is not a color.\
-         \n  ,\
-         \n3 | a {b: color.alpha(string.unquote(\"1=c\"))}\
-         \n  |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\
-         \n  \'\
-         \n  input.scss 3:7  root stylesheet",
-            );
-        }
     }
     mod with_module {
         use super::runner;
@@ -210,7 +187,15 @@ mod error {
                     "@use \"sass:color\";\
              \na {b: color.opacity(var(--c))}\n"
                 ),
-                "Error: $color: var(--c) is not a color.\
+                "DEPRECATION WARNING [color-opacity]: color.opacity() is deprecated. Suggestion:\n\
+         \ncolor.channel($color, \"alpha\")\n\
+         \nMore info: https://sass-lang.com/d/color-opacity\n\
+         \n  ,\
+         \n2 | a {b: color.opacity(var(--c))}\
+         \n  |       ^^^^^^^^^^^^^^^^^^^^^^^\
+         \n  \'\
+         \n    input.scss 2:7  root stylesheet\n\
+         \nError: $color: var(--c) is not a color.\
          \n  ,\
          \n2 | a {b: color.opacity(var(--c))}\
          \n  |       ^^^^^^^^^^^^^^^^^^^^^^^\
@@ -218,39 +203,6 @@ mod error {
          \n  input.scss 2:7  root stylesheet",
             );
         }
-    }
-}
-mod filter {
-    use super::runner;
-
-    #[test]
-    fn multi_args() {
-        assert_eq!(
-            runner().ok("a {b: alpha(c=d, e=f, g=h)}\n"),
-            "a {\
-         \n  b: alpha(c=d, e=f, g=h);\
-         \n}\n"
-        );
-    }
-    #[test]
-    fn one_arg() {
-        assert_eq!(
-            runner().ok("a {b: alpha(c=d)}\n"),
-            "a {\
-         \n  b: alpha(c=d);\
-         \n}\n"
-        );
-    }
-    #[test]
-    fn space_before_equals() {
-        assert_eq!(
-            runner().ok("@use \"sass:color\";\
-             \n@use \"sass:string\";\
-             \na {b: color.alpha(string.unquote(\"c = d\"))}\n"),
-            "a {\
-         \n  b: alpha(c = d);\
-         \n}\n"
-        );
     }
 }
 mod opacity {

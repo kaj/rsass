@@ -34,8 +34,6 @@ mod media;
 
 mod mixin;
 
-mod moz_document;
-
 mod ms_long_filter_syntax;
 
 mod percent;

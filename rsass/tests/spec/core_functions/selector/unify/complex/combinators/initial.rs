@@ -4,19 +4,6 @@ fn runner() -> crate::TestRunner {
     super::runner().with_cwd("initial")
 }
 
-#[test]
-fn different() {
-    assert_eq!(
-        runner().ok(
-            "@use \"sass:meta\";\
-             \n@use \"sass:selector\";\
-             \na {b: meta.inspect(selector.unify(\"+ ~ > .c\", \"+ > ~ ~ .d\"))}\n"
-        ),
-        "a {\
-         \n  b: null;\
-         \n}\n"
-    );
-}
 mod only_one {
     use super::runner;
 
@@ -50,24 +37,4 @@ fn same() {
          \n  b: + .c.d;\
          \n}\n"
     );
-}
-mod supersequence {
-    use super::runner;
-
-    #[test]
-    fn contiguous() {
-        assert_eq!(
-            runner().ok("@use \"sass:selector\";\
-             \na {b: selector.unify(\"+ ~ > .c\", \"> + ~ > > .d\")}\n"),
-            ""
-        );
-    }
-    #[test]
-    fn non_contiguous() {
-        assert_eq!(
-            runner().ok("@use \"sass:selector\";\
-             \na {b: selector.unify(\"+ ~ > .c\", \"+ > ~ ~ > .d\")}\n"),
-            ""
-        );
-    }
 }

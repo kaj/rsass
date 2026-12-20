@@ -5,6 +5,7 @@ fn runner() -> crate::TestRunner {
 }
 
 #[test]
+#[ignore] // wrong result
 fn test() {
     assert_eq!(
         runner().ok("@use \"sass:list\";\
@@ -23,13 +24,13 @@ fn test() {
              \n}"),
         "div {\
          \n  /* $x: 3/4 */\
-         \n  a: 0.75;\
-         \n  b: hey 0.75 ho;\
+         \n  a: 3 / 4;\
+         \n  b: hey 3 / 4 ho;\
          \n  /* $xs: hey 3/4 ho */\
-         \n  c: hey 3/4 ho;\
-         \n  d: 0.75;\
-         \n  e: true;\
-         \n  f: number;\
+         \n  c: hey 3 / 4 ho;\
+         \n  d: 4 ho;\
+         \n  e: false;\
+         \n  f: list;\
          \n}\n"
     );
 }

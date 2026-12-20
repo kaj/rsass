@@ -28,68 +28,6 @@ mod leading {
         );
     }
 }
-mod multiple {
-    use super::runner;
-
-    mod leading {
-        use super::runner;
-
-        #[test]
-        fn test_final() {
-            assert_eq!(
-                runner().ok("@use \"sass:selector\";\
-             \na {b: selector.nest(\"c\", \"+ > d\")}\n"),
-                "a {\
-         \n  b: c + > d;\
-         \n}\n"
-            );
-        }
-        #[test]
-        fn initial() {
-            assert_eq!(
-                runner().ok("@use \"sass:selector\";\
-             \na {b: selector.nest(\"~ ~ c\", \"d\")}\n"),
-                "a {\
-         \n  b: ~ ~ c d;\
-         \n}\n"
-            );
-        }
-    }
-    #[test]
-    fn middle() {
-        assert_eq!(
-            runner().ok("@use \"sass:selector\";\
-             \na {b: selector.nest(\"c > > d\", \"e\")}\n"),
-            "a {\
-         \n  b: c > > d e;\
-         \n}\n"
-        );
-    }
-    mod trailing {
-        use super::runner;
-
-        #[test]
-        fn test_final() {
-            assert_eq!(
-                runner().ok("@use \"sass:selector\";\
-             \na {b: selector.nest(\"c\", \"d + >\")}\n"),
-                "a {\
-         \n  b: c d + >;\
-         \n}\n"
-            );
-        }
-        #[test]
-        fn initial() {
-            assert_eq!(
-                runner().ok("@use \"sass:selector\";\
-             \na {b: selector.nest(\"c > ~\", \"d\")}\n"),
-                "a {\
-         \n  b: c > ~ d;\
-         \n}\n"
-            );
-        }
-    }
-}
 mod only {
     use super::runner;
 

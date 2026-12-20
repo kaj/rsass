@@ -12,7 +12,7 @@ mod calc {
         assert_eq!(
             runner().ok("a {b: lab(from #aaa calc(l + 0.2) a b / 25%)}\n"),
             "a {\
-         \n  b: lab(from #aaa calc(l + 0.2) a b/25%);\
+         \n  b: lab(from #aaa calc(l + 0.2) a b / 25%);\
          \n}\n"
         );
     }
@@ -34,7 +34,7 @@ mod different_case {
         assert_eq!(
             runner().ok("a {b: lab(From #aaa l a b / 25%)}\n"),
             "a {\
-         \n  b: lab(From #aaa l a b/25%);\
+         \n  b: lab(From #aaa l a b / 25%);\
          \n}\n"
         );
     }
@@ -112,16 +112,6 @@ mod error {
         }
     }
 }
-#[test]
-fn slash_list_alpha() {
-    assert_eq!(
-        runner().ok("@use \"sass:list\";\
-             \na {b: lab(list.slash(from #aaa r g b, 25%))}\n"),
-        "a {\
-         \n  b: lab(from #aaa r g b / 25%);\
-         \n}\n"
-    );
-}
 mod test_static {
     use super::runner;
 
@@ -130,7 +120,7 @@ mod test_static {
         assert_eq!(
             runner().ok("a {b: lab(from #aaa l a b / 25%)}\n"),
             "a {\
-         \n  b: lab(from #aaa l a b/25%);\
+         \n  b: lab(from #aaa l a b / 25%);\
          \n}\n"
         );
     }
@@ -152,7 +142,7 @@ mod var {
         assert_eq!(
             runner().ok("a {b: lab(from var(--c) l a b / 25%)}\n"),
             "a {\
-         \n  b: lab(from var(--c) l a b/25%);\
+         \n  b: lab(from var(--c) l a b / 25%);\
          \n}\n"
         );
     }

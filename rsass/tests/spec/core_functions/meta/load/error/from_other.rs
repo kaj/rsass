@@ -17,9 +17,13 @@ fn runtime() {
              \n$_: meta.load(\"other\");\n"
         ),
         "Error: 1px and 1em have incompatible units.\
-         \n  ,\
+         \n  ,--> _other.scss\
          \n1 | a {b: 1px + 1em}\
-         \n  |       ^^^^^^^^^\
+         \n  |       ^^^^^^^^^ \
+         \n  \'\
+         \n  ,--> input.scss\
+         \n2 | $_: meta.load(\"other\");\
+         \n  |     ================== invocation\
          \n  \'\
          \n  _other.scss 1:7  load()\
          \n  input.scss 2:5   root stylesheet",
@@ -35,9 +39,13 @@ fn syntax() {
              \n$_: meta.load(\"other\");\n"
         ),
         "Error: Expected expression.\
-         \n  ,\
+         \n  ,--> _other.scss\
          \n1 | a {b: }\
-         \n  |       ^\
+         \n  |       ^ \
+         \n  \'\
+         \n  ,--> input.scss\
+         \n2 | $_: meta.load(\"other\");\
+         \n  |     ================== invocation\
          \n  \'\
          \n  _other.scss 1:7  load()\
          \n  input.scss 2:5   root stylesheet",

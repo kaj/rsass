@@ -8,8 +8,6 @@ mod bounds;
 
 mod degenerate;
 
-mod divide;
-
 mod error;
 
 mod modulo;

@@ -133,6 +133,17 @@ mod blackness {
         );
     }
     #[test]
+    #[ignore] // unexepected error
+    fn unitless() {
+        assert_eq!(
+            runner().ok("@use \"sass:color\";\
+             \na {b: color.adjust(#993333, $blackness: -20)}\n"),
+            "a {\
+         \n  b: #cc3333;\
+         \n}\n"
+        );
+    }
+    #[test]
     fn zero() {
         assert_eq!(
             runner().ok("@use \"sass:color\";\
@@ -218,6 +229,17 @@ mod whiteness {
              \na {b: color.adjust(#cc6666, $whiteness: -40%)}\n"),
             "a {\
          \n  b: #cc0000;\
+         \n}\n"
+        );
+    }
+    #[test]
+    #[ignore] // unexepected error
+    fn unitless() {
+        assert_eq!(
+            runner().ok("@use \"sass:color\";\
+             \na {b: color.adjust(#cc6666, $whiteness: -20)}\n"),
+            "a {\
+         \n  b: #cc3333;\
          \n}\n"
         );
     }

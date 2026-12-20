@@ -5,9 +5,11 @@ fn runner() -> crate::TestRunner {
 }
 
 #[test]
+#[ignore] // missing error
 fn test() {
     assert_eq!(
-        runner().ok("div {\
+        runner().err(
+            "div {\
              \n  $foo: null !default !global;\
              \n  $foo: inner !default !global;\
              \n  $foo: null !default !global;\
@@ -24,15 +26,13 @@ fn test() {
              \n  $foo: null !default !global;\
              \n  $foo: lexical;\
              \n  inner { foo: $foo; }\
-             \n}\n"),
-        "div inner {\
-         \n  foo: lexical;\
-         \n}\
-         \nouter {\
-         \n  foo: inner;\
-         \n}\
-         \ndiv inner {\
-         \n  foo: lexical;\
-         \n}\n"
+             \n}\n"
+        ),
+        "Error: !global assignments may not declare new variables.\
+         \n  ,\
+         \n2 |   $foo: null !default !global;\
+         \n  |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^\
+         \n  \'\
+         \n  input.scss 2:3  root stylesheet",
     );
 }

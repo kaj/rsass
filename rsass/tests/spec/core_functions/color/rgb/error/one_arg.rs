@@ -127,7 +127,7 @@ fn quoted_var_slash() {
          \n  input.scss 2:6  root stylesheet",
     );
 }
-mod slash_list {
+mod slash {
     use super::runner;
 
     mod channels {
@@ -137,96 +137,78 @@ mod slash_list {
         #[ignore] // wrong error
         fn bracketed() {
             assert_eq!(
-                runner().err(
-                    "@use \"sass:list\";\
-             \na {b: rgb(list.slash([1 2 3], 1))}\n"
-                ),
+                runner().err("a {b: rgb([1 2 3] / 1)}\n"),
                 "Error: $channels: Expected an unbracketed list, was [1 2 3]\
          \n  ,\
-         \n2 | a {b: rgb(list.slash([1 2 3], 1))}\
-         \n  |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^\
+         \n1 | a {b: rgb([1 2 3] / 1)}\
+         \n  |       ^^^^^^^^^^^^^^^^\
          \n  \'\
-         \n  input.scss 2:7  root stylesheet",
+         \n  input.scss 1:7  root stylesheet",
             );
         }
         #[test]
         #[ignore] // wrong error
         fn comma_separated() {
             assert_eq!(
-                runner().err(
-                    "@use \"sass:list\";\
-             \na {b: rgb(list.slash((1, 2, 3), 1))}\n"
-                ),
+                runner().err("a {b: rgb((1, 2, 3) / 1)}\n"),
                 "Error: $channels: Expected a space-separated list, was (1, 2, 3)\
          \n  ,\
-         \n2 | a {b: rgb(list.slash((1, 2, 3), 1))}\
-         \n  |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\
+         \n1 | a {b: rgb((1, 2, 3) / 1)}\
+         \n  |       ^^^^^^^^^^^^^^^^^^\
          \n  \'\
-         \n  input.scss 2:7  root stylesheet",
+         \n  input.scss 1:7  root stylesheet",
             );
         }
         #[test]
         #[ignore] // wrong error
         fn empty() {
             assert_eq!(
-                runner().err(
-                    "@use \"sass:list\";\
-             \na {b: rgb(list.slash((), 1))}\n"
-                ),
+                runner().err("a {b: rgb(() / 1)}\n"),
                 "Error: $channels: Color component list may not be empty.\
          \n  ,\
-         \n2 | a {b: rgb(list.slash((), 1))}\
-         \n  |       ^^^^^^^^^^^^^^^^^^^^^^\
+         \n1 | a {b: rgb(() / 1)}\
+         \n  |       ^^^^^^^^^^^\
          \n  \'\
-         \n  input.scss 2:7  root stylesheet",
+         \n  input.scss 1:7  root stylesheet",
             );
         }
         #[test]
         #[ignore] // wrong error
         fn four_elements() {
             assert_eq!(
-                runner().err(
-                    "@use \"sass:list\";\
-             \na {b: rgb(list.slash(1 2 3 0.4, 1))}\n"
-                ),
+                runner().err("a {b: rgb(1 2 3 0.4 / 1)}\n"),
                 "Error: $channels: The rgb color space has 3 channels but (1 2 3 0.4 / 1) has 4.\
          \n  ,\
-         \n2 | a {b: rgb(list.slash(1 2 3 0.4, 1))}\
-         \n  |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\
+         \n1 | a {b: rgb(1 2 3 0.4 / 1)}\
+         \n  |       ^^^^^^^^^^^^^^^^^^\
          \n  \'\
-         \n  input.scss 2:7  root stylesheet",
+         \n  input.scss 1:7  root stylesheet",
             );
         }
         #[test]
         #[ignore] // wrong error
         fn one_element() {
             assert_eq!(
-                runner().err(
-                    "@use \"sass:list\";\
-             \na {b: rgb(list.slash(1, 1))}\n"
-                ),
+                runner().err("a {b: rgb(1 / 1)}\n"),
                 "Error: $channels: The rgb color space has 3 channels but (1 / 1) has 1.\
          \n  ,\
-         \n2 | a {b: rgb(list.slash(1, 1))}\
-         \n  |       ^^^^^^^^^^^^^^^^^^^^^\
+         \n1 | a {b: rgb(1 / 1)}\
+         \n  |       ^^^^^^^^^^\
          \n  \'\
-         \n  input.scss 2:7  root stylesheet",
+         \n  input.scss 1:7  root stylesheet",
             );
         }
         #[test]
         #[ignore] // wrong error
         fn two_elements() {
             assert_eq!(
-                runner().err(
-                    "@use \"sass:list\";\
-             \na {b: rgb(list.slash(1 2, 1))}\n"
-                ),
+                runner().err("a {b: rgb(1 2 / 1)}\n"),
                 "Error: $channels: The rgb color space has 3 channels but (1 2 / 1) has 2.\
          \n  ,\
-         \n2 | a {b: rgb(list.slash(1 2, 1))}\
-         \n  |       ^^^^^^^^^^^^^^^^^^^^^^^\
+         \n1 | a {b: rgb(1 2 / 1)}\
+         \n  |       ^^^^^^^^^^^^\
          \n  \'\
-         \n  input.scss 2:7  root stylesheet",
+         \n  input.scss 1:7  root stylesheet",
             );
         }
     }
@@ -250,16 +232,13 @@ mod slash_list {
     #[ignore] // wrong error
     fn too_many_elements() {
         assert_eq!(
-            runner().err(
-                "@use \"sass:list\";\
-             \na {b: rgb(list.slash(1 2 3, 0.4, 1))}\n"
-            ),
+            runner().err("a {b: rgb(1 2 3 / 0.4 / 1)}\n"),
             "Error: $channels: Only 2 slash-separated elements allowed, but 3 were passed.\
          \n  ,\
-         \n2 | a {b: rgb(list.slash(1 2 3, 0.4, 1))}\
-         \n  |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\
+         \n1 | a {b: rgb(1 2 3 / 0.4 / 1)}\
+         \n  |       ^^^^^^^^^^^^^^^^^^^^\
          \n  \'\
-         \n  input.scss 2:7  root stylesheet",
+         \n  input.scss 1:7  root stylesheet",
         );
     }
 }

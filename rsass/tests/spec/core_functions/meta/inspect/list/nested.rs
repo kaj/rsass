@@ -67,7 +67,7 @@ mod bracketed {
             assert_eq!(
                 runner().ok("@use \"sass:meta\";\
              \n@use \"sass:list\";\
-             \n$result: meta.inspect(list.slash([1, 2], [3, 4]));\
+             \n$result: meta.inspect([1, 2] / [3, 4]);\
              \na {\
              \n  value: $result;\
              \n  type: meta.type-of($result);\
@@ -176,8 +176,7 @@ mod comma {
         fn unbracketed() {
             assert_eq!(
                 runner().ok("@use \"sass:meta\";\
-             \n@use \"sass:list\";\
-             \n$result: meta.inspect(list.slash((1, 2), (3, 4)));\
+             \n$result: meta.inspect((1, 2) / (3, 4));\
              \na {\
              \n  value: $result;\
              \n  type: meta.type-of($result);\
@@ -286,8 +285,7 @@ mod empty {
         fn unbracketed() {
             assert_eq!(
                 runner().ok("@use \"sass:meta\";\
-             \n@use \"sass:list\";\
-             \n$result: meta.inspect(list.slash((), ()));\
+             \n$result: meta.inspect(() / ());\
              \na {\
              \n  value: $result;\
              \n  type: meta.type-of($result);\
@@ -401,27 +399,23 @@ mod space {
         #[test]
         fn bracketed() {
             assert_eq!(
-        runner().ok(
-            "@use \"sass:list\";\
-             \n@use \"sass:meta\";\
-             \n$result: meta.inspect(list.join([1 2, 3 4], (), $separator: slash));\
+                runner().ok("@use \"sass:meta\";\
+             \n$result: meta.inspect([1 2 / 3 4]);\
              \na {\
              \n  value: $result;\
              \n  type: meta.type-of($result);\
-             \n}\n"
-        ),
-        "a {\
+             \n}\n"),
+                "a {\
          \n  value: [1 2 / 3 4];\
          \n  type: string;\
          \n}\n"
-    );
+            );
         }
         #[test]
         fn unbracketed() {
             assert_eq!(
                 runner().ok("@use \"sass:meta\";\
-             \n@use \"sass:list\";\
-             \n$result: meta.inspect(list.slash(1 2, 3 4));\
+             \n$result: meta.inspect(1 2 / 3 4);\
              \na {\
              \n  value: $result;\
              \n  type: meta.type-of($result);\

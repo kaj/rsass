@@ -145,11 +145,11 @@ mod error {
             assert_eq!(
                 runner().err(
                     "@use \"sass:meta\";\n\
-             \na {b: meta.accepts-content(meta.get-function(\"red\"))}\n"
+             \na {b: meta.accepts-content(meta.get-function(\"rgb\"))}\n"
                 ),
-                "Error: $mixin: get-function(\"red\") is not a mixin reference.\
+                "Error: $mixin: get-function(\"rgb\") is not a mixin reference.\
          \n  ,\
-         \n3 | a {b: meta.accepts-content(meta.get-function(\"red\"))}\
+         \n3 | a {b: meta.accepts-content(meta.get-function(\"rgb\"))}\
          \n  |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\
          \n  \'\
          \n  input.scss 3:7  root stylesheet",

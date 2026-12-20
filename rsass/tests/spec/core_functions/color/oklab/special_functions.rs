@@ -50,7 +50,7 @@ mod calculation {
             runner().ok("@use \'core_functions/color/utils\';\
              \n@include utils.inspect(oklab(1% 2 3 / calc(1px + 1%)));\n"),
             "a {\
-         \n  value: oklab(1% 2 3/calc(1px + 1%));\
+         \n  value: oklab(1% 2 3 / calc(1px + 1%));\
          \n  type: string;\
          \n}\n"
         );
@@ -69,7 +69,7 @@ mod multi_argument_var {
                 runner().ok("@use \'core_functions/color/utils\';\
              \n@include utils.inspect(oklab(var(--foo) / 0.4));\n"),
                 "a {\
-         \n  value: oklab(var(--foo)/0.4);\
+         \n  value: oklab(var(--foo) / 0.4);\
          \n  type: string;\
          \n}\n"
             );
@@ -161,7 +161,7 @@ mod var {
             runner().ok("@use \'core_functions/color/utils\';\
              \n@include utils.inspect(oklab(1% 2 3 / var(--foo)));\n"),
             "a {\
-         \n  value: oklab(1% 2 3/var(--foo));\
+         \n  value: oklab(1% 2 3 / var(--foo));\
          \n  type: string;\
          \n}\n"
         );

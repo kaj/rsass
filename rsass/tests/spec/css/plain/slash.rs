@@ -15,12 +15,13 @@ fn runner() -> crate::TestRunner {
 }
 
 #[test]
+#[ignore] // wrong result
 fn with_intermediate() {
     let runner = runner().with_cwd("with_intermediate");
     assert_eq!(
         runner.ok("@use \"plain\";\n"),
         "a {\
-         \n  b: 1/2/foo/bar;\
+         \n  b: 1 / 2 / foo / bar;\
          \n}\n"
     );
 }
@@ -30,22 +31,24 @@ mod without_intermediate {
     }
 
     #[test]
+    #[ignore] // wrong result
     fn no_whitespace() {
         let runner = runner().with_cwd("no_whitespace");
         assert_eq!(
             runner.ok("@use \"plain\";\n"),
             "a {\
-         \n  b: 1///bar;\
+         \n  b: 1 / / / bar;\
          \n}\n"
         );
     }
     #[test]
+    #[ignore] // wrong result
     fn whitespace() {
         let runner = runner().with_cwd("whitespace");
         assert_eq!(
             runner.ok("@use \"plain\";\n"),
             "a {\
-         \n  b: 1///bar;\
+         \n  b: 1 / / / bar;\
          \n}\n"
         );
     }

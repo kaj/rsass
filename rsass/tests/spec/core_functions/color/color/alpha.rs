@@ -52,42 +52,6 @@ mod none {
             );
         }
     }
-    mod slash_list {
-        use super::runner;
-
-        #[test]
-        #[ignore] // unexepected error
-        fn alpha() {
-            assert_eq!(
-        runner().ok(
-            "@use \'sass:list\';\
-             \n@use \'core_functions/color/utils\';\
-             \n@include utils.inspect(color(list.slash(srgb 0.1 0.2 0.3, none)));\n"
-        ),
-        "a {\
-         \n  value: color(srgb 0.1 0.2 0.3 / none);\
-         \n  space: srgb;\
-         \n  channels: 0.1 0.2 0.3 / none;\
-         \n}\n"
-    );
-        }
-        #[test]
-        #[ignore] // unexepected error
-        fn blue() {
-            assert_eq!(
-        runner().ok(
-            "@use \'sass:list\';\
-             \n@use \'core_functions/color/utils\';\
-             \n@include utils.inspect(color(list.slash(srgb 0.1 0.2 none, 0.4)));\n"
-        ),
-        "a {\
-         \n  value: color(srgb 0.1 0.2 none / 0.4);\
-         \n  space: srgb;\
-         \n  channels: 0.1 0.2 none / 0.4;\
-         \n}\n"
-    );
-        }
-    }
 }
 #[test]
 #[ignore] // unexepected error
@@ -138,42 +102,11 @@ mod relative_color {
             runner().ok("@use \'core_functions/color/utils\';\
              \n@include utils.inspect(color(from #aaa srgb r g b / 25%));\n"),
             "a {\
-         \n  value: color(from #aaa srgb r g b/25%);\
+         \n  value: color(from #aaa srgb r g b / 25%);\
          \n  type: string;\
          \n}\n"
         );
     }
-    #[test]
-    #[ignore] // unexepected error
-    fn slash_list() {
-        assert_eq!(
-        runner().ok(
-            "@use \'sass:list\';\
-             \n@use \'core_functions/color/utils\';\
-             \n@include utils.inspect(color(list.slash(from #aaa srgb r g b, 25%)));\n"
-        ),
-        "a {\
-         \n  value: color(from #aaa srgb r g b / 25%);\
-         \n  type: string;\
-         \n}\n"
-    );
-    }
-}
-#[test]
-#[ignore] // unexepected error
-fn slash_list() {
-    assert_eq!(
-        runner().ok(
-            "@use \"sass:list\";\
-             \n@use \'core_functions/color/utils\';\
-             \n@include utils.inspect(color(list.slash(srgb 0.1 0.2 0.3, 0.4)));\n"
-        ),
-        "a {\
-         \n  value: color(srgb 0.1 0.2 0.3 / 0.4);\
-         \n  space: srgb;\
-         \n  channels: 0.1 0.2 0.3 / 0.4;\
-         \n}\n"
-    );
 }
 #[test]
 #[ignore] // unexepected error

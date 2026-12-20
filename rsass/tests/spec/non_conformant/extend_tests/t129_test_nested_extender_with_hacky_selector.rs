@@ -5,13 +5,18 @@ fn runner() -> crate::TestRunner {
 }
 
 #[test]
-#[ignore] // unexepected error
+#[ignore] // wrong error
 fn test() {
     assert_eq!(
-        runner().ok(".baz .foo {a: b}\
-             \nfoo + > > + bar {@extend .foo}\n"),
-        ".baz .foo {\
-         \n  a: b;\
-         \n}\n"
+        runner().err(
+            ".baz .foo {a: b}\
+             \nfoo + > > + bar {@extend .foo}\n"
+        ),
+        "Error: expected selector.\
+         \n  ,\
+         \n2 | foo + > > + bar {@extend .foo}\
+         \n  |       ^\
+         \n  \'\
+         \n  input.scss 2:7  root stylesheet",
     );
 }

@@ -434,3 +434,47 @@ mod test_type {
         );
     }
 }
+mod units {
+    use super::runner;
+
+    mod legacy {
+        use super::runner;
+
+        mod weight {
+            use super::runner;
+
+            #[test]
+            #[ignore] // missing error
+            fn unitless() {
+                assert_eq!(
+                    runner().err(
+                        "@use \"sass:color\";\
+             \na {b: color.invert(turquoise, 10)}\n"
+                    ),
+                    "Error: $weight: Expected 10 to have unit %.\
+         \n  ,\
+         \n2 | a {b: color.invert(turquoise, 10)}\
+         \n  |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^\
+         \n  \'\
+         \n  input.scss 2:7  root stylesheet",
+                );
+            }
+            #[test]
+            #[ignore] // missing error
+            fn unknown() {
+                assert_eq!(
+                    runner().err(
+                        "@use \"sass:color\";\
+             \na {b: color.invert(turquoise, 10px)}\n"
+                    ),
+                    "Error: $weight: Expected 10px to have unit %.\
+         \n  ,\
+         \n2 | a {b: color.invert(turquoise, 10px)}\
+         \n  |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\
+         \n  \'\
+         \n  input.scss 2:7  root stylesheet",
+                );
+            }
+        }
+    }
+}

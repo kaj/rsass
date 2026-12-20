@@ -149,7 +149,7 @@ mod error {
         }
     }
     #[test]
-    #[ignore] // wrong error
+    #[ignore] // missing error
     fn unsimplifiable() {
         assert_eq!(
             runner().err("a {b: hypot(-7px / 4em)}\n"),

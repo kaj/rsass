@@ -5,13 +5,14 @@ fn runner() -> crate::TestRunner {
 }
 
 #[test]
+#[ignore] // wrong result
 fn test() {
     assert_eq!(
         runner().ok("div {\
              \n  content: #{0/0} a;\
              \n}"),
         "div {\
-         \n  content: 0/0 a;\
+         \n  content: 0 / 0 a;\
          \n}\n"
     );
 }

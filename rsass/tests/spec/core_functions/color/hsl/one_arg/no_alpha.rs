@@ -68,6 +68,19 @@ mod in_gamut {
             );
         }
     }
+    mod lightness {
+        use super::runner;
+
+        #[test]
+        fn unitless() {
+            assert_eq!(
+                runner().ok("a {b: hsl(60 60% 50)}\n"),
+                "a {\
+         \n  b: hsl(60, 60%, 50%);\
+         \n}\n"
+            );
+        }
+    }
     #[test]
     fn red() {
         assert_eq!(
@@ -76,6 +89,19 @@ mod in_gamut {
          \n  b: hsl(0, 100%, 50%);\
          \n}\n"
         );
+    }
+    mod saturation {
+        use super::runner;
+
+        #[test]
+        fn unitless() {
+            assert_eq!(
+                runner().ok("a {b: hsl(60 60 50%)}\n"),
+                "a {\
+         \n  b: hsl(60, 60%, 50%);\
+         \n}\n"
+            );
+        }
     }
 }
 mod missing {
@@ -150,32 +176,6 @@ mod units {
                 runner().ok("a {b: hsl(0deg 100% 50%)}\n"),
                 "a {\
          \n  b: hsl(0, 100%, 50%);\
-         \n}\n"
-            );
-        }
-    }
-    mod lightness {
-        use super::runner;
-
-        #[test]
-        fn unitless() {
-            assert_eq!(
-                runner().ok("a {b: hsl(0 100% 50)}\n"),
-                "a {\
-         \n  b: hsl(0, 100%, 50%);\
-         \n}\n"
-            );
-        }
-    }
-    mod saturation {
-        use super::runner;
-
-        #[test]
-        fn unitless() {
-            assert_eq!(
-                runner().ok("a {b: hsl(0 50 50%)}\n"),
-                "a {\
-         \n  b: hsl(0, 50%, 50%);\
          \n}\n"
             );
         }

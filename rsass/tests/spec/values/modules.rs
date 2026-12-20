@@ -28,15 +28,16 @@ mod error {
     fn division() {
         assert_eq!(
             runner().err(
-                "@use \"sass:meta\";\
-             \n$_: meta.get-module(meta) / meta.get-module(meta);\n"
+                "@use \"sass:math\";\
+             \n@use \"sass:meta\";\
+             \n$_: math.div(meta.get-module(meta), meta.get-module(meta));\n"
             ),
             "Error: Undefined operation \"get-module(\"meta\") / get-module(\"meta\")\".\
          \n  ,\
-         \n2 | $_: meta.get-module(meta) / meta.get-module(meta);\
-         \n  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\
+         \n3 | $_: math.div(meta.get-module(meta), meta.get-module(meta));\
+         \n  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\
          \n  \'\
-         \n  input.scss 2:5  root stylesheet",
+         \n  input.scss 3:5  root stylesheet",
         );
     }
     #[test]

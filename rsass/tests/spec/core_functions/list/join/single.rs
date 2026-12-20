@@ -149,7 +149,7 @@ mod first {
         fn and_slash() {
             assert_eq!(
                 runner().ok("@use \"sass:list\";\
-             \na {b: list.join([1], list.slash(2, 3, 4))}\n"),
+             \na {b: list.join([1], 2 / 3 / 4)}\n"),
                 "a {\
          \n  b: [1 / 2 / 3 / 4];\
          \n}\n"
@@ -197,7 +197,7 @@ mod non_list {
         fn slash() {
             assert_eq!(
                 runner().ok("@use \"sass:list\";\
-             \na {b: list.join(c, list.slash(d, e))}\n"),
+             \na {b: list.join(c, d / e)}\n"),
                 "a {\
          \n  b: c / d / e;\
          \n}\n"
@@ -251,7 +251,7 @@ mod non_list {
         fn slash() {
             assert_eq!(
                 runner().ok("@use \"sass:list\";\
-             \na {b: list.join(list.slash(c, d), e)}\n"),
+             \na {b: list.join(c / d, e)}\n"),
                 "a {\
          \n  b: c / d / e;\
          \n}\n"
@@ -344,7 +344,7 @@ mod second {
         fn slash() {
             assert_eq!(
                 runner().ok("@use \"sass:list\";\
-             \na {b: list.join(list.slash(1, 2, 3), [4])}\n"),
+             \na {b: list.join(1 / 2 / 3, [4])}\n"),
                 "a {\
          \n  b: 1 / 2 / 3 / 4;\
          \n}\n"

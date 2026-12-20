@@ -210,6 +210,17 @@ mod lightness {
          \n}\n"
         );
     }
+    #[test]
+    #[ignore] // wrong result
+    fn unitless() {
+        assert_eq!(
+            runner().ok("@use \"sass:color\";\
+             \na {b: color.change(red, $lightness: 63)}\n"),
+            "a {\
+         \n  b: rgb(100%, 26%, 26%);\
+         \n}\n"
+        );
+    }
 }
 #[test]
 #[ignore] // wrong result
@@ -303,6 +314,17 @@ mod saturation {
          \n}\n"
         );
     }
+    #[test]
+    #[ignore] // wrong result
+    fn unitless() {
+        assert_eq!(
+            runner().ok("@use \"sass:color\";\
+             \na {b: color.change(plum, $saturation: 14)}\n"),
+            "a {\
+         \n  b: rgb(78.2470588235%, 71.1647058824%, 78.2470588235%);\
+         \n}\n"
+        );
+    }
 }
 mod units {
     use super::runner;
@@ -341,16 +363,6 @@ mod units {
          \n}\n"
             );
         }
-        #[test]
-        fn unknown() {
-            assert_eq!(
-                runner().ok("@use \"sass:color\";\
-             \na {b: color.change(red, $hue: 60in)}\n"),
-                "a {\
-         \n  b: yellow;\
-         \n}\n"
-            );
-        }
     }
     mod lightness {
         use super::runner;
@@ -360,26 +372,6 @@ mod units {
             assert_eq!(
                 runner().ok("@use \"sass:color\";\
              \na {b: color.change(red, $lightness: 30%)}\n"),
-                "a {\
-         \n  b: #990000;\
-         \n}\n"
-            );
-        }
-        #[test]
-        fn unitless() {
-            assert_eq!(
-                runner().ok("@use \"sass:color\";\
-             \na {b: color.change(red, $lightness: 30)}\n"),
-                "a {\
-         \n  b: #990000;\
-         \n}\n"
-            );
-        }
-        #[test]
-        fn unknown() {
-            assert_eq!(
-                runner().ok("@use \"sass:color\";\
-             \na {b: color.change(red, $lightness: 30in)}\n"),
                 "a {\
          \n  b: #990000;\
          \n}\n"
@@ -395,28 +387,6 @@ mod units {
             assert_eq!(
                 runner().ok("@use \"sass:color\";\
              \na {b: color.change(red, $saturation: 50%)}\n"),
-                "a {\
-         \n  b: rgb(75%, 25%, 25%);\
-         \n}\n"
-            );
-        }
-        #[test]
-        #[ignore] // wrong result
-        fn unitless() {
-            assert_eq!(
-                runner().ok("@use \"sass:color\";\
-             \na {b: color.change(red, $saturation: 50)}\n"),
-                "a {\
-         \n  b: rgb(75%, 25%, 25%);\
-         \n}\n"
-            );
-        }
-        #[test]
-        #[ignore] // wrong result
-        fn unknown() {
-            assert_eq!(
-                runner().ok("@use \"sass:color\";\
-             \na {b: color.change(red, $saturation: 50in)}\n"),
                 "a {\
          \n  b: rgb(75%, 25%, 25%);\
          \n}\n"

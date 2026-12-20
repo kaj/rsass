@@ -5,6 +5,7 @@ fn runner() -> crate::TestRunner {
 }
 
 #[test]
+#[ignore] // wrong result
 fn test() {
     assert_eq!(
         runner().ok("@use \"sass:list\";\
@@ -25,13 +26,13 @@ fn test() {
              \n  @include bar();\
              \n}"),
         "div {\
-         \n  content: foobar(3 3/4 11, orange);\
-         \n  content: 3 2/3 11 orange;\
-         \n  content: 3 2/3 11;\
-         \n  content: number;\
+         \n  content: foobar(3 3 / 4 11, orange);\
+         \n  content: 3 2 / 3 11 / orange;\
+         \n  content: 3 2 / 3 11;\
+         \n  content: list;\
          \n  content: color;\
-         \n  content: 3 3/4 11;\
-         \n  bar-content: 0.75;\
+         \n  content: 3 3 / 4 11;\
+         \n  bar-content: 3 / 4;\
          \n}\n"
     );
 }

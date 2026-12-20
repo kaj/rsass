@@ -4,12 +4,12 @@ fn runner() -> crate::TestRunner {
     super::runner().with_cwd("three_args")
 }
 
-mod blackness {
+mod test_type {
     use super::runner;
 
     #[test]
     #[ignore] // wrong error
-    fn test_type() {
+    fn blackness() {
         assert_eq!(
             runner().err(
                 "@use \"sass:color\";\
@@ -23,13 +23,9 @@ mod blackness {
          \n  input.scss 2:7  root stylesheet",
         );
     }
-}
-mod hue {
-    use super::runner;
-
     #[test]
     #[ignore] // wrong error
-    fn test_type() {
+    fn hue() {
         assert_eq!(
             runner().err(
                 "@use \"sass:color\";\
@@ -43,13 +39,9 @@ mod hue {
          \n  input.scss 2:7  root stylesheet",
         );
     }
-}
-mod whiteness {
-    use super::runner;
-
     #[test]
     #[ignore] // wrong error
-    fn test_type() {
+    fn whiteness() {
         assert_eq!(
             runner().err(
                 "@use \"sass:color\";\
@@ -62,5 +54,29 @@ mod whiteness {
          \n  \'\
          \n  input.scss 2:7  root stylesheet",
         );
+    }
+}
+mod units {
+    use super::runner;
+
+    mod hue {
+        use super::runner;
+
+        #[test]
+        #[ignore] // wrong error
+        fn non_angle() {
+            assert_eq!(
+                runner().err(
+                    "@use \"sass:color\";\
+             \na {b: color.hwb(1in, 30%, 40%)}\n"
+                ),
+                "Error: Expected 1in to have an angle unit (deg, grad, rad, turn).\
+         \n  ,\
+         \n2 | a {b: color.hwb(1in, 30%, 40%)}\
+         \n  |       ^^^^^^^^^^^^^^^^^^^^^^^^\
+         \n  \'\
+         \n  input.scss 2:7  root stylesheet",
+            );
+        }
     }
 }

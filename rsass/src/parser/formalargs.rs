@@ -1,6 +1,6 @@
 use super::strings::name;
 use super::util::{ignore_comments, opt_spacelike};
-use super::value::space_list;
+use super::value::slash_list;
 use super::{PResult, Span};
 use crate::sass::{CallArgs, FormalArgs, Name};
 use nom::Parser as _;
@@ -20,7 +20,7 @@ pub fn formal_args(input: Span) -> PResult<FormalArgs> {
                 delimited(tag("$"), name, opt_spacelike),
                 opt(delimited(
                     terminated(tag(":"), opt_spacelike),
-                    cut(context("Expected expression.", space_list)),
+                    cut(context("Expected expression.", slash_list)),
                     opt_spacelike,
                 )),
             ),
@@ -68,7 +68,7 @@ pub fn call_args(input: Span) -> PResult<CallArgs> {
                             ),
                             Name::from,
                         )),
-                        terminated(space_list, opt_spacelike),
+                        terminated(slash_list, opt_spacelike),
                     ),
                 )
                 .parse(input)?;

@@ -27,6 +27,7 @@ fn runner() -> crate::TestRunner {
             "error/global/_other.scss",
             "// This module defines no variables.\n",
         )
+        .mock_file("escaped/_other.scss", "$\\24: null;\n")
         .mock_file(
             "module_value/_other.scss",
             "$c: c value;\n$d: d value;\n$e: e value;\n",
@@ -86,7 +87,7 @@ fn test_as() {
              \n@use \"other\" as a;\n\
              \nb {c: meta.inspect(meta.module-variables(\"a\"))}\n"),
         "b {\
-         \n  c: (\"d\": d value, \"e\": e value, \"f\": f value);\
+         \n  c: (d: d value, e: e value, f: f value);\
          \n}\n"
     );
 }
@@ -109,7 +110,7 @@ fn dash_sensitive() {
              \n@use \"other\";\n\
              \na {b: meta.inspect(meta.module-variables(\"other\"))}\n"),
         "a {\
-         \n  b: (\"c-d\": c-d value, \"e-f\": e_f value);\
+         \n  b: (c-d: c-d value, e-f: e_f value);\
          \n}\n"
     );
 }
@@ -257,6 +258,19 @@ mod error {
 }
 #[test]
 #[ignore] // unexepected error
+fn escaped() {
+    let runner = runner().with_cwd("escaped");
+    assert_eq!(
+        runner.ok("@use \"sass:meta\";\
+             \n@use \"other\";\n\
+             \na {b: meta.inspect(meta.module-variables(\"other\"))}\n"),
+        "a {\
+         \n  b: (\\$: null);\
+         \n}\n"
+    );
+}
+#[test]
+#[ignore] // unexepected error
 fn module_value() {
     let runner = runner().with_cwd("module_value");
     assert_eq!(
@@ -266,7 +280,7 @@ fn module_value() {
              \na {b: meta.inspect(meta.module-variables(meta.get-module(\"other\")))}\n"
         ),
         "a {\
-         \n  b: (\"c\": c value, \"d\": d value, \"e\": e value);\
+         \n  b: (c: c value, d: d value, e: e value);\
          \n}\n"
     );
 }
@@ -278,7 +292,7 @@ fn multiple() {
              \n@use \"other\";\n\
              \na {b: meta.inspect(meta.module-variables(\"other\"))}\n"),
         "a {\
-         \n  b: (\"c\": c value, \"d\": d value, \"e\": e value);\
+         \n  b: (c: c value, d: d value, e: e value);\
          \n}\n"
     );
 }
@@ -292,7 +306,7 @@ fn named() {
              \na {b: meta.inspect(meta.module-variables($module: \"other\"))}\n"
         ),
         "a {\
-         \n  b: (\"c\": c value, \"d\": d value, \"e\": e value);\
+         \n  b: (c: c value, d: d value, e: e value);\
          \n}\n"
     );
 }
@@ -309,7 +323,7 @@ mod through_forward {
              \n@use \"used\";\n\
              \na {b: meta.inspect(meta.module-variables(\"used\"))}\n"),
             "a {\
-         \n  b: (\"c-d\": d value, \"c-e\": e value, \"c-f\": f value);\
+         \n  b: (c-d: d value, c-e: e value, c-f: f value);\
          \n}\n"
         );
     }
@@ -321,7 +335,7 @@ mod through_forward {
              \n@use \"used\";\n\
              \na {b: meta.inspect(meta.module-variables(\"used\"))}\n"),
             "a {\
-         \n  b: (\"c\": c value, \"d\": d value, \"e\": e value);\
+         \n  b: (c: c value, d: d value, e: e value);\
          \n}\n"
         );
     }
@@ -333,7 +347,7 @@ mod through_forward {
              \n@use \"used\";\n\
              \na {b: meta.inspect(meta.module-variables(\"used\"))}\n"),
             "a {\
-         \n  b: (\"e\": e value);\
+         \n  b: (e: e value);\
          \n}\n"
         );
     }
@@ -345,7 +359,7 @@ mod through_forward {
              \n@use \"used\";\n\
              \na {b: meta.inspect(meta.module-variables(\"used\"))}\n"),
             "a {\
-         \n  b: (\"c\": c value, \"d\": d value);\
+         \n  b: (c: c value, d: d value);\
          \n}\n"
         );
     }
@@ -358,7 +372,7 @@ fn through_import() {
              \n@use \"used\";\n\
              \na {b: meta.inspect(meta.module-variables(\"used\"))}\n"),
         "a {\
-         \n  b: (\"c\": c value, \"d\": d value, \"e\": e value);\
+         \n  b: (c: c value, d: d value, e: e value);\
          \n}\n"
     );
 }

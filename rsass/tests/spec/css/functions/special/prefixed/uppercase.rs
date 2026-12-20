@@ -96,133 +96,29 @@ mod element {
         );
     }
 }
-mod expression {
-    use super::runner;
-
-    #[test]
-    #[ignore] // wrong result
-    fn interpolation() {
-        assert_eq!(
-            runner().ok("a {b: -C-EXPRESSION(#{0})}\n"),
-            "a {\
-         \n  b: -c-expression(0);\
-         \n}\n"
-        );
-    }
-    #[test]
-    #[ignore] // wrong result
-    fn number() {
-        assert_eq!(
-            runner().ok("a {b: -C-EXPRESSION(0)}\n"),
-            "a {\
-         \n  b: -c-expression(0);\
-         \n}\n"
-        );
-    }
-    #[test]
-    #[ignore] // unexepected error
-    fn punctuation() {
-        assert_eq!(
-        runner().ok(
-            "a {b: -C-EXPRESSION(@#$%^&*({[]})_-+=|\\\\:\"\"\'\'<>,.?/)}\n"
-        ),
-        "a {\
-         \n  b: -c-expression(@#$%^&*({[]})_-+=|\\\\:\"\"\'\'<>,.?/);\
-         \n}\n"
-    );
-    }
-    #[test]
-    #[ignore] // unexepected error
-    fn script_like() {
-        assert_eq!(
-            runner().ok("a {b: -C-EXPRESSION($d)}\n"),
-            "a {\
-         \n  b: -c-expression($d);\
-         \n}\n"
-        );
-    }
-}
-mod progid {
-    use super::runner;
-
-    #[test]
-    #[ignore] // wrong result
-    fn interpolation() {
-        assert_eq!(
-            runner().ok("a {b: -C-PROGID:D(#{0})}\n"),
-            "a {\
-         \n  b: -c-progid:D(0);\
-         \n}\n"
-        );
-    }
-    #[test]
-    #[ignore] // wrong result
-    fn number() {
-        assert_eq!(
-            runner().ok("a {b: -C-PROGID:D(0)}\n"),
-            "a {\
-         \n  b: -c-progid:D(0);\
-         \n}\n"
-        );
-    }
-    #[test]
-    #[ignore] // unexepected error
-    fn punctuation() {
-        assert_eq!(
-            runner().ok(
-                "a {b: -C-PROGID:D(@#$%^&*({[]})_-+=|\\\\:\"\"\'\'<>,.?/)}\n"
-            ),
-            "a {\
-         \n  b: -c-progid:D(@#$%^&*({[]})_-+=|\\\\:\"\"\'\'<>,.?/);\
-         \n}\n"
-        );
-    }
-    #[test]
-    #[ignore] // unexepected error
-    fn script_like() {
-        assert_eq!(
-            runner().ok("a {b: -C-PROGID:D($d)}\n"),
-            "a {\
-         \n  b: -c-progid:D($d);\
-         \n}\n"
-        );
-    }
-}
 mod url {
     use super::runner;
 
     #[test]
-    #[ignore] // wrong result
     fn interpolation() {
         assert_eq!(
             runner().ok("a {b: -C-URL(#{0})}\n"),
             "a {\
-         \n  b: url(0);\
+         \n  b: -C-URL(0);\
          \n}\n"
         );
     }
     #[test]
-    #[ignore] // wrong result
     fn number() {
         assert_eq!(
             runner().ok("a {b: -C-URL(0)}\n"),
             "a {\
-         \n  b: url(0);\
+         \n  b: -C-URL(0);\
          \n}\n"
         );
     }
     #[test]
-    #[ignore] // unexepected error
-    fn punctuation() {
-        assert_eq!(
-            runner().ok("a {b: -C-URL(http://d.e/f!g)}\n"),
-            "a {\
-         \n  b: url(http://d.e/f!g);\
-         \n}\n"
-        );
-    }
-    #[test]
-    fn script_like() {
+    fn script() {
         assert_eq!(
             runner().ok("$a: b;\
              \nc {d: -E-URL($a)}\n"),

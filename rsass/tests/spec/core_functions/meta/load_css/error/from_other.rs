@@ -19,9 +19,13 @@ fn extend() {
         ),
         "Error: The target selector was not found.\
          \nUse \"@extend missing !optional\" to avoid this error.\
-         \n  ,\
+         \n  ,--> _other.scss\
          \n1 | a {@extend missing}\
-         \n  |    ^^^^^^^^^^^^^^^\
+         \n  |    ^^^^^^^^^^^^^^^ \
+         \n  \'\
+         \n  ,--> input.scss\
+         \n2 | @include meta.load-css(\"other\");\
+         \n  | =============================== invocation\
          \n  \'\
          \n  _other.scss 1:4  load-css()\
          \n  input.scss 2:1   root stylesheet",
@@ -37,15 +41,20 @@ fn runtime() {
              \n@include meta.load-css(\"other\");\n"
         ),
         "Error: 1px and 1em have incompatible units.\
-         \n  ,\
+         \n  ,--> _other.scss\
          \n1 | a {b: 1px + 1em}\
-         \n  |       ^^^^^^^^^\
+         \n  |       ^^^^^^^^^ \
+         \n  \'\
+         \n  ,--> input.scss\
+         \n2 | @include meta.load-css(\"other\");\
+         \n  | =============================== invocation\
          \n  \'\
          \n  _other.scss 1:7  load-css()\
          \n  input.scss 2:1   root stylesheet",
     );
 }
 #[test]
+#[ignore] // wrong error
 fn syntax() {
     let runner = runner().with_cwd("syntax");
     assert_eq!(
@@ -54,9 +63,13 @@ fn syntax() {
              \n@include meta.load-css(\"other\");\n"
         ),
         "Error: Expected expression.\
-         \n  ,\
+         \n  ,--> _other.scss\
          \n1 | a {b: }\
-         \n  |       ^\
+         \n  |       ^ \
+         \n  \'\
+         \n  ,--> input.scss\
+         \n2 | @include meta.load-css(\"other\");\
+         \n  | =============================== invocation\
          \n  \'\
          \n  _other.scss 1:7  load-css()\
          \n  input.scss 2:1   root stylesheet",

@@ -7,14 +7,18 @@ fn runner() -> crate::TestRunner {
 #[test]
 fn test() {
     assert_eq!(
-        runner().ok("@use \"sass:meta\";\
+        runner().err(
+            "@use \"sass:meta\";\
              \n.foo {\
              \n  content: meta.function-exists(\"feature-exists\");\
              \n  content: meta.feature-exists(\"foo\");\
-             \n}\n"),
-        ".foo {\
-         \n  content: true;\
-         \n  content: false;\
-         \n}\n"
+             \n}\n"
+        ),
+        "Error: Undefined function.\
+         \n  ,\
+         \n4 |   content: meta.feature-exists(\"foo\");\
+         \n  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^\
+         \n  \'\
+         \n  input.scss 4:12  root stylesheet",
     );
 }

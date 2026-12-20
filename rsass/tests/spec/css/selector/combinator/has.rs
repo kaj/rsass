@@ -7,23 +7,6 @@ fn runner() -> crate::TestRunner {
 mod leading {
     use super::runner;
 
-    mod multiple {
-        use super::runner;
-
-        #[test]
-        fn direct() {
-            assert_eq!(runner().ok(":has(+ ~ a) {b: c}\n"), "");
-        }
-        #[test]
-        fn parent() {
-            assert_eq!(
-                runner().ok("~ a {\
-             \n  :has(+ &) {b: c}\
-             \n}\n"),
-                ""
-            );
-        }
-    }
     mod single {
         use super::runner;
 

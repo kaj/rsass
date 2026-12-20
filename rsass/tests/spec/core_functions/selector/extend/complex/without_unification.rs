@@ -8,27 +8,6 @@ mod leading_combinator {
     use super::runner;
 
     #[test]
-    #[ignore] // wrong result
-    fn both() {
-        assert_eq!(
-            runner().ok("@use \"sass:selector\";\
-             \na {b: selector.extend(\"~ .c\", \".c\", \"+ .d\")}\n"),
-            "a {\
-         \n  b: ~ .c;\
-         \n}\n"
-        );
-    }
-    #[test]
-    fn extender() {
-        assert_eq!(
-            runner().ok("@use \"sass:selector\";\
-             \na {b: selector.extend(\".c\", \".c\", \"+ .d\")}\n"),
-            "a {\
-         \n  b: .c, + .d;\
-         \n}\n"
-        );
-    }
-    #[test]
     fn selector() {
         assert_eq!(
             runner().ok("@use \"sass:selector\";\
@@ -37,85 +16,6 @@ mod leading_combinator {
          \n  b: > .c, > .d;\
          \n}\n"
         );
-    }
-}
-mod multiple_combinators {
-    use super::runner;
-
-    mod leading {
-        use super::runner;
-
-        #[test]
-        #[ignore] // wrong result
-        fn extender() {
-            assert_eq!(
-                runner().ok("@use \"sass:selector\";\
-             \na {b: selector.extend(\".c\", \".c\", \"+ ~ .d\")}\n"),
-                "a {\
-         \n  b: .c;\
-         \n}\n"
-            );
-        }
-        #[test]
-        #[ignore] // wrong result
-        fn selector() {
-            assert_eq!(
-                runner().ok("@use \"sass:selector\";\
-             \na {b: selector.extend(\"> + .c\", \".c\", \".d\")}\n"),
-                "a {\
-         \n  b: > + .c;\
-         \n}\n"
-            );
-        }
-    }
-    mod middle {
-        use super::runner;
-
-        #[test]
-        #[ignore] // wrong result
-        fn extender() {
-            assert_eq!(
-                runner().ok("@use \"sass:selector\";\
-             \na {b: selector.extend(\".c\", \".c\", \".d ~ + .e\")}\n"),
-                "a {\
-         \n  b: .c;\
-         \n}\n"
-            );
-        }
-        #[test]
-        fn selector() {
-            assert_eq!(
-                runner().ok("@use \"sass:selector\";\
-             \na {b: selector.extend(\".c ~ ~ .d\", \".c\", \".e\")}\n"),
-                "a {\
-         \n  b: .c ~ ~ .d;\
-         \n}\n"
-            );
-        }
-    }
-    mod trailing {
-        use super::runner;
-
-        #[test]
-        fn extender() {
-            assert_eq!(
-                runner().ok("@use \"sass:selector\";\
-             \na {b: selector.extend(\".c\", \".c\", \".d + +\")}\n"),
-                "a {\
-         \n  b: .c;\
-         \n}\n"
-            );
-        }
-        #[test]
-        fn selector() {
-            assert_eq!(
-                runner().ok("@use \"sass:selector\";\
-             \na {b: selector.extend(\".c > ~\", \".c\", \".d\")}\n"),
-                "a {\
-         \n  b: .c > ~;\
-         \n}\n"
-            );
-        }
     }
 }
 mod parent {
@@ -194,67 +94,5 @@ mod parent {
          \n}\n"
             );
         }
-    }
-}
-mod trailing_combinator {
-    use super::runner;
-
-    #[test]
-    fn both() {
-        assert_eq!(
-            runner().ok("@use \"sass:selector\";\
-             \na {b: selector.extend(\".c ~\", \".c\", \".d >\")}\n"),
-            "a {\
-         \n  b: .c ~;\
-         \n}\n"
-        );
-    }
-    mod extender {
-        use super::runner;
-
-        #[test]
-        #[ignore] // wrong result
-        fn child() {
-            assert_eq!(
-                runner().ok("@use \"sass:selector\";\
-             \na {b: selector.extend(\".c .d\", \".c\", \".e >\")}\n"),
-                "a {\
-         \n  b: .c .d, .e > .d;\
-         \n}\n"
-            );
-        }
-        #[test]
-        #[ignore] // wrong result
-        fn next_sibling() {
-            assert_eq!(
-                runner().ok("@use \"sass:selector\";\
-             \na {b: selector.extend(\".c .d\", \".c\", \".e +\")}\n"),
-                "a {\
-         \n  b: .c .d, .e + .d;\
-         \n}\n"
-            );
-        }
-        #[test]
-        #[ignore] // wrong result
-        fn sibling() {
-            assert_eq!(
-                runner().ok("@use \"sass:selector\";\
-             \na {b: selector.extend(\".c .d\", \".c\", \".e ~\")}\n"),
-                "a {\
-         \n  b: .c .d, .e ~ .d;\
-         \n}\n"
-            );
-        }
-    }
-    #[test]
-    #[ignore] // wrong result
-    fn selector() {
-        assert_eq!(
-            runner().ok("@use \"sass:selector\";\
-             \na {b: selector.extend(\".c +\", \".c\", \".d\")}\n"),
-            "a {\
-         \n  b: .c +, .d +;\
-         \n}\n"
-        );
     }
 }

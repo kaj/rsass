@@ -10,6 +10,8 @@ mod display_p3;
 
 mod display_p3_linear;
 
+mod hsl;
+
 mod hwb;
 
 mod lab;

@@ -8,15 +8,15 @@ fn runner() -> crate::TestRunner {
 #[ignore] // wrong result
 fn test() {
     assert_eq!(
-        runner().ok(".wizard-editor {\r\
-             \n    transform: scale(50/1);\r\
-             \n    transform: scale((50/1));\r\
-             \n    transform: scale( (50/1) );\r\
+        runner().ok(".wizard-editor {\
+             \n    transform: scale(50/1);\
+             \n    transform: scale((50/1));\
+             \n    transform: scale( (50/1) );\
              \n}"),
         ".wizard-editor {\
-         \n  transform: scale(50/1);\
-         \n  transform: scale(50);\
-         \n  transform: scale(50);\
+         \n  transform: scale(50 / 1);\
+         \n  transform: scale(50 / 1);\
+         \n  transform: scale(50 / 1);\
          \n}\n"
     );
 }

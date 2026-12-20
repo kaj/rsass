@@ -23,9 +23,13 @@ fn test_loop() {
              \n$_: meta.load(\"other\");\n"
         ),
         "Error: Module loop: input.scss is already being loaded.\
-         \n  ,\
+         \n  ,--> _other.scss\
          \n2 | c {d: meta.load(\"input\")}\
-         \n  |       ^^^^^^^^^^^^^^^^^^\
+         \n  |       ^^^^^^^^^^^^^^^^^^ \
+         \n  \'\
+         \n  ,--> input.scss\
+         \n2 | $_: meta.load(\"other\");\
+         \n  |     ================== invocation\
          \n  \'\
          \n  _other.scss 2:7  load()\
          \n  input.scss 2:5   root stylesheet",

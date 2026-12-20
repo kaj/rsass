@@ -5,6 +5,7 @@ fn runner() -> crate::TestRunner {
 }
 
 #[test]
+#[ignore] // unexepected error
 fn test() {
     let runner = runner().set_precision(10);
     assert_eq!(
@@ -13,14 +14,14 @@ fn test() {
              \n  four-digit: #AbCd;\
              \n  eight-digit: #aBcDeF12;\n\
              \n  // Verify that the color channels are set correctly.\
-             \n  four-digit-red: color.red(#abcd);\
-             \n  four-digit-green: color.green(#abcd);\
-             \n  four-digit-blue: color.blue(#abcd);\
-             \n  four-digit-alpha: color.alpha(#abcd);\n\
-             \n  eight-digit-red: color.red(#ABCDEF12);\
-             \n  eight-digit-green: color.green(#ABCDEF12);\
-             \n  eight-digit-blue: color.blue(#ABCDEF12);\
-             \n  eight-digit-alpha: color.alpha(#ABCDEF12);\
+             \n  four-digit-red: color.channel(#abcd, \"red\");\
+             \n  four-digit-green: color.channel(#abcd, \"green\");\
+             \n  four-digit-blue: color.channel(#abcd, \"blue\");\
+             \n  four-digit-alpha: color.channel(#abcd, \"alpha\");\n\
+             \n  eight-digit-red: color.channel(#ABCDEF12, \"red\");\
+             \n  eight-digit-green: color.channel(#ABCDEF12, \"green\");\
+             \n  eight-digit-blue: color.channel(#ABCDEF12, \"blue\");\
+             \n  eight-digit-alpha: color.channel(#ABCDEF12, \"alpha\");\
              \n}\n"),
         "a {\
          \n  four-digit: rgba(170, 187, 204, 0.8666666667);\

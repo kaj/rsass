@@ -46,20 +46,24 @@ mod before_global {
     #[test]
     fn scss() {
         assert_eq!(
-            runner().ok("$a: b\
+            runner().ok("$a: null;\
+             \n$a: b\
              \n  !global;\n"),
             ""
         );
     }
 }
-mod between_double_default {
+mod between_double_flag {
     use super::runner;
 
     #[test]
     fn scss() {
         assert_eq!(
-            runner().ok("$a: b !default\
-             \n  !default;\n"),
+            runner().ok("$b: null;\
+             \na {\
+             \n  $b: c !default\
+             \n    !global;\
+             \n}\n"),
             ""
         );
     }

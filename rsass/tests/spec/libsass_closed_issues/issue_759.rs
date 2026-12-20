@@ -5,9 +5,11 @@ fn runner() -> crate::TestRunner {
 }
 
 #[test]
+#[ignore] // missing error
 fn test() {
     assert_eq!(
-        runner().ok("$a: 10px !global !default;\
+        runner().err(
+            "$a: 10px !global !default;\
              \n$b: 20px !default !global;\
              \n$c: 30px !default !default !default !global !global !global;\
              \n$d: 40px !global !global !global !default !default !default;\
@@ -18,13 +20,13 @@ fn test() {
              \n  c: $c;\
              \n  d: $d;\
              \n  e: $e;\
-             \n}\n"),
-        "foo {\
-         \n  a: 10px;\
-         \n  b: 20px;\
-         \n  c: 30px;\
-         \n  d: 40px;\
-         \n  e: 50px;\
-         \n}\n"
+             \n}\n"
+        ),
+        "Error: Only one !default is allowed per declaration.\
+         \n  ,\
+         \n3 | $c: 30px !default !default !default !global !global !global;\
+         \n  |                   ^^^^^^^^\
+         \n  \'\
+         \n  input.scss 3:19  root stylesheet",
     );
 }
